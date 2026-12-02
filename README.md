@@ -37,6 +37,11 @@ rick-store-os/
 └── documentos/
     ├── agentes-prompts.md        ← prompts prontos dos 5 agentes (copiar/colar na IA)
     ├── equipe-24h-prompt.md      ← prompt da "Equipe 24h" completo (reuniões, ideias, afiliados)
+    ├── catalogo-100-produtos.md  ← 102 produtos com título pronto, preço, margem e ideia de post
+    ├── banco-de-posts.md         ← 24 posts prontos (gancho + texto + hashtags) para qualquer produto
+    ├── kit-divulgacao.md         ← legendas para Instagram, TikTok e WhatsApp + checklist
+    ├── post-divulgacao.jpg       ← imagem de divulgação pronta para postar
+    ├── post-divulgacao.html      ← fonte editável da imagem (abra e tire novo print)
     ├── planilha-precificacao.csv ← precificação com fórmulas (abre no Excel/LibreOffice)
     ├── checklist-diario.csv      ← rotina diária da loja
     ├── calendario-postagens.csv  ← 21 roteiros da semana (TikTok)
@@ -75,7 +80,7 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 | 🕐 **Reuniões** | Plantão 24h: manhã 08h, meio-dia 14h, encerramento 20h, semanal sexta 21h — gera o prompt pronto com as suas configurações e guarda o histórico | — |
 | 💲 **Precificação** | Calcula preço final a partir dos custos + compara com o mercado | — |
 | 📅 **Calendário** | Semana de vídeos com roteiros prontos para aprovar | ✅ Aprovar para gravar |
-| 💡 **Ideias de postagem** | 30+ ideias em 6 categorias + sorteio + roteiro padrão | — |
+| 💡 **Ideias de postagem** | 60+ ideias em 6 categorias + sorteio + roteiro padrão | — |
 | 🔥 **Produtos virais** | Referência de produtos em alta (valores a confirmar) | — |
 | 🤝 **Afiliados** | Classificação A/B/C por conversão com motivo transparente; sugerir ajuste de comissão vai direto para a fila | ✅ Alterar comissão |
 | 💬 **Respostas prontas** | Respostas de atendimento prontas para copiar; problemas sérios vão para a fila | ✅ Troca/reembolso |

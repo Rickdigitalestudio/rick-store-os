@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{width:1080px;height:1080px;overflow:hidden;
+    font-family:"Segoe UI",Arial,Helvetica,sans-serif;
+    background:radial-gradient(ellipse at 75% 15%, #14224f 0%, #0a0f26 45%, #05070f 100%);
+    color:#fff;position:relative}
+  .grid{position:absolute;inset:0;
+    background-image:linear-gradient(rgba(212,175,55,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(212,175,55,.05) 1px,transparent 1px);
+    background-size:60px 60px}
+  .glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);
+    background:rgba(212,175,55,.18);top:-200px;right:-150px}
+  .wrap{position:relative;padding:70px 70px 60px;height:100%;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:18px}
+  .logo{width:74px;height:74px;border-radius:18px;display:flex;align-items:center;justify-content:center;
+    font-size:40px;background:linear-gradient(135deg,#0d1430,#1a2b63);border:2px solid #d4af37;
+    box-shadow:0 0 30px rgba(212,175,55,.35)}
+  .brand b{font-size:30px;letter-spacing:3px;color:#d4af37}
+  .brand span{display:block;font-size:16px;color:#8fa3d9;letter-spacing:1px}
+  .tag{font-size:17px;color:#05070f;background:linear-gradient(135deg,#f0d678,#d4af37);
+    padding:10px 22px;border-radius:30px;font-weight:700;letter-spacing:1px}
+  h1{font-size:96px;line-height:1.02;margin-top:54px;letter-spacing:-1px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,#f0d678,#d4af37 60%,#b8922a);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:31px;color:#c9d4f2;margin-top:26px;line-height:1.45;max-width:840px}
+  .panels{display:flex;gap:22px;margin-top:52px}
+  .p{flex:1;background:rgba(10,15,35,.85);border:1px solid rgba(212,175,55,.35);
+    border-radius:20px;padding:26px 22px;backdrop-filter:blur(4px)}
+  .p .ic{font-size:38px}
+  .p b{display:block;font-size:23px;margin-top:12px;color:#fff}
+  .p span{display:block;font-size:16.5px;color:#8fa3d9;margin-top:8px;line-height:1.4}
+  .chart{display:flex;align-items:flex-end;gap:14px;height:110px;margin-top:24px;
+    padding:0 6px}
+  .bar{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#f0d678,#a8801f);
+    box-shadow:0 0 18px rgba(212,175,55,.4)}
+  .bar:nth-child(2){height:55%}.bar:nth-child(3){height:80%}.bar:nth-child(4){height:45%}
+  .bar:nth-child(5){height:95%}.bar:nth-child(6){height:70%}
+  .bar:nth-child(1){height:35%}
+  .free{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:30px}
+  .btn{background:linear-gradient(135deg,#f0d678,#d4af37);color:#05070f;font-size:30px;
+    font-weight:800;padding:26px 46px;border-radius:60px;letter-spacing:.5px;
+    box-shadow:0 12px 40px rgba(212,175,55,.4)}
+  .url{font-size:26px;color:#d4af37;text-align:right;line-height:1.5;font-weight:600}
+  .url small{display:block;color:#7e8fc4;font-size:18px;font-weight:400;margin-top:6px}
+  .foot{margin-top:34px;padding-top:24px;border-top:1px solid rgba(212,175,55,.25);
+    font-size:16.5px;color:#7e8fc4;display:flex;justify-content:space-between}
+  .foot b{color:#d4af37}
+</style>
+</head>
+<body>
+  <div class="grid"></div><div class="glow"></div>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo">🏪</div>
+        <div><b>RICK STORE OS</b><span>ESTÚDIO RICK DIGITAL</span></div>
+      </div>
+      <div class="tag">✅ GRÁTIS</div>
+    </div>
+
+    <h1>Gerencie sua loja<br><em>Shopee + TikTok</em><br>como um profissional</h1>
+    <div class="sub">Painel completo com agentes de vendas, conteúdo e afiliados — <b style="color:#f0d678">você aprova cada decisão</b>.</div>
+
+    <div class="panels">
+      <div class="p"><div class="ic">🤖</div><b>5 Agentes</b><span>Vendas, TikTok, afiliados, atendimento e precificação</span></div>
+      <div class="p"><div class="ic">✅</div><b>Fila de aprovação</b><span>Nada é publicado ou gasto sem o seu OK</span></div>
+      <div class="p"><div class="ic">💡</div><b>60+ ideias</b><span>Roteiros e posts prontos para nunca ficar sem conteúdo</span></div>
+    </div>
+
+    <div class="chart">
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+    </div>
+
+    <div class="free">
+      <div class="btn">ACESSAR AGORA →</div>
+      <div class="url">rickdigitalestudio.github.io/rick-store-os<br><small>funciona no celular e no computador</small></div>
+    </div>
+
+    <div class="foot">
+      <span>🔒 <b>Sem senha de Shopee/TikTok</b> — cada um usa os próprios dados no próprio navegador</span>
+      <span>⚠️ Ferramenta de apoio — resultados dependem do seu trabalho</span>
+    </div>
+  </div>
+</body>
+</html>

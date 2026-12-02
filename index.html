@@ -358,7 +358,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
       <!-- IDEIAS -->
       <section class="page" id="page-ideias">
         <h2>💡 Biblioteca de ideias de postagem</h2>
-        <p class="muted small">30+ ideias prontas em 6 categorias + o roteiro padrão palavra-a-palavra. Nunca mais fique sem saber o que publicar.</p>
+        <p class="muted small">60+ ideias prontas em 6 categorias + o roteiro padrão palavra-a-palavra. Nunca mais fique sem saber o que publicar.</p>
         <div class="btn-row">
           <button class="btn gold" data-act="random-idea">🎲 Sortear uma ideia</button>
           <button class="btn blue" data-act="copy-script">📋 Copiar roteiro padrão</button>
@@ -1607,7 +1607,7 @@ function fallbackCopy(t){
 }
 
 /* =========================================================
-   IDEIAS DE POSTAGEM (30+)
+   IDEIAS DE POSTAGEM (60+)
    ========================================================= */
 const CATEGORIAS_IDEA=[
   {id:'demo', ic:'🔥', nome:'Demonstração de produto'},
@@ -1623,31 +1623,61 @@ const IDEIAS=[
   {cat:'demo', t:'Unboxing real — o que vem na caixa', d:'Transparência = confiança. Mostre tudo, até o manual.'},
   {cat:'demo', t:'Antes vs Depois', d:'Como o produto resolve um problema real do dia a dia.'},
   {cat:'demo', t:'Comparação: por que o nosso é melhor?', d:'Honestidade total — diga também o ponto fraco.'},
+  {cat:'demo', t:'Teste de resistência real — chuva, queda, torção', d:'Mostre o teste acontecendo, sem cortes.'},
+  {cat:'demo', t:'[Produto] em uso no dia a dia — 24 horas', d:'Rotina real gera identificação com o público.'},
+  {cat:'demo', t:'O que vem no kit completo — item por item', d:'Lista tudo, inclusive manual e cabo.'},
+  {cat:'demo', t:'Velocidade lado a lado: o nosso vs o genérico', d:'Cronômetro na tela — número não mente.'},
+  {cat:'demo', t:'Escondido no produto: 3 funções que ninguém mostra', d:'Descubra funções que o comprador não conhecia.'},
   {cat:'edu', t:'5 erros comuns ao comprar [categoria]', d:'Posiciona você como especialista.'},
   {cat:'edu', t:'Quanto custa ter um [produto]?', d:'Preço real + explicação — transparência vende.'},
   {cat:'edu', t:'Como usar seu [produto] em 3 passos simples', d:'Valor agregado antes da venda.'},
   {cat:'edu', t:'Dica que ninguém te conta sobre [produto]', d:'Exclusividade gera salvamento e compartilhamento.'},
   {cat:'edu', t:'Por que eu escolhi esse produto para minha loja?', d:'História gera conexão com a marca.'},
+  {cat:'edu', t:'Quanto custa por mês usar [produto]?', d:'Divida o preço pelo tempo de uso — valor percebido.'},
+  {cat:'edu', t:'Compatibilidade: como saber se serve no meu aparelho?', d:'Ensine a conferir — evita troca e reclamação.'},
+  {cat:'edu', t:'Cuidados que aumentam a vida útil do [produto]', d:'Conteúdo útil é salvado e compartilhado.'},
+  {cat:'edu', t:'Nota fiscal: por que ela protege você', d:'Educar sobre direitos do consumidor gera confiança.'},
+  {cat:'edu', t:'Original, nacional ou importado? Entenda de verdade', d:'Transparência sobre procedência vende.'},
   {cat:'perg', t:'"Qual cor você escolheria? Comenta aí!"', d:'Gera comentários = mais alcance.'},
   {cat:'perg', t:'A pergunta que mais me fazem sobre [produto]', d:'Responda em vídeo — é o conteúdo que mais converte.'},
   {cat:'perg', t:'"Você prefere A ou B? Comenta!"', d:'Votação engaja e dá ideia de produto novo.'},
   {cat:'perg', t:'Resposta ao comentário de um cliente', d:'Pessoal e autêntico — o algoritmo gosta.'},
   {cat:'perg', t:'3 dúvidas respondidas rapidamente', d:'Informação útil em menos de 30s.'},
+  {cat:'perg', t:'"Qual é o maior erro ao comprar [categoria]?"', d:'Pergunta polêmica = comentários.'},
+  {cat:'perg', t:'Quanto você pagaria por [produto]? Comenta', d:'Pesquisa de mercado disfarçada de engajamento.'},
+  {cat:'perg', t:'"Ainda dá para comprar [produto] hoje?"', d:'Responda com estoque e prazo reais.'},
+  {cat:'perg', t:'Desafio: mostre o seu setup nos comentários', d:'Comunidade gera conteúdo espontâneo.'},
+  {cat:'perg', t:'O que você faria com [benefício]? Invente com a gente', d:'Abre espaço para ideias dos seguidores.'},
   {cat:'promo', t:'Produto da semana — escolhido a dedo', d:'Só os melhores, com curadoria explicada.'},
   {cat:'promo', t:'Promoção relâmpago — termina hoje à noite', d:'Sempre honesto: prazo real, preço real.'},
   {cat:'promo', t:'Sobrou pouca quantidade — corre antes que acabe!', d:'Só se for verdadeiro — estoque real.'},
   {cat:'promo', t:'Combo que vale a pena — leve 2 e pague menos', d:'Calcule na planilha antes de anunciar.'},
   {cat:'promo', t:'Novo produto chegou! Primeiras impressões', d:'Grave na hora que chegar — frescor gera views.'},
+  {cat:'promo', t:'Últimas unidades de verdade — estoque contado', d:'Só publique com número real de estoque.'},
+  {cat:'promo', t:'Cupom exclusivo para seguidores', d:'Crie um cupom rastreável na Shopee e ofereça.'},
+  {cat:'promo', t:'Frete grátis: quando compensa levar mais de um', d:'Explique a regra de forma transparente.'},
+  {cat:'promo', t:'Lista dos mais vendidos da loja — top 3', d:'Prova de movimento sem inventar número.'},
+  {cat:'promo', t:'Voltei com reposição — o que estava esgotado', d:'Reengaja quem ficou de fora da compra.'},
   {cat:'prova', t:'Avaliação de 5 estrelas de hoje', d:'Leia a mensagem do cliente (peça autorização).'},
   {cat:'prova', t:'Por que amamos esse produto? Veja quem já comprou', d:'Prova social sem inventar número.'},
   {cat:'prova', t:'Como chega o produto na sua casa? Bastidores do envio', d:'Mostra cuidado e profissionalismo.'},
   {cat:'prova', t:'Cliente satisfeito recomenda', d:'Repost com autorização do cliente.'},
   {cat:'prova', t:'Nossa promessa: o que você pode esperar sempre', d:'Nota fiscal, garantia, envio rápido — sem exagero.'},
+  {cat:'prova', t:'Print de mensagem de cliente feliz (com autorização)', d:'Prova real vale mais que qualquer anúncio.'},
+  {cat:'prova', t:'Reembolso resolvido — como resolvemos um problema', d:'Mostrar solução gera mais confiança que esconder erro.'},
+  {cat:'prova', t:'Quantos pedidos despachamos hoje?', d:'Bastidores reais — sem número inventado.'},
+  {cat:'prova', t:'Cliente indica, cliente recebe — programa de indicação', d:'Incentive indicação com benefício real.'},
+  {cat:'prova', t:'6 meses depois: como está o [produto] de um cliente', d:'Durabilidade comprovada no tempo.'},
   {cat:'tend', t:'O que está viralizando hoje em tecnologia', d:'Aproveite o momento — rápido e atual.'},
   {cat:'tend', t:'Cuidado ao comprar [produto] — veja isso antes', d:'Protege o cliente e gera confiança.'},
   {cat:'tend', t:'Melhor compra do mês — custo-benefício real', d:'Números reais, sem exagero.'},
   {cat:'tend', t:'Tecnologia que vai mudar como você usa [produto]', d:'Antecipe tendências com honestidade.'},
-  {cat:'tend', t:'Pergunta do dia: qual produto você quer ver aqui?', d:'Envolva o público e planeje o conteúdo.'}
+  {cat:'tend', t:'Pergunta do dia: qual produto você quer ver aqui?', d:'Envolva o público e planeje o conteúdo.'},
+  {cat:'tend', t:'Novidade do lançamento — vale a pena esperar?', d:'Comparação honesta entre gerações.'},
+  {cat:'tend', t:'O que os influenciadores estão usando agora', d:'Aproveite a onda com produto equivalente na loja.'},
+  {cat:'tend', t:'Black Friday adiantada: o que compensa e o que não', d:'Orientação honesta posiciona como especialista.'},
+  {cat:'tend', t:'Erro comum com [tendência] — como evitar', d:'Proteja o seguidor e ganhe confiança.'},
+  {cat:'tend', t:'Tecnologia barata que surpreendeu — review sem filtro', d:'Custo-benefício viraliza com facilidade.'}
 ];
 let ideaFilter='todas';
 function renderIdeias(){
@@ -1670,7 +1700,7 @@ function randomIdea(){
   modal('🎲 Ideia sorteada',
     '<span class="pill">'+c.ic+' '+c.nome+'</span><h3 style="margin-top:10px">'+esc(i.t)+'</h3>'+
     '<p>'+esc(i.d)+'</p>'+
-    '<div class="note">Ajuste para o seu produto e grave. Se não funcionar, sortee outra — a biblioteca tem 30+.</div>',
+    '<div class="note">Ajuste para o seu produto e grave. Se não funcionar, sortee outra — a biblioteca tem 60+.</div>',
     '<button class="btn gold" data-act="copy-idea" data-arg="'+esc(i.t+' — '+i.d)+'">📋 Copiar</button>'+
     '<button class="btn" data-act="random-idea">🎲 Sortear outra</button>');
 }
