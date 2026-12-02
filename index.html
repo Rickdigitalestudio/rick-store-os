@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>RICK STORE OS — Sistema de Operações de Loja</title>
+<style>
+:root{
+  --bg:#07080e; --panel:#0d1020; --panel2:#121629; --line:#1f2542;
+  --gold:#e8bf5a; --gold-dim:#a8863c; --blue:#1c3fa0; --blue-soft:#2a53c9;
+  --text:#e8eaf4; --muted:#98a0c0; --ok:#39d98a; --warn:#f5b83d; --bad:#ff6b6b;
+  --radius:14px; --side:250px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(28,63,160,.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 100%, rgba(232,191,90,.08), transparent 55%),
+    var(--bg);
+  color:var(--text); font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  font-size:15px; line-height:1.5;
+}
+h1,h2,h3,h4{margin:0 0 .4em; line-height:1.25}
+h1{font-size:25px} h2{font-size:20px} h3{font-size:16.5px}
+p{margin:.35em 0}
+a{color:var(--gold); text-decoration:none}
+a:hover{text-decoration:underline}
+.muted{color:var(--muted)} .small{font-size:12.5px} .tiny{font-size:11.5px}
+.gold{color:var(--gold)} .ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+[hidden]{display:none !important}
+
+/* ===== LOGIN ===== */
+.login-wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px}
+.login-card{width:100%; max-width:450px; background:linear-gradient(180deg,var(--panel),#0a0d1a);
+  border:1px solid var(--line); border-radius:18px; padding:32px 30px; box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.brand-badge{width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:28px;background:linear-gradient(135deg,#101a3f,#16204d);border:1px solid var(--gold-dim);margin-bottom:14px}
+.login-card h1{letter-spacing:.5px}
+.login-card h1 span{color:var(--gold)}
+.aviso-box{border:1px solid var(--line); background:#10152a; border-radius:10px; padding:10px 12px; font-size:12.5px; color:var(--muted)}
+.aviso-box b{color:var(--warn)}
+
+/* ===== LAYOUT ===== */
+#app{display:flex; min-height:100vh}
+.sidebar{width:var(--side); flex:0 0 var(--side); background:#0a0c18; border-right:1px solid var(--line);
+  padding:18px 14px; position:sticky; top:0; height:100vh; overflow-y:auto; z-index:40}
+.logo-row{display:flex; align-items:center; gap:10px; padding:4px 6px 16px; border-bottom:1px solid var(--line); margin-bottom:14px}
+.logo-mark{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:linear-gradient(135deg,#101a3f,#1b2a63);border:1px solid var(--gold-dim)}
+.logo-txt{font-weight:700; letter-spacing:.6px; font-size:15px}
+.logo-txt span{color:var(--gold)}
+.logo-sub{font-size:10.5px; color:var(--muted); letter-spacing:.4px}
+.nav-group{font-size:10.5px; text-transform:uppercase; letter-spacing:1.2px; color:#5d6488; margin:16px 8px 6px}
+.nav-item{display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:9px; cursor:pointer;
+  color:#c3c8e0; font-size:13.8px; margin-bottom:2px; border:1px solid transparent; user-select:none}
+.nav-item:hover{background:#111529; color:#fff; text-decoration:none}
+.nav-item.active{background:linear-gradient(90deg, rgba(42,83,201,.28), rgba(42,83,201,.06));
+  border-color:#27407e; color:#fff; box-shadow:inset 3px 0 0 var(--gold)}
+.nav-item .ic{width:20px; text-align:center}
+.nav-item .badge{margin-left:auto; background:var(--bad); color:#1a0505; font-size:11px; font-weight:700;
+  border-radius:20px; padding:1px 7px}
+.main{flex:1; min-width:0; display:flex; flex-direction:column}
+.topbar{display:flex; align-items:center; gap:12px; padding:14px 22px; border-bottom:1px solid var(--line);
+  background:rgba(10,12,24,.7); backdrop-filter:blur(6px); position:sticky; top:0; z-index:30}
+.topbar .page-title{font-size:16px; font-weight:600}
+.topbar .spacer{flex:1}
+.hamb{display:none; background:#12162b; border:1px solid var(--line); color:var(--text);
+  border-radius:9px; padding:6px 11px; font-size:16px; cursor:pointer}
+.content{padding:22px; flex:1}
+.page{display:none} .page.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+.footnote{border-top:1px solid var(--line); margin-top:26px; padding:14px 4px 4px; font-size:12.3px; color:var(--muted)}
+.footnote b{color:var(--warn)}
+.scrim{display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:35}
+body.nav-open .scrim{display:block}
+
+/* ===== COMPONENTES ===== */
+.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+.card + .card{margin-top:16px}
+.card h3{display:flex; align-items:center; gap:8px}
+.grid{display:grid; gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.kpi{background:linear-gradient(180deg,var(--panel),#0b0e1c); border:1px solid var(--line);
+  border-radius:12px; padding:14px 15px; position:relative; overflow:hidden}
+.kpi::after{content:""; position:absolute; right:-30px; top:-30px; width:90px; height:90px;
+  background:radial-gradient(circle, rgba(232,191,90,.16), transparent 70%)}
+.kpi .lab{font-size:11.5px; text-transform:uppercase; letter-spacing:.7px; color:var(--muted)}
+.kpi .val{font-size:26px; font-weight:700; margin-top:5px}
+.kpi .sub{font-size:12px; color:var(--muted); margin-top:3px}
+.chip{display:inline-block; font-size:11.5px; padding:2.5px 9px; border-radius:20px; border:1px solid var(--line);
+  background:#12162b; color:var(--muted)}
+.chip.on{border-color:#1f6b46; background:#0e2a1f; color:var(--ok)}
+.chip.off{border-color:#5a2020; background:#2a1010; color:var(--bad)}
+.chip.gold{border-color:var(--gold-dim); background:#241d0c; color:var(--gold)}
+.btn{display:inline-flex; align-items:center; gap:7px; border-radius:9px; border:1px solid var(--line);
+  background:#151a30; color:var(--text); padding:8px 14px; font-size:13.5px; cursor:pointer; font-weight:600;
+  transition:.15s; text-decoration:none}
+.btn:hover{filter:brightness(1.2); text-decoration:none}
+.btn.sm{padding:5px 10px; font-size:12.5px}
+.btn.gold{background:linear-gradient(180deg,#f0cd74,#cda344); border-color:#a8863c; color:#20180a}
+.btn.warn{background:#3a2c0c; border-color:#8a6a1c; color:var(--warn)}
+.btn.bad{background:#381212; border-color:#7c2a2a; color:#ff9a9a}
+.btn.ghost{background:transparent}
+.btn.blue{background:linear-gradient(180deg,#2a53c9,#1c3fa0); border-color:#2a53c9; color:#fff}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.btn-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:12px}
+label.f{display:block; font-size:12.5px; color:var(--muted); margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=time],input[type=date],select,textarea{
+  width:100%; background:#0b0e1c; border:1px solid var(--line); border-radius:9px; color:var(--text);
+  padding:9px 11px; font-size:14px; font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:none; border-color:var(--blue-soft)}
+textarea{min-height:110px; resize:vertical}
+input[type=color]{width:52px; height:38px; padding:2px; background:#0b0e1c; border:1px solid var(--line); border-radius:9px}
+input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; height:16px}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.row > *{flex:1; min-width:150px}
+.check-line{display:flex; align-items:center; gap:8px; font-size:13.5px; padding:5px 0; cursor:pointer}
+.sep{border:none; border-top:1px solid var(--line); margin:16px 0}
+.table{width:100%; border-collapse:collapse; font-size:13.3px}
+.table th{text-align:left; font-size:11.5px; text-transform:uppercase; letter-spacing:.6px; color:var(--muted);
+  padding:8px 10px; border-bottom:1px solid var(--line)}
+.table td{padding:9px 10px; border-bottom:1px solid #161b33; vertical-align:top}
+.table tr:last-child td{border-bottom:none}
+.list-plain{margin:6px 0 0; padding:0; list-style:none}
+.list-plain li{padding:5px 0 5px 24px; position:relative; font-size:13.5px; color:#c9cee6}
+.list-plain li::before{position:absolute; left:0; top:5px}
+.list-plain.faz li::before{content:"✅"}
+.list-plain.apr li::before{content:"🔒"}
+.list-plain.ver li::before{content:"📁"}
+.pill{font-size:11px; padding:2px 8px; border-radius:20px; background:#151a30; border:1px solid var(--line); color:var(--muted); white-space:nowrap}
+.pend{background:#3a2c0c; border-color:#8a6a1c; color:var(--warn)}
+.aprov{background:#0e2a1f; border-color:#1f6b46; color:var(--ok)}
+.rej{background:#381212; border-color:#7c2a2a; color:var(--bad)}
+.alert{display:flex; gap:11px; align-items:flex-start; border:1px solid var(--line); background:#10152a;
+  border-left:4px solid var(--gold); border-radius:9px; padding:11px 13px; font-size:13.4px; margin-bottom:10px}
+.alert.red{border-left-color:var(--bad)} .alert.yellow{border-left-color:var(--warn)} .alert.green{border-left-color:var(--ok)}
+.alert b{display:block; margin-bottom:2px}
+.toast{position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(20px); background:#10152a;
+  border:1px solid var(--gold-dim); color:var(--text); padding:11px 18px; border-radius:10px; font-size:13.5px;
+  opacity:0; pointer-events:none; transition:.25s; z-index:90; box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed; inset:0; background:rgba(4,5,10,.72); display:flex; align-items:center;
+  justify-content:center; padding:20px; z-index:80}
+.modal{width:100%; max-width:660px; max-height:88vh; overflow-y:auto; background:var(--panel);
+  border:1px solid var(--line); border-radius:16px; padding:22px; box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.modal h3{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.x{background:none; border:none; color:var(--muted); font-size:22px; cursor:pointer; line-height:1}
+.progress{height:9px; background:#12162b; border-radius:20px; overflow:hidden; border:1px solid var(--line)}
+.progress > i{display:block; height:100%; background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
+.mini{font-size:12.5px; color:var(--muted)}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:8px}
+.cal-day{background:#0d1020; border:1px solid var(--line); border-radius:11px; padding:10px; min-height:132px; cursor:pointer}
+.cal-day:hover{border-color:var(--gold-dim)}
+.cal-day.today{border-color:var(--blue-soft); box-shadow:0 0 0 1px var(--blue-soft)}
+.cal-day .dname{font-size:11px; text-transform:uppercase; color:var(--muted); letter-spacing:.6px}
+.cal-day .dnum{font-size:19px; font-weight:700; margin-bottom:6px}
+.cal-slot{font-size:11.3px; background:#12162b; border:1px solid var(--line); border-radius:7px;
+  padding:4px 6px; margin-bottom:5px; color:#c3c8e0}
+.cal-slot.ok{border-color:#1f6b46; color:var(--ok)}
+.tabbar{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+.tab{padding:6px 13px; border-radius:20px; border:1px solid var(--line); background:#10152a; cursor:pointer;
+  font-size:12.8px; color:var(--muted)}
+.tab.active{background:#1b2450; border-color:var(--blue-soft); color:#fff}
+.note{font-size:12.5px; color:var(--muted); background:#0b0e1c; border:1px dashed var(--line);
+  border-radius:9px; padding:9px 12px; margin-top:10px}
+.pre{white-space:pre-wrap; background:#0b0e1c; border:1px solid var(--line); border-radius:10px;
+  padding:14px; font-size:13px; font-family:ui-monospace,Menlo,Consolas,monospace; color:#cfd6f0; max-height:340px; overflow:auto}
+.link-card{display:flex; align-items:center; gap:14px; background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; padding:15px 17px}
+.link-card .lico{width:44px; height:44px; border-radius:11px; background:#12162b; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:21px; flex:0 0 44px}
+.link-card .lbody{flex:1; min-width:0}
+.link-card .lbody b{display:block; font-size:14.5px}
+.link-card .lbody span{font-size:12.3px; color:var(--muted); word-break:break-all}
+@media (max-width:980px){
+  .sidebar{position:fixed; left:0; top:0; transform:translateX(-100%); transition:.22s; box-shadow:0 0 60px rgba(0,0,0,.6)}
+  body.nav-open .sidebar{transform:none}
+  .hamb{display:block}
+  .content{padding:16px}
+  .cal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .cal-grid{grid-template-columns:1fr}
+  .kpi .val{font-size:22px}
+}
+</style>
+</head>
+<body>
+<!-- ===== LOGIN ===== -->
+<div id="login" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-badge">🏪</div>
+    <h1>RICK <span>STORE</span> OS</h1>
+    <p class="muted small">Sistema de Operações de Loja — Estúdio Rick Digital</p>
+    <hr class="sep">
+    <div id="loginBox"></div>
+    <div class="aviso-box" style="margin-top:16px">
+      🔒 <b>Segurança:</b> nunca digite aqui senhas da Shopee ou do TikTok. Esta é a senha <b>local</b> do
+      aplicativo (guardada apenas neste navegador). Seus acessos às plataformas são feitos nos sites oficiais.
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app" hidden>
+  <div class="scrim" data-act="closenav"></div>
+  <aside class="sidebar">
+    <div class="logo-row">
+      <div class="logo-mark">🏪</div>
+      <div>
+        <div class="logo-txt">RICK <span>STORE</span> OS</div>
+        <div class="logo-sub">Sistema de Operações de Loja</div>
+      </div>
+    </div>
+    <div class="nav-group">Operação</div>
+    <div class="nav-item" data-act="go" data-arg="dashboard"><span class="ic">🏠</span> Painel geral</div>
+    <div class="nav-item" data-act="go" data-arg="agentes"><span class="ic">🤖</span> Agentes</div>
+    <div class="nav-item" data-act="go" data-arg="aprovacoes"><span class="ic">✅</span> Aprovações <span class="badge" id="navBadge">0</span></div>
+    <div class="nav-item" data-act="go" data-arg="reunioes"><span class="ic">🕐</span> Reuniões</div>
+    <div class="nav-group">Ferramentas</div>
+    <div class="nav-item" data-act="go" data-arg="preco"><span class="ic">💲</span> Precificação</div>
+    <div class="nav-item" data-act="go" data-arg="calendario"><span class="ic">📅</span> Calendário de postagens</div>
+    <div class="nav-item" data-act="go" data-arg="ideias"><span class="ic">💡</span> Ideias de postagem</div>
+    <div class="nav-item" data-act="go" data-arg="virais"><span class="ic">🔥</span> Produtos virais</div>
+    <div class="nav-item" data-act="go" data-arg="afiliados"><span class="ic">🤝</span> Afiliados</div>
+    <div class="nav-item" data-act="go" data-arg="respostas"><span class="ic">💬</span> Respostas prontas</div>
+    <div class="nav-item" data-act="go" data-arg="checklist"><span class="ic">📋</span> Checklist diário</div>
+    <div class="nav-item" data-act="go" data-arg="relatorios"><span class="ic">📈</span> Central de relatórios</div>
+    <div class="nav-group">Sistema</div>
+    <div class="nav-item" data-act="go" data-arg="integracoes"><span class="ic">🔗</span> Integrações oficiais</div>
+    <div class="nav-item" data-act="go" data-arg="config"><span class="ic">⚙️</span> Configurações</div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <button class="hamb" data-act="togglenav">☰</button>
+      <div class="page-title" id="pageTitle">Painel geral</div>
+      <div class="spacer"></div>
+      <span class="chip" id="todayChip">—</span>
+      <button class="btn sm ghost" data-act="logout">🚪 Sair</button>
+    </div>
+
+    <div class="content">
+      <!-- PAINEL -->
+      <section class="page" id="page-dashboard">
+        <div class="row" style="margin-bottom:14px; justify-content:space-between">
+          <div>
+            <h2>Visão geral da loja</h2>
+            <p class="muted small" id="dashRef">Dados inseridos por você — a plataforma não acessa suas contas.</p>
+          </div>
+          <button class="btn blue" data-act="edit-metrics">✏️ Editar números</button>
+        </div>
+        <div class="grid g4" id="kpiBox"></div>
+        <div class="grid g2" style="margin-top:16px">
+          <div class="card">
+            <h3>🔔 Alertas que precisam de atenção</h3>
+            <div id="alertBox"></div>
+          </div>
+          <div class="card">
+            <h3>🤝 Desempenho dos afiliados e anúncios</h3>
+            <div id="perfBox"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>📌 Próximas ações pendentes de aprovação</h3>
+          <div id="dashQueue"></div>
+        </div>
+      </section>
+
+      <!-- AGENTES -->
+      <section class="page" id="page-agentes">
+        <h2>Gerenciador de equipe inteligente</h2>
+        <p class="muted small">Ative, configure e acompanhe cada agente. Nenhum agente publica nada sem sua aprovação — a menos que você permita explicitamente abaixo.</p>
+        <div id="agentList" style="margin-top:14px"></div>
+      </section>
+
+      <!-- APROVAÇÕES -->
+      <section class="page" id="page-aprovacoes">
+        <h2>Fila de aprovações</h2>
+        <p class="muted small">Toda ação que impacta vendas, preço ou dinheiro passa por aqui. Você aprova, revisa ou rejeita.</p>
+        <div class="btn-row">
+          <button class="btn gold" data-act="add-request">➕ Nova solicitação para aprovação</button>
+        </div>
+        <div class="tabbar" id="queueTabs" style="margin-top:12px"></div>
+        <div id="queueList"></div>
+      </section>
+
+      <!-- REUNIÕES -->
+      <section class="page" id="page-reunioes">
+        <h2>🕐 Reuniões da equipe — plantão 24h</h2>
+        <p class="muted small">Quatro reuniões estruturadas por dia/semana. Cada uma gera um <b>prompt pronto</b> com as suas configurações já preenchidas — cole na ferramenta de IA que você usa. A qualquer momento você também pode pedir uma reunião avulsa.</p>
+        <div class="grid g2" id="meetingCards" style="margin-top:14px"></div>
+        <div class="card">
+          <h3>📖 Histórico de reuniões</h3>
+          <div id="meetingList"></div>
+        </div>
+      </section>
+
+      <!-- PRECIFICAÇÃO -->
+      <section class="page" id="page-preco">
+        <h2>📊 Planilha de precificação automática</h2>
+        <p class="muted small">Informe seus custos reais e veja o preço de venda calculado. A fórmula é transparente: nada é oculto.</p>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>Entradas</h3>
+            <div class="row">
+              <div><label class="f">Custo do produto (R$)</label><input type="number" id="p_custo" value="35" min="0" step="0.01"></div>
+              <div><label class="f">Frete (R$)</label><input type="number" id="p_frete" value="8" min="0" step="0.01"></div>
+            </div>
+            <div class="row">
+              <div><label class="f">Embalagem (R$)</label><input type="number" id="p_embalagem" value="2" min="0" step="0.01"></div>
+              <div><label class="f">Comissão Shopee (%)</label><input type="number" id="p_comissao" value="14" min="0" step="0.1"></div>
+            </div>
+            <div class="row">
+              <div><label class="f">Taxas adicionais (%)</label><input type="number" id="p_taxas" value="2" min="0" step="0.1"></div>
+              <div><label class="f">Impostos (%)</label><input type="number" id="p_impostos" value="8" min="0" step="0.1"></div>
+            </div>
+            <div class="row">
+              <div><label class="f">Margem de lucro desejada (%)</label><input type="number" id="p_margem" value="30" min="0" step="0.1"></div>
+              <div><label class="f">Preço médio do mercado (R$)</label><input type="number" id="p_mercado" value="79.9" min="0" step="0.01"></div>
+            </div>
+            <div class="btn-row">
+              <button class="btn gold" data-act="calc-price">🧮 Calcular preço</button>
+              <button class="btn" data-act="save-price">💾 Salvar cálculo</button>
+            </div>
+          </div>
+          <div class="card" id="priceResult">
+            <h3>Resultado</h3>
+            <p class="muted small">Preencha os campos e clique em calcular.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Cálculos salvos <button class="btn sm" style="margin-left:auto" data-act="export-price">⬇️ Exportar CSV</button></h3>
+          <div id="priceList"></div>
+        </div>
+      </section>
+
+      <!-- CALENDÁRIO -->
+      <section class="page" id="page-calendario">
+        <h2>📅 Calendário de postagens — TikTok</h2>
+        <p class="muted small">Clique em um dia para ver os roteiros. Aprove para liberar a gravação.</p>
+        <div class="row" style="margin-top:12px; justify-content:space-between">
+          <div class="btn-row" style="margin:0">
+            <button class="btn sm" data-act="week-prev">◀ Semana anterior</button>
+            <button class="btn sm" data-act="week-today">Esta semana</button>
+            <button class="btn sm" data-act="week-next">Próxima semana ▶</button>
+          </div>
+          <span class="chip gold" id="weekLabel">—</span>
+        </div>
+        <div class="cal-grid" id="calGrid" style="margin-top:14px"></div>
+        <div class="note">💡 Sugestão do Agente 2: horários com melhor engajamento no Brasil são <b>12h, 18h e 21h</b>. Publique 1 vídeo por dia já é um bom começo — 3 por dia quando a rotina estiver firmada.</div>
+      </section>
+
+      <!-- IDEIAS -->
+      <section class="page" id="page-ideias">
+        <h2>💡 Biblioteca de ideias de postagem</h2>
+        <p class="muted small">30+ ideias prontas em 6 categorias + o roteiro padrão palavra-a-palavra. Nunca mais fique sem saber o que publicar.</p>
+        <div class="btn-row">
+          <button class="btn gold" data-act="random-idea">🎲 Sortear uma ideia</button>
+          <button class="btn blue" data-act="copy-script">📋 Copiar roteiro padrão</button>
+          <button class="btn" data-act="go" data-arg="calendario">📅 Ver calendário da semana</button>
+        </div>
+        <div class="tabbar" id="ideaTabs" style="margin-top:14px"></div>
+        <div class="grid g2" id="ideaList"></div>
+        <div class="card">
+          <h3>🎙️ Roteiro padrão que sempre usamos</h3>
+          <div class="pre" id="scriptTxt">🎙️ Roteiro palavra-a-palavra:
+(Cena inicial — mostre o produto ou o problema)
+"Muita gente tem essa dúvida..." / "Olha que coisa incrível..."
+(Demonstração ou explicação)
+"Isso é o [nome do produto]. Ele foi feito para resolver [problema]."
+(Benefício principal)
+"E o melhor: [vantagem que ninguém mostra]."
+(Chamada para ação honesta)
+"Disponível na nossa loja Shopee — link na bio do perfil. Corre lá e garanta o seu! 😊 Preço pode variar, confira na loja oficial."</div>
+        </div>
+      </section>
+
+      <!-- VIRAIS -->
+      <section class="page" id="page-virais">
+        <h2>🔥 Biblioteca de produtos virais</h2>
+        <p class="muted small">Lista de referência em Tecnologia e Informática. <b class="warn">Dados ilustrativos</b> — sempre confirme preço e demanda no Shopee antes de comprar estoque.</p>
+        <div class="tabbar" id="viralTabs" style="margin-top:12px"></div>
+        <div id="viralList" class="grid g2"></div>
+      </section>
+
+      <!-- AFILIADOS -->
+      <section class="page" id="page-afiliados">
+        <h2>🤝 Gestor de afiliados e parcerias</h2>
+        <p class="muted small">Sistema inteligente de comissões <b>A/B/C</b>: o app classifica cada produto pelo desempenho e <b>toda alteração de comissão passa pela sua aprovação</b>.</p>
+        <div class="card" style="margin-top:14px">
+          <h3>📊 Classificação dos produtos <span class="mini" style="font-weight:400">regra transparente — veja o motivo em cada linha</span></h3>
+          <div id="affTable"></div>
+          <hr class="sep">
+          <div class="row">
+            <div><label class="f">Produto</label><input type="text" id="affNome" placeholder="Ex.: Fone TWS"></div>
+            <div><label class="f">Cliques (7 dias)</label><input type="number" id="affCliques" min="0" value="0"></div>
+            <div><label class="f">Vendas (14 dias)</label><input type="number" id="affVendas" min="0" value="0"></div>
+            <div><label class="f">Comissão atual (%)</label><input type="number" id="affCom" min="0" step="0.5" value="12"></div>
+            <div style="align-self:flex-end"><button class="btn gold" data-act="add-aff">➕ Adicionar</button></div>
+          </div>
+          <div class="note">📋 Dados vêm do painel de afiliados da Shopee (affiliate.shopee.com.br). Copie cliques e vendas de lá e cole aqui para ver a classificação.</div>
+        </div>
+        <div class="grid g2">
+          <div class="card">
+            <h3>🚀 7 estratégias para atrair mais afiliados</h3>
+            <ul class="list-plain faz">
+              <li><b>Comissão atraente</b> — afiliado escolhe quem paga melhor</li>
+              <li><b>Vídeos e imagens prontos</b> para eles usarem — facilita o trabalho</li>
+              <li><b>Produtos com avaliações boas</b> — afiliado não quer recomendar algo ruim</li>
+              <li><b>Resposta rápida</b> — afiliado confia em lojas que atendem bem</li>
+              <li><b>Cupom exclusivo</b> para afiliados — eles têm algo especial para oferecer</li>
+              <li><b>Destaque os produtos que convertem</b> na página principal da loja</li>
+              <li><b>Agradeça publicamente</b> — quando um afiliado gerar venda, reconheça!</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>📅 Rotina semanal do painel de afiliados</h3>
+            <table class="table">
+              <tr><td><b>Segunda</b></td><td class="mini">Verificar cliques e vendas da semana anterior</td></tr>
+              <tr><td><b>Terça</b></td><td class="mini">Ajustar comissões de 2–3 produtos apenas — não mude tudo de uma vez</td></tr>
+              <tr><td><b>Quarta</b></td><td class="mini">Identificar qual produto está subindo e dar destaque</td></tr>
+              <tr><td><b>Quinta</b></td><td class="mini">Criar 1 material extra (foto/vídeo) para o produto mais divulgado</td></tr>
+              <tr><td><b>Sexta</b></td><td class="mini">Relatório: quanto entrou vs quanto pagou de comissão → ROI dos afiliados</td></tr>
+              <tr><td><b>Sáb/Dom</b></td><td class="mini">Monitoramento leve — apenas observar tendências</td></tr>
+            </table>
+            <div class="btn-row"><button class="btn blue" data-act="go" data-arg="relatorios">📈 Abrir central de relatórios</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESPOSTAS -->
+      <section class="page" id="page-respostas">
+        <h2>💬 Respostas prontas de atendimento</h2>
+        <p class="muted small">Copie e cole no chat da Shopee. Ajuste o que for específico do pedido. <b class="warn">Nunca prometa troca ou reembolso sem aprovação</b> — para isso, use a fila de aprovações.</p>
+        <div class="tabbar" id="respTabs" style="margin-top:12px"></div>
+        <div class="grid g2" id="respList"></div>
+        <div class="card">
+          <h3>⚠️ Quando o problema for sério (defeito, insatisfação)</h3>
+          <ul class="list-plain apr">
+            <li>Comece <b>sempre com empatia</b> — nunca culpe o cliente.</li>
+            <li>"Sinto muito pelo transtorno. Vou verificar isso agora e já te retorno!"</li>
+            <li>Não prometa reembolso, troca ou prazo antes da <b>sua aprovação</b>.</li>
+            <li>Registre a solicitação na fila para decidir com calma.</li>
+          </ul>
+          <div class="btn-row">
+            <button class="btn gold" data-act="add-request">🔒 Registrar pedido de troca/reembolso para aprovação</button>
+            <button class="btn" data-act="go" data-arg="aprovacoes">✅ Ver fila de aprovações</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHECKLIST -->
+      <section class="page" id="page-checklist">
+        <h2>✅ Checklist diário</h2>
+        <p class="muted small">Rotina da loja, organizada por horário e responsável.</p>
+        <div class="card" style="margin-top:14px">
+          <div class="row" style="justify-content:space-between; margin-bottom:10px">
+            <div><b id="checkCount">0/0</b> tarefas concluídas hoje</div>
+            <div class="progress" style="flex:1; max-width:280px"><i id="checkBar" style="width:0%"></i></div>
+          </div>
+          <div id="checkList"></div>
+          <hr class="sep">
+          <div class="row">
+            <div><label class="f">Nova tarefa</label><input type="text" id="newCheckTarefa" placeholder="Ex.: Atualizar estoque do Fone TWS"></div>
+            <div><label class="f">Horário</label><input type="text" id="newCheckHora" placeholder="Ex.: 20:00" style="max-width:130px"></div>
+            <div><label class="f">Responsável</label><input type="text" id="newCheckResp" placeholder="Você / Agente 2" style="max-width:170px"></div>
+            <div style="align-self:flex-end"><button class="btn gold" data-act="add-check">➕ Adicionar</button></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section class="page" id="page-relatorios">
+        <h2>📈 Central de relatórios</h2>
+        <p class="muted small">Todos os relatórios diários, semanais e mensais em um só lugar — compare períodos e veja a evolução.</p>
+        <div class="btn-row">
+          <button class="btn gold" data-act="new-report">➕ Novo relatório</button>
+        </div>
+        <div class="tabbar" id="repTabs" style="margin-top:14px"></div>
+        <div id="repList"></div>
+        <div class="card" id="compareBox" hidden>
+          <h3>⚖️ Comparação de períodos</h3>
+          <div id="compareBody"></div>
+        </div>
+      </section>
+
+      <!-- INTEGRAÇÕES -->
+      <section class="page" id="page-integracoes">
+        <h2>🔗 Integrações oficiais</h2>
+        <div class="alert yellow" style="margin-top:12px">
+          <span>⚠️</span>
+          <div><b>A plataforma NÃO faz login automático por você</b>
+          Os botões abaixo abrem apenas as páginas <b>oficiais</b> para que você faça login com segurança.
+          <b>Nunca digite sua senha da Shopee ou TikTok em ferramentas de IA ou em sites que você não abriu manualmente.</b></div>
+        </div>
+        <div class="grid" style="margin-top:14px" id="linkList"></div>
+        <div class="card">
+          <h3>🛡️ Regras de segurança de sempre</h3>
+          <ul class="list-plain faz">
+            <li>Acesse a Shopee e o TikTok apenas digitando o endereço oficial ou por botões como estes.</li>
+            <li>Nunca compartilhe código de verificação recebido por SMS/e-mail com ninguém — nem com "suporte".</li>
+            <li>Ative a verificação em duas etapas nas suas contas sempre que disponível.</li>
+            <li>Se alguém pedir sua senha para "configurar automação", é golpe. Nenhuma ferramenta precisa da sua senha.</li>
+            <li>Confira o domínio na barra de endereços antes de digitar qualquer dado de login.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- CONFIGURAÇÕES -->
+      <section class="page" id="page-config">
+        <h2>⚙️ Configurações</h2>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>🏪 Dados da loja</h3>
+            <label class="f">Nome da loja</label><input type="text" id="cfgLoja" placeholder="Estúdio Rick Tech">
+            <label class="f">Categoria principal</label><input type="text" id="cfgCategoria" placeholder="Eletrônicos">
+            <label class="f">Perfil TikTok</label><input type="text" id="cfgTiktok" placeholder="@estdio.rick.digit">
+            <label class="f">Frete grátis acima de (R$)</label><input type="number" id="cfgFrete" step="0.01" min="0">
+            <label class="f">Garantia padrão (meses)</label><input type="number" id="cfgGarantia" min="0">
+            <label class="f">Prazo de envio prometido</label><input type="text" id="cfgEnvio" placeholder="Em até 24h úteis após confirmação">
+            <div class="btn-row"><button class="btn gold" data-act="save-profile">💾 Salvar dados</button></div>
+          </div>
+          <div class="card">
+            <h3>🔐 Acesso e segurança</h3>
+            <div class="aviso-box">🔒 Suas credenciais de <b>Shopee e TikTok não são pedidas nem guardadas aqui</b>. Esta plataforma guarda apenas suas preferências locais neste navegador.</div>
+            <label class="f">Nova senha local (deixe em branco para manter)</label>
+            <input type="password" id="cfgNovaSenha" placeholder="••••••••" autocomplete="new-password">
+            <div class="btn-row">
+              <button class="btn" data-act="save-pass">🔑 Alterar senha</button>
+              <button class="btn" data-act="export-data">📤 Exportar dados</button>
+              <button class="btn" data-act="import-data">📥 Importar dados</button>
+              <button class="btn bad" data-act="wipe">🗑️ Apagar todos os dados locais</button>
+            </div>
+            <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+            <div class="note">💡 Dica: exporte um backup periodicamente. Se você abrir este arquivo em um visualizador/projeto integrado, o armazenamento pode ser temporário — em um navegador normal (Chrome, Edge, Firefox abrindo o arquivo direto) os dados ficam salvos.</div>
+            <hr class="sep">
+            <h3>👁️ Permissões dos agentes</h3>
+            <p class="mini">Escolha quem pode agir sozinho. O padrão é <b class="gold">sempre pedir aprovação</b>.</p>
+            <div id="permBox"></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>🧠 Princípios de conduta da plataforma</h3>
+          <ul class="list-plain faz">
+            <li><b>Honestidade acima de tudo:</b> nenhum agente inventa especificações ou exagera benefícios.</li>
+            <li><b>Controle do usuário:</b> nada que impacte vendas ou finanças acontece sem sua aprovação explícita.</li>
+            <li><b>Transparência:</b> sempre mostramos de onde vieram os dados e quais premissas foram usadas.</li>
+            <li><b>Segurança:</b> senhas só nos sites oficiais da Shopee e do TikTok — nunca em ferramentas de IA.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="footnote">
+        ⚠️ <b>Esta é uma ferramenta de apoio. Sempre revise e aprove as informações antes de publicar ou vender.
+        Resultados dependem de seu trabalho e dedicação.</b> Nenhum sistema garante vendas — esta plataforma
+        automatiza tarefas, organiza dados e sugere ações.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="modalHost"></div>
+
+<script>
+/* =========================================================
+   RICK STORE OS — núcleo, estado e persistência local
+   ========================================================= */
+const LS = 'rickstoreos_v1';
+let S = null;
+
+function seed(){
+  const hoje = new Date();
+  return {
+    accessHash:null,
+    profile:{ loja:'Estúdio Rick Tech', categoria:'Eletrônicos', tiktok:'@estdio.rick.digit',
+              freteGratis:79.9, garantia:6, envio:'Em até 24h úteis após confirmação do pagamento' },
+    metrics:{
+      ref:'dados de exemplo — clique em "Editar números" para inserir os seus',
+      vendasHoje:4, vendasSemana:21, faturamentoSemana:1289.70, lucroSemana:342.10, ticketMedio:61.40,
+      avaliacao:4.8, avaliacaoQtd:37, visitasSemana:875, conversao:2.4,
+      viewsTiktok:8420, cliquesTiktok:312, seguidores:640,
+      gastoAdsSemana:70, roiAds:1.4, afiliadosAtivos:6, vendasAfiliados:9
+    },
+    agents:[
+      {id:'mkt', ativo:true, modo:'aprovacao', cfg:{ freq:'Diária', cats:['Tecnologia','Informática','Acessórios'],
+          margem:30, regra:'Igual concorrência' }},
+      {id:'traf', ativo:true, modo:'aprovacao', cfg:{ horarios:['12h','18h','21h'], videosDia:3, orcamento:10,
+          roiMin:1.5, comissao:12 }},
+      {id:'design', ativo:true, modo:'aprovacao', cfg:{ estilo:'Moderno/Minimalista', cor1:'#1c3fa0', cor2:'#e8bf5a',
+          garantia:6, freteGratis:79.9 }},
+      {id:'atend', ativo:true, modo:'aprovacao', cfg:{ inicio:'09:00', fim:'18:00', resposta:30, garantia:6 }},
+      {id:'dados', ativo:true, modo:'auto', cfg:{ dia:'Sexta-feira', metaVendas:250, metaVisitas:200 }}
+    ],
+    queue:[
+      {id:'q1', agente:'mkt', tipo:'Publicar novo produto', titulo:'Fone Bluetooth TWS com ANC — estojo de carregamento',
+       detalhe:'Título: Fone Bluetooth TWS Cancelamento de Ruído 5.3 Àudio Hi-Fi 40h Estojo Carregamento\nPreço sugerido: R$ 97,90 (custo R$ 35 + frete R$ 8 + embalagem R$ 2, com 24% de taxas e 30% de margem). Preço médio do mercado: R$ 79,90 — acima dele, só publicar com diferenciação real (garantia, frete grátis, suporte).',
+       status:'pendente', data:hoje.toISOString(), link:'https://seller.shopee.com.br'},
+      {id:'q2', agente:'mkt', tipo:'Alterar preço', titulo:'Power Bank 20.000 mAh: R$ 89,90 → R$ 79,90',
+       detalhe:'Concorrente médio está em R$ 79,90. Com a alteração a margem cai de 34% para 28% — abaixo da margem mínima configurada (30%). Só vale manter em promoção pontual. Verifique se aceita margem menor antes de aprovar.',
+       status:'pendente', data:hoje.toISOString(), link:'https://seller.shopee.com.br'},
+      {id:'q3', agente:'traf', tipo:'Alterar orçamento / novo anúncio', titulo:'Shopee Ads — R$ 10,00/dia para o Fone TWS',
+       detalhe:'ROI atual do anúncio similar: 1,4 (manter). Sugestão: abrir campanha de palavra-chave "fone bluetooth anc" com teto de R$ 10/dia. Pausa automática se ROI < 1,0 por 3 dias.',
+       status:'pendente', data:hoje.toISOString(), link:'https://seller.shopee.com.br'},
+      {id:'q4', agente:'atend', tipo:'Reembolso parcial', titulo:'Pedido #20498 — devolver R$ 15,00 (produto com defeito de carregamento)',
+       detalhe:'Cliente enviou vídeo do defeito. Regra CDC: 7 dias para arrependimento; após isso, garantia. Reembolso parcial de R$ 15,00 evita devolução do produto completo.',
+       status:'pendente', data:hoje.toISOString(), link:'https://seller.shopee.com.br'},
+      {id:'q5', agente:'design', tipo:'Publicar anúncio', titulo:'Descrição nova do Smartwatch S8',
+       detalhe:'Descrição com selos de confiança, especificações verificadas e aviso de limitações (sem NFC conforme ficha do fornecedor).',
+       status:'aprovado', data:new Date(Date.now()-86400000).toISOString(), link:'https://seller.shopee.com.br'}
+    ],
+    checklist:[
+      {id:'c1', hora:'09:00', tarefa:'Responder mensagens de clientes', resp:'Agente 4', ok:false},
+      {id:'c2', hora:'10:00', tarefa:'Verificar novos pedidos e status', resp:'Você', ok:false},
+      {id:'c3', hora:'11:00', tarefa:'Ler relatório do Agente 1 — produtos em alta', resp:'Agente 1', ok:false},
+      {id:'c4', hora:'14:00', tarefa:'Gravar e postar 1º vídeo do dia', resp:'Agente 2 (roteiro)', ok:false},
+      {id:'c5', hora:'16:00', tarefa:'Gravar e postar 2º vídeo do dia', resp:'Agente 2 (roteiro)', ok:false},
+      {id:'c6', hora:'17:00', tarefa:'Verificar anúncios Shopee Ads — gastos e ROI', resp:'Agente 2', ok:false},
+      {id:'c7', hora:'18:00', tarefa:'Gravar e postar 3º vídeo do dia', resp:'Agente 2 (roteiro)', ok:false},
+      {id:'c8', hora:'19:00', tarefa:'Atualizar controle de estoque e envios', resp:'Você', ok:false},
+      {id:'c9', hora:'SEXTA', tarefa:'Preencher Relatório Semanal completo', resp:'Agente 5', ok:false}
+    ],
+    calendar:{},
+    reports:[
+      {id:'r1', tipo:'diario', titulo:'Relatório diário — exemplo', data:isoDate(hoje),
+       conteudo:'📅 DATA: hoje | RELATÓRIO — GESTOR DE MARKETPLACE\n\n🔍 PRODUTOS EM ALTA HOJE:\n1. Fone TWS com ANC — Preço médio: R$ 79,90 — Motivo: busca por áudio sem fio com cancelamento de ruído\n2. Power Bank 20.000mAh — Preço médio: R$ 89,90 — Motivo: uso constante de celular + viagens\n\n✍️ ANÚNCIOS PRONTOS:\nProduto: Fone TWS | Título: Fone Bluetooth TWS Cancelamento de Ruído 5.3 40h Estojo | Preço sugerido: R$ 79,90\n\n⚠️ ATENÇÕES: conferir a versão Bluetooth real com o fornecedor antes de publicar.\n\n📅 PRÓXIMOS PASSOS: cadastrar 2 produtos novos, revisar preço do Power Bank.\n\n*(texto de exemplo — gere o seu com o Agente 1)*'},
+      {id:'r2', tipo:'semanal', titulo:'Relatório semanal — exemplo', data:isoDate(new Date(Date.now()-7*86400000)),
+       conteudo:'📊 PERÍODO: de segunda a domingo (exemplo)\n📈 VENDAS: Total pedidos: 21 | Faturamento: R$ 1.289,70 | Ticket médio: R$ 61,40\n🏆 TOP 3 PRODUTOS: 1º Fone TWS (qtd: 8) | 2º Power Bank (qtd: 5) | 3º Hub USB-C (qtd: 3)\n📱 TRÁFEGO: Visitas: 875 | Conversão: 2,4% | Vídeos publicados: 15 | Visualizações: 8.420\n💰 AFILIADOS: Investido: R$ 70,00 | Vendas originadas: 9 | ROI: 1,4\n💡 3 DECISÕES PARA PRÓXIMA SEMANA: ✅ Manter: Fone TWS | ⚠️ Melhorar: fotos do Hub USB-C | ❌ Substituir: item sem venda em 14 dias\n\nALERTAS VERMELHOS: nenhum esta semana.\n\n*(texto de exemplo)*'}
+    ],
+    prices:[],
+    meetings:[],
+    affiliates:[
+      {id:'a1', nome:'Fone Bluetooth TWS com ANC', cliques:140, vendas:12, comissao:12},
+      {id:'a2', nome:'Power Bank 20000 mAh', cliques:95, vendas:2, comissao:10},
+      {id:'a3', nome:'Hub USB-C 4 em 1', cliques:8, vendas:0, comissao:8}
+    ],
+    weekOffset:0
+  };
+}
+
+function isoDate(d){ const x=new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); }
+function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=null; } if(!S || !S.agents) S = seed();
+  if(!S.meetings) S.meetings=[];
+  if(!S.affiliates) S.affiliates=[{id:'a1',nome:'Produto 1',cliques:0,vendas:0,comissao:12}];
+}
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
+function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
+
+/* ---------- helpers de UI ---------- */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function brl(n){ return (Number(n)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}); }
+function num(n,d){ return (Number(n)||0).toLocaleString('pt-BR',{minimumFractionDigits:d??0,maximumFractionDigits:d??0}); }
+function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('show'),2600); }
+function modal(title, body, footer){
+  document.getElementById('modalHost').innerHTML =
+    '<div class="modal-bg" data-act="modal-bg"><div class="modal">'+
+    '<h3>'+title+'<button class="x" data-act="close-modal" aria-label="Fechar">×</button></h3>'+
+    body+(footer?'<div class="btn-row">'+footer+'</div>':'')+'</div></div>';
+}
+function closeModal(){ document.getElementById('modalHost').innerHTML=''; }
+async function hash(str){
+  try{
+    if(window.crypto && crypto.subtle){
+      const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+    }
+  }catch(e){}
+  let h=5381; for(let i=0;i<str.length;i++){ h=((h<<5)+h)+str.charCodeAt(i); h|=0; }
+  return 'fb'+h.toString(16);
+}
+
+/* ---------- LOGIN ---------- */
+function renderLogin(){
+  const box = document.getElementById('loginBox');
+  if(!S.accessHash){
+    box.innerHTML =
+      '<p class="small muted">Primeiro acesso: crie uma senha local para proteger este painel.</p>'+
+      '<label class="f">Senha local (mínimo 4 caracteres)</label><input type="password" id="lp1" autocomplete="new-password">'+
+      '<label class="f">Repita a senha</label><input type="password" id="lp2" autocomplete="new-password">'+
+      '<div class="btn-row"><button class="btn gold" data-act="create-pass">✅ Criar senha e entrar</button></div>';
+  }else{
+    box.innerHTML =
+      '<p class="small muted">Digite a senha local deste painel.</p>'+
+      '<label class="f">Senha</label><input type="password" id="lp1" autocomplete="current-password">'+
+      '<div class="btn-row">'+
+      '<button class="btn gold" data-act="do-login">🔓 Entrar</button>'+
+      '<button class="btn ghost" data-act="forgot-pass">Esqueci a senha</button></div>';
+  }
+  const i=document.getElementById('lp1'); if(i) i.addEventListener('keydown',e=>{ if(e.key==='Enter'){
+    (S.accessHash?doLogin:createPass)(); }});
+}
+async function createPass(){
+  const a=document.getElementById('lp1').value, b=document.getElementById('lp2').value;
+  if(a.length<4) return toast('⚠️ A senha precisa de pelo menos 4 caracteres.');
+  if(a!==b) return toast('⚠️ As senhas não conferem.');
+  S.accessHash = await hash(a); save(); enterApp();
+}
+async function doLogin(){
+  const v=document.getElementById('lp1').value;
+  if(await hash(v)===S.accessHash) enterApp();
+  else toast('❌ Senha incorreta.');
+}
+function forgotPass(){
+  if(confirm('Redefinir a senha local? Seus dados do painel serão preservados, mas qualquer pessoa com acesso a este navegador poderá abrir o painel até criar uma nova senha.')){
+    S.accessHash=null; save(); renderLogin(); toast('Crie uma nova senha local.');
+  }
+}
+function enterApp(){
+  document.getElementById('login').hidden=true;
+  document.getElementById('app').hidden=false;
+  boot();
+}
+function logout(){ document.getElementById('app').hidden=true;
+  document.getElementById('login').hidden=false; renderLogin(); window.scrollTo(0,0); }
+
+/* ---------- navegação ---------- */
+const TITLES = {dashboard:'Painel geral', agentes:'Agentes', aprovacoes:'Aprovações', reunioes:'Reuniões da equipe',
+  preco:'Precificação', calendario:'Calendário de postagens', ideias:'Ideias de postagem', virais:'Produtos virais',
+  afiliados:'Afiliados', respostas:'Respostas prontas', checklist:'Checklist diário',
+  relatorios:'Central de relatórios', integracoes:'Integrações oficiais', config:'Configurações'};
+let PAGE='dashboard';
+function go(page){
+  PAGE=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active', p.id==='page-'+page));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.arg===page));
+  document.getElementById('pageTitle').textContent = TITLES[page]||page;
+  document.body.classList.remove('nav-open');
+  const r={dashboard:renderDashboard, agentes:renderAgents, aprovacoes:renderQueue, reunioes:renderReunioes,
+    preco:renderPricing, calendario:renderCalendar, ideias:renderIdeias, virais:renderVirais,
+    afiliados:renderAfiliados, respostas:renderRespostas, checklist:renderChecklist, relatorios:renderReports,
+    integracoes:renderLinks, config:renderConfig};
+  if(r[page]) r[page]();
+  window.scrollTo(0,0);
+}
+function refreshBadge(){
+  const n = S.queue.filter(q=>q.status==='pendente').length;
+  const b=document.getElementById('navBadge'); b.textContent=n; b.style.display = n?'':'none';
+}
+/* =========================================================
+   METADADOS DOS AGENTES
+   ========================================================= */
+const AGENTES = {
+  mkt:{ ic:'🛒', nome:'Gestor de Marketplace / Analista de E-commerce', cor:'#2a53c9',
+    resumo:'Pesquisa produtos em alta, cria títulos otimizados, calcula preço e monitora concorrentes.',
+    faz:['Pesquisa produtos em alta nas suas categorias','Sugere títulos e descrições otimizados',
+         'Calcula o preço de venda correto a partir dos seus custos','Monitora concorrentes e preço médio de mercado',
+         'Alerta se a reputação da loja baixar'],
+    apr:['Publicar novo produto','Alterar preço','Participar de campanha'],
+    ver:'Aba "Produtos virais", planilha de precificação e a fila de aprovações.',
+    campos:[
+      {k:'freq', tipo:'radio', label:'Frequência de pesquisa de produtos', opcoes:['Diária','A cada 3 dias','Semanal']},
+      {k:'cats', tipo:'chk', label:'Categorias prioridade', opcoes:['Tecnologia','Informática','Acessórios','Celulares','Áudio']},
+      {k:'margem', tipo:'num', label:'Margem de lucro mínima aceitável (%)', step:'0.1'},
+      {k:'regra', tipo:'radio', label:'Regra de preço', opcoes:['Sempre mais barato','Igual concorrência','Valor agregado']}
+    ]},
+  traf:{ ic:'📢', nome:'Gestor de Tráfego e Divulgação', cor:'#8b5cf6',
+    resumo:'Cria roteiros de vídeo, cuida do Shopee Ads e dos afiliados sem desperdiçar orçamento.',
+    faz:['Gera 3 roteiros de vídeo por dia (quantidade configurável)','Sugere horários ideais de postagem',
+         'Monitora cliques e vendas dos anúncios','Ajusta comissões dos afiliados com base em resultados',
+         'Alerta se o orçamento estourar sem retorno'],
+    apr:['Criar novo anúncio pago','Alterar orçamento','Alterar comissão dos afiliados'],
+    ver:'Aba "Calendário de postagens", fila de aprovações e relatórios.',
+    campos:[
+      {k:'horarios', tipo:'chk', label:'Horários de postagem no TikTok', opcoes:['12h','18h','21h','Personalizado: 08h']},
+      {k:'videosDia', tipo:'num', label:'Quantidade de vídeos por dia', step:'1'},
+      {k:'orcamento', tipo:'num', label:'Orçamento diário Shopee Ads (R$)', step:'0.5'},
+      {k:'roiMin', tipo:'num', label:'ROI mínimo para manter anúncio', step:'0.1'},
+      {k:'comissao', tipo:'num', label:'Comissão padrão para afiliados (%)', step:'0.5'}
+    ]},
+  design:{ ic:'🎨', nome:'Designer e Criador de Anúncios', cor:'#ec4899',
+    resumo:'Estrutura descrições completas e honestas, orienta fotos e aplica selos de confiança.',
+    faz:['Estrutura descrições completas e honestas','Orienta quais fotos tirar de cada produto',
+         'Monta infográficos com especificações','Aplica selos de confiança em todos os anúncios'],
+    apr:['Publicar qualquer anúncio novo'],
+    ver:'Fila de aprovações (descrições e anúncios aguardando você).',
+    campos:[
+      {k:'estilo', tipo:'radio', label:'Estilo visual da loja', opcoes:['Moderno/Minimalista','Colorido','Profissional/Sério']},
+      {k:'cor1', tipo:'color', label:'Cor primária da marca'},
+      {k:'cor2', tipo:'color', label:'Cor secundária da marca'},
+      {k:'garantia', tipo:'num', label:'Garantia padrão dos produtos (meses)', step:'1'},
+      {k:'freteGratis', tipo:'num', label:'Frete grátis acima de (R$)', step:'0.01'}
+    ]},
+  atend:{ ic:'💬', nome:'Atendimento e Pós-Venda', cor:'#14b8a6',
+    resumo:'Responde dúvidas com respostas padronizadas, envia rastreio e avisa você de problemas.',
+    faz:['Responde perguntas frequentes com respostas padronizadas','Envia confirmação de pedido enviado + código de rastreio',
+         'Pergunta sobre satisfação após a entrega','Identifica problemas e avisa você imediatamente'],
+    apr:['Oferecer troca','Conceder reembolso','Fazer reembolso parcial'],
+    ver:'Fila de aprovações (somente problemas sérios aparecem aqui).',
+    campos:[
+      {k:'inicio', tipo:'time', label:'Horário de atendimento — início'},
+      {k:'fim', tipo:'time', label:'Horário de atendimento — fim'},
+      {k:'resposta', tipo:'num', label:'Tempo máximo de resposta (minutos)', step:'1'},
+      {k:'garantia', tipo:'num', label:'Garantia padrão (meses)', step:'1'}
+    ]},
+  dados:{ ic:'📈', nome:'Controlador de Dados e Relatórios', cor:'#f59e0b',
+    resumo:'Monta relatórios diários e semanais, sinaliza quedas e identifica campeões e fracos.',
+    faz:['Monta relatório diário resumido','Monta relatório semanal completo com gráficos',
+         'Sinaliza quando métricas caem abaixo do esperado','Identifica os produtos campeões e os que precisam ser trocados'],
+    apr:[], ver:'Acesso livre — a "Central de relatórios" fica sempre disponível para consulta.',
+    campos:[
+      {k:'dia', tipo:'radio', label:'Dia do relatório semanal', opcoes:['Sexta-feira','Domingo']},
+      {k:'metaVendas', tipo:'num', label:'Meta de vendas por dia (R$)', step:'0.01'},
+      {k:'metaVisitas', tipo:'num', label:'Meta de visitas por dia', step:'1'}
+    ]}
+};
+function agent(id){ return S.agents.find(a=>a.id===id); }
+
+/* =========================================================
+   PAINEL
+   ========================================================= */
+function renderDashboard(){
+  const m=S.metrics;
+  document.getElementById('dashRef').textContent = 'Última referência: '+m.ref;
+  const kpis=[
+    ['Vendas hoje', num(m.vendasHoje), 'semana: '+num(m.vendasSemana)+' pedidos'],
+    ['Faturamento (semana)', brl(m.faturamentoSemana), 'lucro estimado: '+brl(m.lucroSemana)],
+    ['Ticket médio', brl(m.ticketMedio), 'meta diária: '+brl(agent('dados').cfg.metaVendas)],
+    ['Avaliação da loja', num(m.avaliacao,1)+' ⭐', num(m.avaliacaoQtd)+' avaliações'],
+    ['Visualizações TikTok', num(m.viewsTiktok), 'semana: '+num(m.cliquesTiktok)+' cliques na bio'],
+    ['Visitas à loja (semana)', num(m.visitasSemana), 'conversão: '+num(m.conversao,1)+'%'],
+    ['Shopee Ads (semana)', brl(m.gastoAdsSemana), 'ROI: '+num(m.roiAds,2)+' — '+roiVeredito(m.roiAds)],
+    ['Afiliados', num(m.afiliadosAtivos)+' ativos', num(m.vendasAfiliados)+' vendas originadas']
+  ];
+  document.getElementById('kpiBox').innerHTML = kpis.map(k=>
+    '<div class="kpi"><div class="lab">'+k[0]+'</div><div class="val">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('');
+
+  const pend = S.queue.filter(q=>q.status==='pendente').length;
+  const alerts=[];
+  if(m.avaliacao<4.7) alerts.push(['red','⭐ Avaliação abaixo de 4,7','Avaliação em '+num(m.avaliacao,1)+'. Aja imediatamente: responda avaliações negativas e revise qualidade/fotos.']);
+  if(m.conversao<2) alerts.push(['yellow','📉 Conversão abaixo de 2%','Visitas não estão virando vendas. Revise fotos, preço e título (peça ao Agente 1 e 3).']);
+  if(m.roiAds<1) alerts.push(['red','💰 Anúncio gastando sem retorno','ROI em '+num(m.roiAds,2)+'. Regra do Agente 2: ROI abaixo de 1,0 → pausar anúncio.']);
+  if(m.roiAds>=1 && m.roiAds<1.5) alerts.push(['yellow','🔁 Anúncio no limite','ROI entre 1,0 e 1,5 → manter, sem aumentar orçamento ainda.']);
+  if(pend) alerts.push(['','✅ '+pend+' ação(ões) aguardando sua aprovação','Nada é publicado sem você. Aba "Aprovações".']);
+  if(!alerts.length) alerts.push(['green','✅ Sem alertas críticos','Métricas dentro dos parâmetros configurados. Continue a rotina diária.']);
+  document.getElementById('alertBox').innerHTML = alerts.map(a=>
+    '<div class="alert '+a[0]+'"><span>'+({red:'🔴',yellow:'🟡',green:'🟢'}[a[0]]||'🔵')+'</span><div><b>'+a[1]+'</b>'+a[2]+'</div></div>').join('');
+
+  document.getElementById('perfBox').innerHTML =
+    '<table class="table"><tr><th>Indicador</th><th>Valor</th><th>Regra do agente</th></tr>'+
+    '<tr><td>ROI Shopee Ads</td><td>'+num(m.roiAds,2)+'</td><td class="mini">'+roiRegra(m.roiAds)+'</td></tr>'+
+    '<tr><td>Comissão padrão afiliados</td><td>'+num(agent('traf').cfg.comissao,1)+'%</td><td class="mini">Mais vendas → 13–15%; sem cliques em 7 dias → revisar</td></tr>'+
+    '<tr><td>Vendas via afiliados</td><td>'+num(m.vendasAfiliados)+' de '+num(m.vendasSemana)+'</td><td class="mini">'+pct(m.vendasAfiliados,m.vendasSemana)+'% das vendas da semana</td></tr>'+
+    '<tr><td>Orçamento diário</td><td>'+brl(agent('traf').cfg.orcamento)+'</td><td class="mini">Teto diário — estourar sem retorno gera alerta</td></tr></table>';
+
+  const q = S.queue.filter(x=>x.status==='pendente').slice(0,4);
+  document.getElementById('dashQueue').innerHTML = q.length ? q.map(itemHTML).join('') :
+    '<p class="muted small">Nada pendente. Tudo aprovado por você. 🎉</p>';
+  refreshBadge();
+}
+function roiVeredito(r){ return r>=1.5?'aumentar':(r>=1?'manter':'pausar'); }
+function roiRegra(r){ return r>=1.5?'ROI > 1,5 → Aumentar':(r>=1?'ROI 1,0–1,5 → Manter':'ROI < 1,0 → Pausar'); }
+function pct(a,b){ return b? Math.round(a/b*100):0; }
+
+/* =========================================================
+   AGENTES
+   ========================================================= */
+function campoHTML(ag,c){
+  const v=ag.cfg[c.k];
+  if(c.tipo==='radio') return '<div class="check-line" style="flex-wrap:wrap; gap:14px">'+
+    c.opcoes.map(o=>'<label class="check-line" style="padding:0"><input type="radio" name="f_'+ag.id+'_'+c.k+'" value="'+esc(o)+'"'+
+      (v===o?' checked':'')+' data-act="cfg" data-arg="'+ag.id+'|'+c.k+'|radio"> '+esc(o)+'</label>').join('')+'</div>';
+  if(c.tipo==='chk'){ const arr=Array.isArray(v)?v:[];
+    return c.opcoes.map(o=>'<label class="check-line"><input type="checkbox" value="'+esc(o)+'"'+
+      (arr.includes(o)?' checked':'')+' data-act="cfg" data-arg="'+ag.id+'|'+c.k+'|chk"> '+esc(o)+'</label>').join(''); }
+  if(c.tipo==='color') return '<input type="color" value="'+esc(v||'#000000')+'" data-act="cfg" data-arg="'+ag.id+'|'+c.k+'|val">';
+  const type = c.tipo==='time'?'time':(c.tipo==='num'?'number':'text');
+  return '<input type="'+type+'" value="'+esc(v==null?'':v)+'" '+(c.step?'step="'+c.step+'"':'')+
+    ' data-act="cfg" data-arg="'+ag.id+'|'+c.k+'|val">';
+}
+function renderAgents(){
+  document.getElementById('agentList').innerHTML = S.agents.map(ag=>{
+    const meta=AGENTES[ag.id];
+    const pend = S.queue.filter(q=>q.agente===ag.id && q.status==='pendente').length;
+    return '<div class="card" style="border-left:4px solid '+meta.cor+'">'+
+      '<div class="row" style="justify-content:space-between; align-items:flex-start">'+
+        '<div style="flex:1 1 380px"><h3>'+meta.ic+' '+esc(meta.nome)+'</h3><p class="muted small" style="max-width:640px">'+esc(meta.resumo)+'</p></div>'+
+        '<div class="row" style="flex:0 1 auto; gap:8px; align-items:center; justify-content:flex-end">'+
+          '<span class="chip '+(ag.ativo?'on':'off')+'">'+(ag.ativo?'● Ativo':'○ Inativo')+'</span>'+
+          (pend?'<span class="chip pend">'+pend+' pendente(s)</span>':'')+
+          '<label class="check-line" style="padding:0"><input type="checkbox" '+(ag.ativo?'checked':'')+
+            ' data-act="toggle-agent" data-arg="'+ag.id+'"> Ativado</label>'+
+        '</div>'+
+      '</div>'+
+      '<div class="grid g2">'+
+        '<div><h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted)">⚙️ Painel de controle</h4>'+
+          meta.campos.map(c=>'<label class="f">'+esc(c.label)+'</label>'+campoHTML(ag,c)).join('')+'</div>'+
+        '<div>'+
+          '<h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted)">O que ele FAZ automaticamente</h4>'+
+          '<ul class="list-plain faz">'+meta.faz.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+          '<h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted); margin-top:10px">🔒 Sempre pede aprovação para</h4>'+
+          (meta.apr.length?'<ul class="list-plain apr">'+meta.apr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'
+            :'<p class="mini ok">Acesso livre — apenas visualização, sem ações de risco.</p>')+
+          '<h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted); margin-top:10px">📁 Onde VER os resultados</h4>'+
+          '<ul class="list-plain ver"><li>'+esc(meta.ver)+'</li></ul>'+
+        '</div>'+
+      '</div>'+
+      '<hr class="sep">'+
+      '<div class="btn-row">'+
+        '<button class="btn blue" data-act="gen-report" data-arg="'+ag.id+'">📝 Gerar relatório deste agente</button>'+
+        '<button class="btn" data-act="go" data-arg="aprovacoes">✅ Ver fila de aprovações</button>'+
+        (ag.id==='traf'?'<button class="btn" data-act="go" data-arg="calendario">📅 Ver calendário</button>':'')+
+        (ag.id==='mkt'?'<button class="btn" data-act="go" data-arg="preco">💲 Abrir precificação</button>':'')+
+      '</div></div>';
+  }).join('');
+}
+function setCfg(arg, el){
+  const [id,key,kind]=arg.split('|'); const ag=agent(id); if(!ag) return;
+  if(kind==='chk'){ const arr=Array.isArray(ag.cfg[key])?ag.cfg[key]:[];
+    ag.cfg[key] = el.checked ? arr.concat([el.value]) : arr.filter(x=>x!==el.value);
+  } else if(kind==='radio'){ ag.cfg[key]=el.value; }
+  else { ag.cfg[key] = el.type==='number'? (el.value===''?'':Number(el.value)) : el.value; }
+  save();
+}
+function toggleAgent(id){
+  const ag=agent(id); ag.ativo=!ag.ativo;
+  ag.modo = ag.ativo ? (ag.modo==='off'?'aprovacao':ag.modo) : 'off';
+  save(); renderAgents(); refreshBadge();
+  toast((ag.ativo?'✅ ':'⏸️ ')+AGENTES[id].nome+(ag.ativo?' ativado.':' pausado.'));
+}
+/* =========================================================
+   FILA DE APROVAÇÕES
+   ========================================================= */
+let queueFilter='pendente';
+function itemHTML(q){
+  const meta=AGENTES[q.agente]||{ic:'🤖',nome:'Agente'};
+  const st={pendente:'pend',aprovado:'aprov',revisado:'pend',rejeitado:'rej'}[q.status];
+  const stTxt={pendente:'Pendente',aprovado:'Aprovado',revisado:'Em revisão',rejeitado:'Rejeitado'}[q.status];
+  return '<div class="card" style="margin-bottom:12px">'+
+    '<div class="row" style="justify-content:space-between; align-items:flex-start">'+
+      '<div style="flex:1 1 340px">'+
+        '<div class="row" style="gap:8px; flex:0 0 auto"><span class="pill">'+meta.ic+' '+esc(meta.nome)+'</span>'+
+        '<span class="pill">'+esc(q.tipo)+'</span><span class="pill '+st+'">'+stTxt+'</span></div>'+
+        '<h3 style="margin-top:8px">'+esc(q.titulo)+'</h3>'+
+        '<div class="mini" style="white-space:pre-wrap">'+esc(q.detalhe)+'</div>'+
+        '<div class="tiny muted" style="margin-top:6px">Criado em '+new Date(q.data).toLocaleString('pt-BR')+'</div>'+
+      '</div>'+
+      (q.status==='pendente' ?
+        '<div class="btn-row" style="flex:0 0 auto; margin:0; flex-direction:column">'+
+          '<button class="btn gold" data-act="dec" data-arg="'+q.id+'|aprovado">✅ APROVAR</button>'+
+          '<button class="btn warn" data-act="dec" data-arg="'+q.id+'|revisado">⚠️ REVISAR</button>'+
+          '<button class="btn bad" data-act="dec" data-arg="'+q.id+'|rejeitado">❌ REJEITAR</button>'+
+        '</div>'
+        : '<div class="btn-row" style="flex:0 0 auto; margin:0; flex-direction:column">'+
+          '<button class="btn ghost sm" data-act="dec" data-arg="'+q.id+'|pendente">↩️ Voltar para pendente</button></div>')+
+    '</div>'+
+    (q.status==='aprovado' ? '<div class="btn-row"><a class="btn blue" target="_blank" rel="noopener" href="'+esc(q.link||'https://seller.shopee.com.br')+'">🔗 IR PARA PLATAFORMA e executar</a>'+
+      '<span class="mini" style="align-self:center">Aprovação registrada — a ação em si é feita por você na plataforma oficial.</span></div>' : '')+
+  '</div>';
+}
+function renderQueue(){
+  const tabs=[['pendente','Pendentes'],['aprovado','Aprovados'],['revisado','Em revisão'],['rejeitado','Rejeitados'],['todos','Todos']];
+  document.getElementById('queueTabs').innerHTML = tabs.map(t=>
+    '<span class="tab '+(queueFilter===t[0]?'active':'')+'" data-act="qfilter" data-arg="'+t[0]+'">'+t[1]+
+    ' ('+(t[0]==='todos'?S.queue.length:S.queue.filter(q=>q.status===t[0]).length)+')</span>').join('');
+  const list=S.queue.filter(q=>queueFilter==='todos'||q.status===queueFilter)
+    .sort((a,b)=> new Date(b.data)-new Date(a.data));
+  document.getElementById('queueList').innerHTML = list.length ? list.map(itemHTML).join('') :
+    '<div class="card"><p class="muted">Nenhum item nesta aba.</p></div>';
+  refreshBadge();
+}
+function decide(arg){
+  const [id,st]=arg.split('|'); const q=S.queue.find(x=>x.id===id); if(!q) return;
+  q.status=st; save();
+  const msg={aprovado:'✅ Aprovado! Clique em "IR PARA PLATAFORMA" para executar na página oficial.',
+    revisado:'⚠️ Marcado para revisão.',
+    rejeitado:'❌ Rejeitado — o agente vai sugerir outra coisa.',
+    pendente:'↩️ Voltou para a fila.'}[st];
+  toast(msg);
+  go(PAGE);
+}
+function addRequest(){
+  modal('➕ Nova solicitação para aprovação',
+    '<label class="f">Agente responsável</label><select id="nrAg">'+
+      S.agents.map(a=>'<option value="'+a.id+'">'+AGENTES[a.id].ic+' '+esc(AGENTES[a.id].nome)+'</option>').join('')+'</select>'+
+    '<label class="f">Tipo de ação</label><input type="text" id="nrTipo" placeholder="Ex.: Publicar novo produto">'+
+    '<label class="f">Título</label><input type="text" id="nrTitulo" placeholder="Ex.: Hub USB-C 4 em 1 — R$ 69,90">'+
+    '<label class="f">Detalhes (custos, premissas, dados usados)</label><textarea id="nrDet" placeholder="Transparência: de onde vieram os dados e quais premissas foram usadas."></textarea>',
+    '<button class="btn gold" data-act="save-request">✅ Enviar para a fila</button>');
+}
+function saveRequest(){
+  const t=document.getElementById('nrTitulo').value.trim();
+  if(!t) return toast('⚠️ Dê um título para a solicitação.');
+  S.queue.unshift({id:uid(), agente:document.getElementById('nrAg').value,
+    tipo:document.getElementById('nrTipo').value.trim()||'Ação', titulo:t,
+    detalhe:document.getElementById('nrDet').value.trim()||'—', status:'pendente',
+    data:new Date().toISOString(), link:'https://seller.shopee.com.br'});
+  save(); closeModal(); toast('Adicionada à fila de aprovações.'); go('aprovacoes');
+}
+
+/* =========================================================
+   RELATÓRIOS DOS AGENTES (gera prompt para a IA)
+   ========================================================= */
+function genReport(id){
+  const ag=agent(id), c=ag.cfg, meta=AGENTES[id];
+  const hoje=new Date().toLocaleDateString('pt-BR');
+  let txt='';
+  if(id==='mkt') txt=
+`# AGENTE 1 — Gestor de Marketplace / Analista de E-commerce
+VOCÊ É: Especialista em Shopee — Estúdio Rick Digital
+MISSÃO: Pesquisar produtos virais, criar títulos otimizados, calcular preço justo e monitorar concorrentes. Sempre honesto e prático.
+
+CONFIGURAÇÃO ATUAL DO USUÁRIO:
+- Frequência de pesquisa: ${c.freq}
+- Categorias prioridade: ${(c.cats||[]).join(', ')}
+- Margem de lucro mínima: ${c.margem}%
+- Regra de preço: ${c.regra}
+
+REGRAS:
+- Fórmula do título: [Marca] + [Produto] + [Características] + [Diferencial] (máx 120 caracteres)
+- Fórmula de preço: (Custo + Frete + Embalagem) ÷ (1 − 0,14 comissão − 0,02 taxa − impostos − margem)
+- Sempre mencionar limites e especificações reais — nunca exagerar
+- Se tiver dúvida: "Verifique essa informação antes de publicar"
+- Nunca prometa resultados garantidos
+
+FORMATO DE RESPOSTA:
+📅 DATA: ${hoje} | RELATÓRIO — GESTOR DE MARKETPLACE
+🔍 PRODUTOS EM ALTA HOJE:
+1. Nome — Preço médio: R$ ___ — Motivo: ___
+✍️ ANÚNCIOS PRONTOS:
+Produto: ___ | Título: ___ | Preço sugerido: R$ ___
+⚠️ ATENÇÕES: ___
+📅 PRÓXIMOS PASSOS: ___`;
+  if(id==='traf') txt=
+`# AGENTE 2 — Gestor de Tráfego e Divulgação
+VOCÊ É: Especialista em tráfego — Shopee Ads + TikTok
+MISSÃO: Criar conteúdo que funciona e otimizar anúncios sem desperdiçar dinheiro. Resultados reais, não apenas visualizações.
+
+CONFIGURAÇÃO ATUAL DO USUÁRIO:
+- Horários de postagem: ${(c.horarios||[]).join(' | ')}
+- Vídeos por dia: ${c.videosDia}
+- Orçamento diário Shopee Ads: R$ ${c.orcamento}
+- ROI mínimo para manter anúncio: ${c.roiMin}
+- Comissão padrão de afiliados: ${c.comissao}%
+
+REGRAS:
+- Horários recomendados (Brasília): 12h | 18h | 21h
+- Regra Shopee Ads: ROI > 1,5 → Aumentar; ROI 1,0–1,5 → Manter; ROI < 1,0 → Pausar
+- Comissão afiliados: Mais vendas → 13–15%; Cliques sem venda → 8–10%; Sem cliques em 7 dias → 0% ou trocar produto
+- Sempre diga onde comprar: "Link na bio — loja oficial Shopee"
+- Nunca prometa o que o produto não faz
+
+FORMATO DE RESPOSTA:
+📅 RELATÓRIO TRÁFEGO — Data: ${hoje}
+📱 PRÓXIMOS ${c.videosDia} VÍDEOS:
+⏰ [Horário] — Tema: ___ > Roteiro: ___
+💰 SHOPEE ADS: Gastos R$ ___ | Cliques ___ | Vendas ___ | ROI ___ | Decisão: ___
+🤝 AFILIADOS: Produto A: 12% | Produto B: 15% — Motivo: ___
+💡 IDEIA: ___`;
+  if(id==='design') txt=
+`# AGENTE 3 — Designer e Redator de Anúncios
+VOCÊ É: Especialista em e-commerce
+MISSÃO: Criar anúncios claros, completos e honestos que geram confiança. Uma boa descrição reduz devoluções!
+
+CONFIGURAÇÃO ATUAL DO USUÁRIO:
+- Estilo visual: ${c.estilo}
+- Cores: primária ${c.cor1} | secundária ${c.cor2}
+- Garantia padrão: ${c.garantia} meses
+- Frete grátis acima de: R$ ${c.freteGratis}
+
+ESTRUTURA PADRÃO DE DESCRIÇÃO:
+📌 [NOME DO PRODUTO] — LINHA DESTAQUE
+✨ POR QUE ESCOLHER? → Benefício 1 → Benefício 2 → Benefício 3
+📋 ESPECIFICAÇÕES TÉCNICAS
+📦 O QUE VOCÊ RECEBE
+✅ NOSSOS COMPROMISSOS: Nota Fiscal | Envio em ${S.profile.envio} | Garantia de ${c.garantia} meses | Suporte
+⚠️ INFORMAÇÃO IMPORTANTE (limitações reais — seja transparente!)
+
+GUIA DE FOTOS: 1) Capa limpa e iluminada 2) Detalhe especial 3) Embalagem e conteúdo 4) Em uso real 5) Especificações
+
+SAÍDA: descrição completa pronta para copiar e colar na Shopee + guia de fotos.
+NUNCA invente especificação — marque "confirmar com fornecedor" quando não souber.`;
+  if(id==='atend') txt=
+`# AGENTE 4 — Atendimento e Pós-Venda
+VOCÊ É: Atendente amigável e honesto
+MISSÃO: Responder dúvidas rapidamente e manter clientes satisfeitos.
+
+CONFIGURAÇÃO ATUAL DO USUÁRIO:
+- Horário de atendimento: das ${c.inicio} às ${c.fim}
+- Tempo máximo de resposta: ${c.resposta} minutos
+- Garantia padrão: ${c.garantia} meses
+
+RESPOSTAS PRONTAS:
+❓ Tem em estoque? → "Olá! Sim, disponível para pronta entrega 😊 Após a confirmação do pagamento, enviamos no mesmo dia útil!"
+❓ Tem garantia? → "Sim! Oferecemos garantia de ${c.garantia} meses contra defeitos de fabricação."
+❓ Posso devolver? → "Claro! Seguimos o CDC: até 7 dias após recebimento, sem uso e na embalagem original."
+❓ É original? → "Trabalhamos com produtos [informar procedência]. Enviamos com Nota Fiscal em seu nome!"
+
+MENSAGENS AUTOMÁTICAS:
+✅ Pedido enviado: "Olá! Seu pedido foi despachado hoje 📦 Código de rastreio: [código]."
+✅ 3 dias após entrega: "Olá! Tudo certo com seu pedido? 😊 Sua avaliação é muito importante para nós."
+
+REGRAS: Se não souber → "Vou verificar e já te retorno!" Nunca prometa reembolso sem aprovação.
+PERGUNTA DO USUÁRIO: `;
+  if(id==='dados') txt=
+`# AGENTE 5 — Relatórios e Análise de Resultados
+VOCÊ É: Analista de dados objetivo
+MISSÃO: Transformar números em decisões simples e práticas. Gráficos e tabelas > textos longos.
+
+CONFIGURAÇÃO ATUAL DO USUÁRIO:
+- Relatório semanal: ${c.dia}
+- Meta de vendas por dia: R$ ${c.metaVendas}
+- Meta de visitas por dia: ${c.metaVisitas}
+
+DADOS DE EXEMPLO PARA O CÁLCULO (substitua pelos números reais):
+Vendas hoje/semana, faturamento, ticket médio, top 3 produtos, visitas, conversão, vídeos publicados, visualizações, investido em ads/afiliados, ROI.
+
+RELATÓRIO SEMANAL:
+📊 PERÍODO: de ___ a ___
+📈 VENDAS: Total pedidos: ___ | Faturamento: R$ ___ | Ticket médio: R$ ___
+🏆 TOP 3 PRODUTOS: 1º ___ (qtd: ___) | 2º ___ | 3º ___
+📱 TRÁFEGO: Visitas: ___ | Conversão: ___% | Vídeos publicados: ___ | Visualizações: ___
+💰 AFILIADOS: Investido: R$ ___ | Vendas originadas: R$ ___ | ROI: ___
+💡 3 DECISÕES PARA PRÓXIMA SEMANA: ✅ Manter: ___ | ⚠️ Melhorar: ___ | ❌ Substituir: ___
+
+ALERTAS VERMELHOS:
+⚠️ Vendas caíram >30% em 3 dias → investigar
+⚠️ Conversão <2% → rever foto/preço/título
+⚠️ Avaliação <4.7 ⭐ → ação imediata`;
+  modal('📝 '+meta.ic+' '+esc(meta.nome)+' — prompt do relatório',
+    '<p class="mini">Copie o texto abaixo e cole na ferramenta de IA que você usa. Os números de exemplo precisam ser trocados pelos reais.</p>'+
+    '<div class="pre" id="repTxt">'+esc(txt)+'</div>',
+    '<button class="btn gold" data-act="copy-rep">📋 Copiar prompt</button>'+
+    '<button class="btn" data-act="save-rep" data-arg="'+id+'">💾 Salvar na central de relatórios</button>');
+}
+function copyRep(){ const t=document.getElementById('repTxt').textContent;
+  navigator.clipboard?.writeText(t).then(()=>toast('📋 Prompt copiado!'),()=>toast('Selecione e copie manualmente.')); }
+function saveRep(id){
+  const t=document.getElementById('repTxt').textContent;
+  S.reports.unshift({id:uid(), tipo:'diario', titulo:AGENTES[id].nome+' — '+new Date().toLocaleDateString('pt-BR'),
+    data:isoDate(new Date()), conteudo:t}); save(); closeModal();
+  toast('💾 Salvo na central de relatórios.'); go('relatorios');
+}
+/* =========================================================
+   PRECIFICAÇÃO
+   ========================================================= */
+function calcPrice(){
+  const g=id=>Number(document.getElementById(id).value)||0;
+  const custo=g('p_custo'), frete=g('p_frete'), emb=g('p_embalagem');
+  const com=g('p_comissao')/100, tax=g('p_taxas')/100, imp=g('p_impostos')/100, mar=g('p_margem')/100;
+  const base=custo+frete+emb;
+  const divisor=1-com-tax-imp-mar;
+  const box=document.getElementById('priceResult');
+  if(divisor<=0.05){
+    box.innerHTML='<h3>Resultado</h3><div class="alert red"><span>⛔</span><div><b>Fórmula impossível</b>'+
+      'Comissão + taxas + impostos + margem precisam somar menos de 95%. Reduza algum percentual.</div></div>';
+    return null;
+  }
+  const preco=base/divisor;
+  const lucro=preco*mar;
+  const liq=preco-base-preco*(com+tax+imp);
+  const mercado=g('p_mercado');
+  let comp='<p class="muted small">Informe o preço médio do mercado para comparar.</p>';
+  if(mercado>0){
+    const dif=(preco-mercado)/mercado*100;
+    const cls=dif<0?'ok':(dif>5?'warn':'gold');
+    comp='<div class="alert '+(dif<0?'green':(dif>5?'yellow':''))+'"><span>⚖️</span><div><b>Comparação com o mercado</b>'+
+      'Preço médio: <b>'+brl(mercado)+'</b> · Seu preço: <b>'+brl(preco)+'</b><br>'+
+      'Você fica <b class="'+cls+'">'+(dif<0?'MAIS BARATO em '+num(Math.abs(dif),1)+'%':(dif>0?'MAIS CARO em '+num(dif,1)+'%':'no mesmo preço'))+'</b>.'+
+      (dif>5?'<br><span class="mini">Preço acima do mercado pode reduzir conversão — confira se há diferenciação real (garantia, frete, suporte).</span>':'')+
+      (dif<-10?'<br><span class="mini">Muito abaixo do mercado: confira se a margem ainda cobre custos ocultos (embalagem extra, devoluções, impostos).</span>':'')+
+      '</div></div>';
+  }
+  box.innerHTML='<h3>Resultado</h3>'+
+    '<div class="kpi" style="margin-bottom:10px"><div class="lab">Preço final de venda sugerido</div>'+
+      '<div class="val gold">'+brl(preco)+'</div>'+
+      '<div class="sub">= ('+brl(base)+' de custo) ÷ (1 − '+num(com*100,1)+'% − '+num(tax*100,1)+'% − '+num(imp*100,1)+'% − '+num(mar*100,1)+'%)</div></div>'+
+    '<table class="table">'+
+      '<tr><td>Custo + frete + embalagem</td><td><b>'+brl(base)+'</b></td></tr>'+
+      '<tr><td>Comissão Shopee ('+num(com*100,1)+'%)</td><td>− '+brl(preco*com)+'</td></tr>'+
+      '<tr><td>Taxas ('+num(tax*100,1)+'%)</td><td>− '+brl(preco*tax)+'</td></tr>'+
+      '<tr><td>Impostos ('+num(imp*100,1)+'%)</td><td>− '+brl(preco*imp)+'</td></tr>'+
+      '<tr><td><b>Lucro líquido estimado</b></td><td><b class="ok">'+brl(liq)+'</b></td></tr>'+
+      '<tr><td>Margem pretendida</td><td>'+num(mar*100,1)+'% = '+brl(lucro)+'</td></tr>'+
+    '</table>'+comp+
+    '<div class="note">Transparência: esta é uma estimativa. Não considera custos variáveis como embalagem extra, devoluções, cupons, frete grátis parcial e capilaridade de tributos — ajuste os percentuais à sua realidade.</div>';
+  return {preco:preco, lucro:liq, base:base};
+}
+function savePrice(){
+  const r=calcPrice(); if(!r) return;
+  const g=id=>Number(document.getElementById(id).value)||0;
+  S.prices.unshift({id:uid(), data:isoDate(new Date()), custo:g('p_custo'), frete:g('p_frete'),
+    emb:g('p_embalagem'), com:g('p_comissao'), tax:g('p_taxas'), imp:g('p_impostos'),
+    mar:g('p_margem'), mercado:g('p_mercado'), preco:r.preco, lucro:r.lucro});
+  save(); renderPricing(); toast('💾 Cálculo salvo.');
+}
+function renderPricing(){
+  const box=document.getElementById('priceList');
+  if(!S.prices.length){ box.innerHTML='<p class="muted small">Nenhum cálculo salvo ainda.</p>'; return; }
+  box.innerHTML='<table class="table"><tr><th>Data</th><th>Custo</th><th>Margem</th><th>Preço final</th><th>Lucro liq.</th><th></th></tr>'+
+    S.prices.map(p=>'<tr><td>'+p.data+'</td><td>'+brl(p.custo+p.frete+p.emb)+'</td><td>'+num(p.mar,1)+'%</td>'+
+    '<td class="gold"><b>'+brl(p.preco)+'</b></td><td class="ok">'+brl(p.lucro)+'</td>'+
+    '<td><button class="btn sm bad" data-act="del-price" data-arg="'+p.id+'">🗑</button></td></tr>').join('')+'</table>';
+}
+function exportPrice(){
+  if(!S.prices.length) return toast('⚠️ Nada para exportar.');
+  const head='Data;Custo;Frete;Embalagem;Comissao%;Taxas%;Impostos%;Margem%;PrecoFinal;LucroLiquido;PrecoMercado';
+  const rows=S.prices.map(p=>[p.data,p.custo,p.frete,p.emb,p.com,p.tax,p.imp,p.mar,
+    p.preco.toFixed(2),p.lucro.toFixed(2),p.mercado].join(';'));
+  download('precificacao-rick-store-os.csv', head+'\n'+rows.join('\n'));
+}
+function download(nome, conteudo, mime){
+  const csv = /\.csv$/i.test(nome);
+  const b=new Blob([(csv?'\ufeff':'')+conteudo],{type:(mime||'text/plain')+';charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=nome; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000); toast('⬇️ Arquivo gerado: '+nome);
+}
+
+/* =========================================================
+   CALENDÁRIO DE POSTAGENS
+   ========================================================= */
+const PRODUTOS_VID=['Fone Bluetooth TWS com ANC','Smartwatch com chamadas','Power Bank 20.000 mAh','Hub USB-C 4 em 1','Teclado Mecânico Gamer'];
+const TEMAS=['Apresentação','Demonstração','Pergunta e Resposta'];
+function startOfWeek(off){
+  const d=new Date(); const day=(d.getDay()+6)%7; d.setDate(d.getDate()-day+off*7);
+  d.setHours(0,0,0,0); return d;
+}
+function ensureWeek(){
+  const ini=startOfWeek(S.weekOffset||0);
+  for(let i=0;i<7;i++){
+    const key=isoDate(new Date(ini.getTime()+i*86400000));
+    if(!S.calendar[key]){
+      const horas=(agent('traf').cfg.horarios||['12h','18h','21h']).filter(h=>h!=='Personalizado: 08h');
+      const hs=horas.length?horas:['12h','18h','21h'];
+      S.calendar[key]=hs.map((h,j)=>{
+        const p=PRODUTOS_VID[(i*hs.length+j)%PRODUTOS_VID.length];
+        const t=TEMAS[j%TEMAS.length];
+        return {hora:h, tema:p+' — '+t, roteiro:roteiro(t,p,h), status:'pendente'};
+      });
+    }
+  }
+  save();
+}
+function roteiro(t,p,h){
+  if(t==='Apresentação') return 'Gancho (3s): "Você já perdeu tempo com '+p.split(' ')[0]+' ruim?" → Mostre o produto → 3 benefícios rápidos → Fim: "Link na bio — loja oficial Shopee". Duração: 25–35s. Grave com luz natural e mostre o produto de perto.';
+  if(t==='Demonstração') return 'Abra direto mostrando o produto funcionando → teste real (sem cortes escondidos) → mostre detalhe que ninguém mostra → CTA: "Link na bio". Duração: 30–45s. Filme em ângulos: frente, lateral, em uso.';
+  return 'Responda uma dúvida real de cliente sobre '+p+': "Serve pra quê?" / "Dura bateria?" → Responda com honestidade, incluindo limitações → CTA: "Link na bio — loja oficial Shopee". Duração: 20–30s.';
+}
+function renderCalendar(){
+  ensureWeek();
+  const ini=startOfWeek(S.weekOffset||0);
+  const fim=new Date(ini.getTime()+6*86400000);
+  document.getElementById('weekLabel').textContent =
+    ini.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'})+' → '+fim.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'numeric'});
+  const hoje=isoDate(new Date());
+  const dias=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+  document.getElementById('calGrid').innerHTML = Array.from({length:7},(_,i)=>{
+    const d=new Date(ini.getTime()+i*86400000), key=isoDate(d), slots=S.calendar[key]||[];
+    const ok=slots.filter(s=>s.status==='aprovado').length;
+    return '<div class="cal-day '+(key===hoje?'today':'')+'" data-act="day" data-arg="'+key+'">'+
+      '<div class="dname">'+dias[i]+'</div><div class="dnum">'+d.getDate()+'</div>'+
+      slots.map(s=>'<div class="cal-slot '+(s.status==='aprovado'?'ok':'')+'"><b>'+esc(s.hora)+'</b> · '+esc(s.tema.split(' — ')[0])+
+        '<br><span class="muted">'+esc(s.tema.split(' — ')[1]||'')+'</span></div>').join('')+
+      '<div class="tiny '+(ok===slots.length&&slots.length?'ok':'muted')+'">'+ok+'/'+slots.length+' aprovados</div>'+
+    '</div>';
+  }).join('');
+}
+function openDay(key){
+  const slots=S.calendar[key]||[];
+  const d=new Date(key+'T12:00:00');
+  modal('📅 '+d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}),
+    slots.map((s,i)=>{
+      const st={pendente:'pend',aprovado:'aprov'}[s.status];
+      return '<div class="card" style="margin-bottom:10px; background:#0b0e1c">'+
+        '<div class="row" style="justify-content:space-between"><b>'+esc(s.hora)+' — '+esc(s.tema)+'</b>'+
+        '<span class="pill '+st+'">'+(s.status==='aprovado'?'Aprovado':'Pendente')+'</span></div>'+
+        '<label class="f">Roteiro</label><textarea data-act="roteiro" data-arg="'+key+'|'+i+'" style="min-height:84px">'+esc(s.roteiro)+'</textarea>'+
+        '<div class="btn-row">'+
+          (s.status==='aprovado'
+            ?'<button class="btn warn" data-act="slot" data-arg="'+key+'|'+i+'|pendente">↩️ Desaprovar</button>'
+            :'<button class="btn gold" data-act="slot" data-arg="'+key+'|'+i+'|aprovado">✅ APROVAR PARA GRAVAR</button>')+
+          '<a class="btn blue" target="_blank" rel="noopener" href="https://www.tiktok.com/@estdio.rick.digit">🔗 IR PARA PLATAFORMA</a>'+
+        '</div></div>';
+    }).join('') || '<p class="muted">Sem vídeos para este dia.</p>',
+    '<button class="btn" data-act="close-modal">Fechar</button>');
+}
+function slotDec(arg){
+  const [key,i,st]=arg.split('|'); S.calendar[key][Number(i)].status=st; save();
+  toast(st==='aprovado'?'✅ Roteiro aprovado para gravação.':'↩️ Roteiro voltou para pendente.');
+  openDay(key); renderCalendar();
+}
+
+/* =========================================================
+   PRODUTOS VIRAIS
+   ========================================================= */
+const VIRAIS=[
+  {cat:'Tecnologia', nome:'Fone Bluetooth TWS com Cancelamento de Ruído', preco:79.9, margem:'30–40%',
+   porque:'Áudio sem fio segue em alta; conteúdo de teste real (ruído, bateria) converte bem no TikTok.',
+   titulo:'Fone Bluetooth TWS Cancelamento de Ruído Versão 5.3 Hi-Fi 40h Estojo Carregamento'},
+  {cat:'Tecnologia', nome:'Smartwatch com chamadas e monitor cardíaco', preco:119.9, margem:'28–35%',
+   porque:'Substitui relógio + alerta de notificações; muito buscado como presente com preço acessível.',
+   titulo:'Smartwatch Relógio Inteligente Chamadas Bluetooth Monitor Cardíaco Água IP68'},
+  {cat:'Acessórios', nome:'Power Bank 20.000 mAh com entrada rápida', preco:89.9, margem:'25–35%',
+   porque:'Necessidade constante (celular + viagens). Demostração de carga real dá confiança.',
+   titulo:'Power Bank 20000mAh Carregamento Rápido Display 2 Entradas Celular Notebook'},
+  {cat:'Informática', nome:'Hub USB-C 4 em 1 (HDMI + USB 3.0 + PD)', preco:69.9, margem:'30–40%',
+   porque:'Notebooks novos têm poucas portas; público trabalho/estudo compra por necessidade.',
+   titulo:'Hub USB-C 4 em 1 Adaptador HDMI 4K USB 3.0 Carregamento PD Notebook'},
+  {cat:'Informática', nome:'Teclado mecânico gamer com RGB', preco:149.9, margem:'25–35%',
+   porque:'Conteúdo de som de digitação e RGB viraliza fácil; público gamer é fiel a marca barata boa.',
+   titulo:'Teclado Mecânico Gamer RGB ABNT2 Switch Azul Multimídia Notebook PC'},
+  {cat:'Acessórios', nome:'Suporte veicular magnético para celular', preco:39.9, margem:'40–55%',
+   porque:'Ticket baixo, alta decisão de compra e excelente para vídeo de demonstração rápida.',
+   titulo:'Suporte Veicular Magnético Celular Carro Painel Ajustável MagSafe'},
+  {cat:'Tecnologia', nome:'Mini projetor portátil Full HD', preco:299.9, margem:'20–30%',
+   porque:'Alto poder de demonstração em vídeo (parede, filmes, jogos). Cuidado: confirme resolução real.',
+   titulo:'Mini Projetor Portátil Full HD Wi-Fi Telão Sala Quarto Suporte'},
+  {cat:'Tecnologia', nome:'Luminária gamer RGB com controle por app', preco:79.9, margem:'35–45%',
+   porque:'Decoração de setup viraliza no TikTok; demonstração antes/depois rende vídeo.',
+   titulo:'Luminária LED Gamer RGB Controle App Painel Parede Setup Decorativo'}
+];
+let viralFilter='Todas';
+function renderVirais(){
+  const cats=['Todas','Tecnologia','Informática','Acessórios'];
+  document.getElementById('viralTabs').innerHTML=cats.map(c=>
+    '<span class="tab '+(viralFilter===c?'active':'')+'" data-act="vfilter" data-arg="'+c+'">'+c+'</span>').join('');
+  const list=VIRAIS.filter(v=>viralFilter==='Todas'||v.cat===viralFilter);
+  document.getElementById('viralList').innerHTML=list.map(v=>
+    '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">'+esc(v.cat)+'</span>'+
+    '<span class="chip gold">Preço médio '+brl(v.preco)+'</span></div>'+
+    '<h3 style="margin-top:10px">'+esc(v.nome)+'</h3>'+
+    '<p class="mini">💰 Margem estimada: <b class="ok">'+v.margem+'</b></p>'+
+    '<p class="mini"><b>Por que está vendendo:</b> '+esc(v.porque)+'</p>'+
+    '<label class="f">Título pronto para usar</label><div class="pre" style="max-height:70px; font-size:12.5px">'+esc(v.titulo)+'</div>'+
+    '<div class="btn-row"><button class="btn sm" data-act="copy-viral" data-arg="'+esc(v.titulo)+'">📋 Copiar título</button>'+
+    '<button class="btn sm gold" data-act="viral-to-price" data-arg="'+v.preco+'">💲 Precificar</button></div>'+
+    '<div class="tiny muted" style="margin-top:8px">⚠️ Valores ilustrativos — confirme no Shopee antes de comprar estoque.</div></div>').join('');
+}
+/* =========================================================
+   CHECKLIST DIÁRIO
+   ========================================================= */
+function renderChecklist(){
+  const total=S.checklist.length, done=S.checklist.filter(c=>c.ok).length;
+  document.getElementById('checkCount').textContent=done+'/'+total;
+  document.getElementById('checkBar').style.width=(total?done/total*100:0)+'%';
+  document.getElementById('checkList').innerHTML = S.checklist.map(c=>
+    '<label class="check-line" style="border-bottom:1px solid #161b33; padding:9px 0">'+
+      '<input type="checkbox" '+(c.ok?'checked':'')+' data-act="check" data-arg="'+c.id+'">'+
+      '<span style="min-width:64px" class="pill">'+esc(c.hora)+'</span>'+
+      '<span style="flex:1; '+(c.ok?'text-decoration:line-through; opacity:.55':'')+'">'+esc(c.tarefa)+'</span>'+
+      '<span class="mini">'+esc(c.resp)+'</span>'+
+      '<button class="btn sm bad" data-act="del-check" data-arg="'+c.id+'" onclick="event.preventDefault()">🗑</button>'+
+    '</label>').join('') || '<p class="muted small">Sem tarefas — adicione abaixo.</p>';
+}
+function addCheck(){
+  const t=document.getElementById('newCheckTarefa').value.trim();
+  if(!t) return toast('⚠️ Escreva a tarefa.');
+  S.checklist.push({id:uid(), hora:document.getElementById('newCheckHora').value.trim()||'—',
+    tarefa:t, resp:document.getElementById('newCheckResp').value.trim()||'Você', ok:false});
+  save(); renderChecklist();
+  document.getElementById('newCheckTarefa').value='';
+  document.getElementById('newCheckHora').value='';
+  document.getElementById('newCheckResp').value='';
+  toast('✅ Tarefa adicionada.');
+}
+
+/* =========================================================
+   CENTRAL DE RELATÓRIOS
+   ========================================================= */
+let repFilter='todos', repCompare=null;
+function renderReports(){
+  const tabs=[['todos','Todos'],['diario','Diários'],['semanal','Semanais'],['mensal','Mensais']];
+  document.getElementById('repTabs').innerHTML=tabs.map(t=>
+    '<span class="tab '+(repFilter===t[0]?'active':'')+'" data-act="rfilter" data-arg="'+t[0]+'">'+t[1]+
+    ' ('+(t[0]==='todos'?S.reports.length:S.reports.filter(r=>r.tipo===t[0]).length)+')</span>').join('');
+  const list=S.reports.filter(r=>repFilter==='todos'||r.tipo===repFilter)
+    .slice().sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+  document.getElementById('repList').innerHTML = list.length ? list.map(r=>
+    '<div class="card" style="margin-bottom:12px">'+
+      '<div class="row" style="justify-content:space-between">'+
+        '<div><span class="pill">'+({diario:'Diário',semanal:'Semanal',mensal:'Mensal'}[r.tipo]||r.tipo)+'</span> '+
+        '<span class="mini">'+esc(r.data)+'</span></div>'+
+        '<div class="btn-row" style="margin:0">'+
+          '<button class="btn sm" data-act="open-rep" data-arg="'+r.id+'">👁️ Ver</button>'+
+          '<button class="btn sm" data-act="cmp-rep" data-arg="'+r.id+'">⚖️ Comparar</button>'+
+          '<button class="btn sm bad" data-act="del-rep" data-arg="'+r.id+'">🗑</button>'+
+        '</div></div>'+
+      '<h3 style="margin-top:8px">'+esc(r.titulo)+'</h3></div>').join('')
+    : '<div class="card"><p class="muted">Nenhum relatório ainda. Use "Gerar relatório" em cada agente ou crie um novo.</p></div>';
+  const box=document.getElementById('compareBox');
+  if(repCompare){
+    const r=S.reports.find(x=>x.id===repCompare);
+    box.hidden=!r;
+    if(r) document.getElementById('compareBody').innerHTML=
+      '<p class="mini">Relatório selecionado para comparação: <b>'+esc(r.titulo)+'</b> ('+esc(r.data)+')</p>'+
+      '<div class="pre">'+esc(r.conteudo)+'</div>'+
+      '<div class="btn-row"><button class="btn" data-act="cmp-rep" data-arg="'+r.id+'">Limpar</button></div>';
+  } else box.hidden=true;
+}
+function newReport(){
+  modal('➕ Novo relatório',
+    '<label class="f">Tipo</label><select id="nrTipoRep"><option value="diario">Diário</option>'+
+    '<option value="semanal">Semanal</option><option value="mensal">Mensal</option></select>'+
+    '<label class="f">Data</label><input type="date" id="nrData" value="'+isoDate(new Date())+'">'+
+    '<label class="f">Título</label><input type="text" id="nrTituloRep" placeholder="Ex.: Semana 1 — lançamento da loja">'+
+    '<label class="f">Conteúdo (cole o relatório gerado pelo agente)</label><textarea id="nrConteudo" style="min-height:160px"></textarea>',
+    '<button class="btn gold" data-act="save-newrep">💾 Salvar</button>');
+}
+function openReport(id){
+  const r=S.reports.find(x=>x.id===id); if(!r) return;
+  modal('📈 '+esc(r.titulo), '<p class="mini">'+esc(r.data)+'</p><div class="pre">'+esc(r.conteudo)+'</div>',
+    '<button class="btn" data-act="close-modal">Fechar</button>');
+}
+
+/* =========================================================
+   INTEGRAÇÕES (somente links oficiais — nunca pedimos senhas)
+   ========================================================= */
+const LINKS=[
+  {ic:'🏪', nome:'Painel do Vendedor Shopee', url:'https://seller.shopee.com.br',
+   desc:'Pedidos, produtos, envios, métricas e Shopee Ads. Login feito por você, na página oficial.'},
+  {ic:'🤝', nome:'Painel de Afiliados Shopee', url:'https://affiliate.shopee.com.br/dashboard',
+   desc:'Aprovação de afiliados, comissões e performance. Pode demorar para ser aprovado — é regra da plataforma.'},
+  {ic:'📱', nome:'Perfil TikTok', url:'https://www.tiktok.com/@estdio.rick.digit',
+   desc:'Perfil da divulgação @estdio.rick.digit — postagens, bio e métricas de vídeos.'},
+  {ic:'📢', nome:'Central de Anúncios (Shopee Ads)', url:'https://seller.shopee.com.br',
+   desc:'Dentro do painel do vendedor: Marketing → Shopee Ads. Orçamento diário e palavras-chave.'},
+  {ic:'📦', nome:'Rastreio de encomendas (Correios)', url:'https://rastreamento.correios.com.br/app/index.php',
+   desc:'Consulte códigos de rastreio para responder clientes com agilidade.'},
+  {ic:'🎓', nome:'Shopee University (treinamentos oficiais)', url:'https://seller.shopee.com.br/edu/home',
+   desc:'Cursos gratuitos oficiais para vendedores — boas práticas de catálogo e logística.'}
+];
+function renderLinks(){
+  document.getElementById('linkList').innerHTML=LINKS.map(l=>
+    '<div class="link-card"><div class="lico">'+l.ic+'</div><div class="lbody"><b>'+esc(l.nome)+'</b>'+
+    '<span>'+esc(l.url)+'</span><div class="mini">'+esc(l.desc)+'</div></div>'+
+    '<a class="btn blue" target="_blank" rel="noopener" href="'+esc(l.url)+'">🔗 IR PARA PLATAFORMA</a></div>').join('');
+}
+
+/* =========================================================
+   CONFIGURAÇÕES
+   ========================================================= */
+function renderConfig(){
+  const p=S.profile;
+  document.getElementById('cfgLoja').value=p.loja;
+  document.getElementById('cfgCategoria').value=p.categoria;
+  document.getElementById('cfgTiktok').value=p.tiktok;
+  document.getElementById('cfgFrete').value=p.freteGratis;
+  document.getElementById('cfgGarantia').value=p.garantia;
+  document.getElementById('cfgEnvio').value=p.envio;
+  const modos=[['aprovacao','Sempre pedir aprovação (padrão)'],['auto','Pode agir sozinho em tarefas seguras'],['off','Desativado']];
+  document.getElementById('permBox').innerHTML=S.agents.map(a=>
+    '<div class="row" style="margin-bottom:8px"><div class="mini" style="flex:1 1 160px">'+AGENTES[a.id].ic+' '+esc(AGENTES[a.id].nome)+'</div>'+
+    '<select data-act="modo" data-arg="'+a.id+'">'+modos.map(m=>
+      '<option value="'+m[0]+'"'+(a.modo===m[0]?' selected':'')+'>'+m[1]+'</option>').join('')+'</select></div>').join('')+
+    '<div class="note">Mesmo com "agir sozinho", o agente só executa tarefas de baixo risco (por exemplo: gerar relatório, sugerir rótulo). Publicar, gastar ou mexer em preço continua pedindo sua aprovação.</div>';
+}
+function saveProfile(){
+  S.profile={ loja:document.getElementById('cfgLoja').value.trim()||'Minha loja',
+    categoria:document.getElementById('cfgCategoria').value.trim(), tiktok:document.getElementById('cfgTiktok').value.trim(),
+    freteGratis:Number(document.getElementById('cfgFrete').value)||0,
+    garantia:Number(document.getElementById('cfgGarantia').value)||0,
+    envio:document.getElementById('cfgEnvio').value.trim() };
+  save(); toast('💾 Dados da loja salvos.');
+}
+async function savePass(){
+  const v=document.getElementById('cfgNovaSenha').value;
+  if(v.length<4) return toast('⚠️ Mínimo de 4 caracteres (ou deixe em branco).');
+  S.accessHash=await hash(v); save(); document.getElementById('cfgNovaSenha').value='';
+  toast('🔑 Senha local alterada.');
+}
+function wipe(){
+  if(confirm('⚠️ Apagar TODOS os dados locais deste painel (agentes, fila, relatórios, checklist)? Esta ação não pode ser desfeita.')){
+    if(confirm('Tem certeza? Os dados da Shopee/TikTok NÃO são afetados — apenas os dados deste navegador.')){
+      localStorage.removeItem(LS); S=seed(); save(); logout(); toast('🗑️ Dados locais apagados.');
+    }
+  }
+}
+
+/* =========================================================
+   MÉTRICAS (edição manual — transparência)
+   ========================================================= */
+function editMetrics(){
+  const m=S.metrics, f=(id,lab,val,step)=>'<div><label class="f">'+lab+'</label><input type="number" id="'+id+'" value="'+val+'" step="'+(step||1)+'" min="0"></div>';
+  modal('✏️ Editar números da loja',
+    '<p class="mini">Digite os valores copiados do painel da Shopee/TikTok. A plataforma não acessa suas contas — os números são inseridos por você.</p>'+
+    '<div class="row">'+f('m1','Vendas hoje',m.vendasHoje)+f('m2','Vendas na semana',m.vendasSemana)+'</div>'+
+    '<div class="row">'+f('m3','Faturamento da semana (R$)',m.faturamentoSemana,'0.01')+f('m4','Lucro estimado da semana (R$)',m.lucroSemana,'0.01')+'</div>'+
+    '<div class="row">'+f('m5','Ticket médio (R$)',m.ticketMedio,'0.01')+f('m6','Avaliação da loja (0 a 5)',m.avaliacao,'0.1')+'</div>'+
+    '<div class="row">'+f('m7','Quantidade de avaliações',m.avaliacaoQtd)+f('m8','Visitas à loja na semana',m.visitasSemana)+'</div>'+
+    '<div class="row">'+f('m9','Conversão (%)',m.conversao,'0.1')+f('m10','Visualizações no TikTok',m.viewsTiktok)+'</div>'+
+    '<div class="row">'+f('m11','Cliques na bio do TikTok',m.cliquesTiktok)+f('m12','Seguidores',m.seguidores)+'</div>'+
+    '<div class="row">'+f('m13','Gasto em Shopee Ads (semana, R$)',m.gastoAdsSemana,'0.01')+f('m14','ROI do anúncio',m.roiAds,'0.1')+'</div>'+
+    '<div class="row">'+f('m15','Afiliados ativos',m.afiliadosAtivos)+f('m16','Vendas via afiliados',m.vendasAfiliados)+'</div>',
+    '<button class="btn gold" data-act="save-metrics">💾 Salvar números</button>');
+}
+function saveMetrics(){
+  const g=id=>Number(document.getElementById(id).value)||0;
+  S.metrics={ ref:'atualizado em '+new Date().toLocaleString('pt-BR'),
+    vendasHoje:g('m1'), vendasSemana:g('m2'), faturamentoSemana:g('m3'), lucroSemana:g('m4'),
+    ticketMedio:g('m5'), avaliacao:g('m6'), avaliacaoQtd:g('m7'), visitasSemana:g('m8'), conversao:g('m9'),
+    viewsTiktok:g('m10'), cliquesTiktok:g('m11'), seguidores:g('m12'), gastoAdsSemana:g('m13'),
+    roiAds:g('m14'), afiliadosAtivos:g('m15'), vendasAfiliados:g('m16') };
+  save(); closeModal(); renderDashboard(); toast('📊 Números atualizados.');
+}
+
+/* =========================================================
+   REUNIÕES DA EQUIPE (plantão 24h)
+   ========================================================= */
+const REUNIOES=[
+  {id:'manha', ic:'🌅', nome:'Reunião da Manhã — Plano do Dia', hora:'08:00', dur:'10 min',
+   agenda:'Metas do dia → Vídeos a postar → Produtos em destaque → Tarefas prioritárias', rotulo:'MANHÃ'},
+  {id:'meio', ic:'🌤️', nome:'Reunião de Meio-Dia — Ajustes Rápidos', hora:'14:00', dur:'5 min',
+   agenda:'Como estão as vendas? Respostas pendentes? Preciso de ajuda com algo agora?', rotulo:'MEIO-DIA'},
+  {id:'fim', ic:'🌙', nome:'Reunião de Encerramento — Balanço do Dia', hora:'20:00', dur:'10 min',
+   agenda:'O que funcionou? O que não funcionou? Resultados dos vídeos → Plano para amanhã', rotulo:'ENCERRAMENTO'},
+  {id:'semanal', ic:'📆', nome:'REUNIÃO SEMANAL COMPLETA', hora:'Sexta 21:00', dur:'20 min',
+   agenda:'Relatório completo → Melhores produtos → Análise de afiliados → Decisões → Metas novas', rotulo:'SEMANAL'}
+];
+function meetingPrompt(r){
+  const hoje=new Date();
+  const dados=agent('dados').cfg, traf=agent('traf').cfg;
+  const key=isoDate(hoje);
+  const slots=(S.calendar[key]||[]).slice(0,3);
+  const conteudo = slots.length ? slots.map(s=>'⏰ '+s.hora+' → Tema: '+s.tema+' > Roteiro: '+(s.roteiro||'').slice(0,120)+'…').join('\n')
+    : '⏰ 12h / 18h / 21h → gerar com o Agente 2 (aba Calendário)';
+  const affTop=S.affiliates.slice().sort((a,b)=>b.vendas-a.vendas)[0];
+  return `════════════════════════════════
+📣 REUNIÃO — ${r.rotulo}
+📅 Data: ${hoje.toLocaleDateString('pt-BR')} | 🕒 Horário: ${r.hora} | ⏱️ Duração: ${r.dur}
+📌 Agenda: ${r.agenda}
+
+📊 ✅ O QUE FUNCIONOU:
+- [preencher com base nos números do dia]
+- [ex.: vídeo das 18h teve mais visualizações]
+
+⚠️ O QUE PRECISA DE ATENÇÃO:
+- [ex.: 3 respostas pendentes no chat]
+- [ex.: anúncio com ROI abaixo de 1,0]
+
+💡 🎯 IDEIAS E SUGESTÕES PARA HOJE:
+1. [ideia 1 — peça na aba "Ideias de postagem"]
+2. [ideia 2]
+3. [ideia 3]
+
+📱 🎬 CONTEÚDO SUGERIDO PARA POSTAR HOJE:
+${conteudo}
+
+🤝 📈 ESTRATÉGIA DE AFILIADOS — O QUE FAZER AGORA:
+- Produto destaque: ${affTop?affTop.nome+' → comissão atual '+affTop.comissao+'% (vendas: '+affTop.vendas+')':'cadastrar no módulo Afiliados'}
+- Regra: A (conversão ≥3%) → 13–15% | B (poucas vendas) → 10–12% | C (sem movimento) → 6–8% ou retirar
+- Comissão padrão configurada: ${traf.comissao}% | Orçamento diário de ads: ${brl(traf.orcamento)}
+
+🎯 🎯 METAS E DECISÕES:
+- Meta de vendas/dia: ${brl(dados.metaVendas)} | Meta de visitas/dia: ${num(dados.metaVisitas)}
+- [ ] Aprovar preço → [ ] Aprovar vídeo → [ ] Alterar comissão → [ ] Novo produto para cadastrar
+- Ações pendentes na fila: ${S.queue.filter(q=>q.status==='pendente').length}
+
+📅 PRÓXIMA REUNIÃO: ${r.id==='semanal'?'Segunda 08:00':(r.id==='manha'?'14:00':(r.id==='meio'?'20:00':'Sexta 21:00'))}
+════════════════════════════════`;
+}
+function renderReunioes(){
+  document.getElementById('meetingCards').innerHTML=REUNIOES.map(r=>
+    '<div class="card" style="border-left:4px solid var(--gold-dim)">'+
+      '<div class="row" style="justify-content:space-between"><h3>'+r.ic+' '+esc(r.nome)+'</h3>'+
+      '<span class="chip gold">'+esc(r.hora)+' · '+esc(r.dur)+'</span></div>'+
+      '<p class="mini">'+esc(r.agenda)+'</p>'+
+      '<div class="btn-row">'+
+        '<button class="btn gold" data-act="meeting" data-arg="'+r.id+'">📝 Iniciar / gerar prompt</button>'+
+        '<button class="btn" data-act="meeting-copy" data-arg="'+r.id+'">📋 Copiar prompt</button>'+
+      '</div></div>').join('');
+  const list=document.getElementById('meetingList');
+  list.innerHTML=S.meetings.length? S.meetings.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(m=>{
+    const r=REUNIOES.find(x=>x.id===m.tipo)||{ic:'📣',nome:'Reunião avulsa'};
+    return '<div class="card" style="margin-bottom:10px; background:#0b0e1c">'+
+      '<div class="row" style="justify-content:space-between"><div><b>'+r.ic+' '+esc(r.nome)+'</b> '+
+      '<span class="mini">'+esc(m.data)+' '+esc(m.hora||'')+'</span></div>'+
+      '<div class="btn-row" style="margin:0">'+
+      '<button class="btn sm" data-act="open-meeting" data-arg="'+m.id+'">👁️ Ver</button>'+
+      '<button class="btn sm bad" data-act="del-meeting" data-arg="'+m.id+'">🗑</button></div></div></div>';
+  }).join('') : '<p class="muted small">Nenhuma reunião registrada ainda. Comece pela da manhã!</p>';
+}
+function openMeeting(tipo){
+  const r=REUNIOES.find(x=>x.id===tipo)||REUNIOES[0];
+  modal(r.ic+' '+esc(r.nome),
+    '<p class="mini">Preencha durante a reunião ou cole a resposta da IA. O conteúdo fica salvo aqui.</p>'+
+    '<textarea id="meetTxt" style="min-height:300px">'+esc(meetingPrompt(r))+'</textarea>',
+    '<button class="btn gold" data-act="save-meeting" data-arg="'+r.id+'">💾 Salvar reunião</button>'+
+    '<button class="btn blue" data-act="copy-meeting">📋 Copiar</button>');
+}
+function saveMeeting(tipo){
+  const txt=document.getElementById('meetTxt').value;
+  S.meetings.unshift({id:uid(), tipo:tipo, data:isoDate(new Date()),
+    hora:new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}), conteudo:txt});
+  save(); closeModal(); renderReunioes(); toast('💾 Reunião salva no histórico.');
+}
+function openSavedMeeting(id){
+  const m=S.meetings.find(x=>x.id===id); if(!m) return;
+  const r=REUNIOES.find(x=>x.id===m.tipo)||{ic:'📣',nome:'Reunião'};
+  modal(r.ic+' '+esc(r.nome)+' — '+esc(m.data),
+    '<div class="pre">'+esc(m.conteudo)+'</div>',
+    '<button class="btn" data-act="close-modal">Fechar</button>');
+}
+function copyText(t){
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(()=>toast('📋 Copiado!'),()=>fallbackCopy(t));
+  } else fallbackCopy(t);
+}
+function fallbackCopy(t){
+  const ta=document.createElement('textarea'); ta.value=t; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('📋 Copiado!'); }catch(e){ toast('Selecione e copie manualmente.'); }
+  document.body.removeChild(ta);
+}
+
+/* =========================================================
+   IDEIAS DE POSTAGEM (30+)
+   ========================================================= */
+const CATEGORIAS_IDEA=[
+  {id:'demo', ic:'🔥', nome:'Demonstração de produto'},
+  {id:'edu', ic:'💡', nome:'Educativo e dicas'},
+  {id:'perg', ic:'❓', nome:'Perguntas e engajamento'},
+  {id:'promo', ic:'🎁', nome:'Promocional e urgência'},
+  {id:'prova', ic:'🏆', nome:'Prova social e confiança'},
+  {id:'tend', ic:'📚', nome:'Tendência e notícias'}
+];
+const IDEIAS=[
+  {cat:'demo', t:'"Olha o que esse produto faz em 10 segundos!"', d:'Mostre funcionamento rápido, sem enrolação.'},
+  {cat:'demo', t:'3 coisas que você não sabia sobre [produto]', d:'Curiosidades vendem — coisas que o concorrente não explica.'},
+  {cat:'demo', t:'Unboxing real — o que vem na caixa', d:'Transparência = confiança. Mostre tudo, até o manual.'},
+  {cat:'demo', t:'Antes vs Depois', d:'Como o produto resolve um problema real do dia a dia.'},
+  {cat:'demo', t:'Comparação: por que o nosso é melhor?', d:'Honestidade total — diga também o ponto fraco.'},
+  {cat:'edu', t:'5 erros comuns ao comprar [categoria]', d:'Posiciona você como especialista.'},
+  {cat:'edu', t:'Quanto custa ter um [produto]?', d:'Preço real + explicação — transparência vende.'},
+  {cat:'edu', t:'Como usar seu [produto] em 3 passos simples', d:'Valor agregado antes da venda.'},
+  {cat:'edu', t:'Dica que ninguém te conta sobre [produto]', d:'Exclusividade gera salvamento e compartilhamento.'},
+  {cat:'edu', t:'Por que eu escolhi esse produto para minha loja?', d:'História gera conexão com a marca.'},
+  {cat:'perg', t:'"Qual cor você escolheria? Comenta aí!"', d:'Gera comentários = mais alcance.'},
+  {cat:'perg', t:'A pergunta que mais me fazem sobre [produto]', d:'Responda em vídeo — é o conteúdo que mais converte.'},
+  {cat:'perg', t:'"Você prefere A ou B? Comenta!"', d:'Votação engaja e dá ideia de produto novo.'},
+  {cat:'perg', t:'Resposta ao comentário de um cliente', d:'Pessoal e autêntico — o algoritmo gosta.'},
+  {cat:'perg', t:'3 dúvidas respondidas rapidamente', d:'Informação útil em menos de 30s.'},
+  {cat:'promo', t:'Produto da semana — escolhido a dedo', d:'Só os melhores, com curadoria explicada.'},
+  {cat:'promo', t:'Promoção relâmpago — termina hoje à noite', d:'Sempre honesto: prazo real, preço real.'},
+  {cat:'promo', t:'Sobrou pouca quantidade — corre antes que acabe!', d:'Só se for verdadeiro — estoque real.'},
+  {cat:'promo', t:'Combo que vale a pena — leve 2 e pague menos', d:'Calcule na planilha antes de anunciar.'},
+  {cat:'promo', t:'Novo produto chegou! Primeiras impressões', d:'Grave na hora que chegar — frescor gera views.'},
+  {cat:'prova', t:'Avaliação de 5 estrelas de hoje', d:'Leia a mensagem do cliente (peça autorização).'},
+  {cat:'prova', t:'Por que amamos esse produto? Veja quem já comprou', d:'Prova social sem inventar número.'},
+  {cat:'prova', t:'Como chega o produto na sua casa? Bastidores do envio', d:'Mostra cuidado e profissionalismo.'},
+  {cat:'prova', t:'Cliente satisfeito recomenda', d:'Repost com autorização do cliente.'},
+  {cat:'prova', t:'Nossa promessa: o que você pode esperar sempre', d:'Nota fiscal, garantia, envio rápido — sem exagero.'},
+  {cat:'tend', t:'O que está viralizando hoje em tecnologia', d:'Aproveite o momento — rápido e atual.'},
+  {cat:'tend', t:'Cuidado ao comprar [produto] — veja isso antes', d:'Protege o cliente e gera confiança.'},
+  {cat:'tend', t:'Melhor compra do mês — custo-benefício real', d:'Números reais, sem exagero.'},
+  {cat:'tend', t:'Tecnologia que vai mudar como você usa [produto]', d:'Antecipe tendências com honestidade.'},
+  {cat:'tend', t:'Pergunta do dia: qual produto você quer ver aqui?', d:'Envolva o público e planeje o conteúdo.'}
+];
+let ideaFilter='todas';
+function renderIdeias(){
+  const tabs=[{id:'todas',ic:'✨',nome:'Todas'}].concat(CATEGORIAS_IDEA);
+  document.getElementById('ideaTabs').innerHTML=tabs.map(t=>
+    '<span class="tab '+(ideaFilter===t.id?'active':'')+'" data-act="ifilter" data-arg="'+t.id+'">'+t.ic+' '+t.nome+
+    ' ('+(t.id==='todas'?IDEIAS.length:IDEIAS.filter(i=>i.cat===t.id).length)+')</span>').join('');
+  const list=IDEIAS.filter(i=>ideaFilter==='todas'||i.cat===ideaFilter);
+  document.getElementById('ideaList').innerHTML=list.map(i=>{
+    const c=CATEGORIAS_IDEA.find(x=>x.id===i.cat);
+    return '<div class="card" style="margin-bottom:0"><span class="pill">'+c.ic+' '+c.nome+'</span>'+
+      '<h3 style="margin-top:9px">'+esc(i.t)+'</h3><p class="mini">'+esc(i.d)+'</p>'+
+      '<div class="btn-row"><button class="btn sm gold" data-act="copy-idea" data-arg="'+esc(i.t+' — '+i.d)+'">📋 Copiar</button>'+
+      '<button class="btn sm" data-act="idea-to-cal">📅 Usar no calendário</button></div></div>';
+  }).join('');
+}
+function randomIdea(){
+  const i=IDEIAS[Math.floor(Math.random()*IDEIAS.length)];
+  const c=CATEGORIAS_IDEA.find(x=>x.id===i.cat);
+  modal('🎲 Ideia sorteada',
+    '<span class="pill">'+c.ic+' '+c.nome+'</span><h3 style="margin-top:10px">'+esc(i.t)+'</h3>'+
+    '<p>'+esc(i.d)+'</p>'+
+    '<div class="note">Ajuste para o seu produto e grave. Se não funcionar, sortee outra — a biblioteca tem 30+.</div>',
+    '<button class="btn gold" data-act="copy-idea" data-arg="'+esc(i.t+' — '+i.d)+'">📋 Copiar</button>'+
+    '<button class="btn" data-act="random-idea">🎲 Sortear outra</button>');
+}
+
+/* =========================================================
+   AFILIADOS — sistema de comissões A/B/C
+   ========================================================= */
+function classificarAff(a){
+  const conv = a.cliques>0 ? (a.vendas/a.cliques*100) : 0;
+  if(a.cliques<10 || (a.cliques>=10 && a.vendas===0))
+    return {cat:'C', faixa:'6%–8% ou retirar do programa', acao:'Reduzir comissão OU retirar — e antes disso, melhorar o anúncio completo',
+      curta:'Reduzir ou retirar (melhorar anúncio antes)',
+      motivo:a.cliques<10?'Poucos cliques em 7 dias':'Cliques altos, mas ZERO vendas em 14 dias', cor:'rej', conv:conv};
+  if(conv>=3)
+    return {cat:'A', faixa:'13%–15%', acao:'Manter ou AUMENTAR comissão + destaque na vitrine + vídeo especial',
+      curta:'Manter ou aumentar + destaque', motivo:'Mais cliques e mais vendas (conversão '+num(conv,1)+'%)', cor:'aprov', conv:conv};
+  return {cat:'B', faixa:'10%–12%', acao:'Revisar título, foto e preço → manter comissão temporariamente',
+    curta:'Revisar anúncio primeiro', motivo:'Muitos cliques, poucas vendas (conversão '+num(conv,1)+'%)', cor:'pend', conv:conv};
+}
+function renderAfiliados(){
+  const box=document.getElementById('affTable');
+  box.innerHTML='<div style="overflow-x:auto"><table class="table" style="min-width:920px">'+
+    '<tr><th>Produto</th><th>Cliques 7d</th><th>Vendas 14d</th><th>Conversão</th>'+
+    '<th>Comissão</th><th>Categoria</th><th>Motivo e ação sugerida</th><th>Ajuste</th></tr>'+
+    S.affiliates.map(a=>{
+      const c=classificarAff(a);
+      const alvo=parseInt((c.faixa.match(/\d+/)||[a.comissao])[0]);
+      return '<tr><td style="white-space:nowrap"><b>'+esc(a.nome)+'</b></td><td>'+num(a.cliques)+'</td><td>'+num(a.vendas)+'</td>'+
+        '<td>'+num(c.conv,1)+'%</td><td>'+num(a.comissao,1)+'%</td>'+
+        '<td><span class="pill '+c.cor+'">'+c.cat+'</span></td>'+
+        '<td class="mini" style="min-width:230px"><b class="gold">'+esc(c.faixa)+'</b><br>'+esc(c.motivo)+'<br>→ '+esc(c.curta)+'</td>'+
+        '<td>'+(a.comissao!==alvo?'<button class="btn sm gold" data-act="aff-suggest" data-arg="'+a.id+'">🔒 Ajustar p/ '+alvo+'%</button>':
+          '<span class="mini ok">✓ na faixa</span>')+
+        '<br><button class="btn sm bad" data-act="del-aff" data-arg="'+a.id+'" style="margin-top:5px">🗑</button></td></tr>';
+    }).join('')+'</table></div>'+
+    '<div class="note">Regra exibida por linha: <b>A</b> = conversão ≥ 3% · <b>B</b> = conversão &lt; 3% com cliques · <b>C</b> = menos de 10 cliques em 7 dias OU zero vendas em 14 dias. Sugestões de ajuste vão para a <b>fila de aprovações</b> — nada muda sem você.</div>';
+}
+function affSuggest(id){
+  const a=S.affiliates.find(x=>x.id===id); if(!a) return;
+  const c=classificarAff(a);
+  const alvo=parseInt((c.faixa.match(/\d+/)||[a.comissao])[0]);
+  S.queue.unshift({id:uid(), agente:'traf', tipo:'Alterar comissão',
+    titulo:'Comissão de "'+a.nome+'": '+num(a.comissao,1)+'% → '+alvo+'%',
+    detalhe:'Classificação: Categoria '+c.cat+' ('+c.motivo+').\nCliques 7d: '+a.cliques+' | Vendas 14d: '+a.vendas+' | Conversão: '+num(c.conv,1)+'%.\nAção sugerida: '+c.acao+'.\nFaixa recomendada: '+c.faixa+'.',
+    status:'pendente', data:new Date().toISOString(), link:'https://affiliate.shopee.com.br/dashboard'});
+  save(); toast('🔒 Ajuste enviado para a fila de aprovações.'); refreshBadge();
+}
+function addAff(){
+  const nome=document.getElementById('affNome').value.trim();
+  if(!nome) return toast('⚠️ Informe o nome do produto.');
+  S.affiliates.push({id:uid(), nome:nome,
+    cliques:Number(document.getElementById('affCliques').value)||0,
+    vendas:Number(document.getElementById('affVendas').value)||0,
+    comissao:Number(document.getElementById('affCom').value)||0});
+  save(); renderAfiliados();
+  document.getElementById('affNome').value='';
+  toast('✅ Produto adicionado à classificação.');
+}
+
+/* =========================================================
+   RESPOSTAS PRONTAS
+   ========================================================= */
+const RESPOSTAS=[
+  {cat:'duvidas', p:'"Tem em estoque?"', r:'Olá! Sim, temos disponível e pronta entrega 😊 Assim que confirmado o pagamento, enviamos no mesmo dia útil!'},
+  {cat:'duvidas', p:'"Quanto tempo para chegar?"', r:'Olá! O prazo depende da sua localização. Informe seu CEP na página do produto para verificar o prazo exato. Após despachar, você recebe o código de rastreio! 📦'},
+  {cat:'duvidas', p:'"É original?"', r:'Olá! Trabalhamos com produtos [informar procedência]. Enviamos com Nota Fiscal eletrônica em nome do comprador. Fique tranquilo! 😊'},
+  {cat:'duvidas', p:'"Tem garantia?"', r:'Sim! Oferecemos garantia de 6 meses contra defeitos de fabricação. Se precisar de ajuda, é só nos chamar — estamos aqui!'},
+  {cat:'duvidas', p:'"Posso trocar ou devolver?"', r:'Claro! Seguimos o CDC: até 7 dias após recebimento, sem uso e na embalagem original. É só nos avisar que orientamos todo o processo. Sem complicações 😊'},
+  {cat:'duvidas', p:'"Funciona com o meu celular?"', r:'Olá! Funciona com aparelhos [confirmar compatibilidade]. Se me disser o modelo do seu celular, confirmo na hora! 😊'},
+  {cat:'pos', p:'📦 Assim que o pedido for enviado', r:'Olá! Seu pedido foi despachado hoje 📦 Código de rastreio: [código]. Acompanhe pelo site dos Correios ou aplicativo. Qualquer coisa é só nos avisar! Obrigado pela compra 😊 — Equipe Estúdio Rick Digital'},
+  {cat:'pos', p:'⭐ 3 dias após entrega confirmada', r:'Olá! Passando para confirmar que recebeu tudo certinho? 😊 Se estiver tudo bem, sua avaliação de ⭐ é muito importante para nós — ajuda outros clientes a confiarem em nós. Muito obrigado!'},
+  {cat:'problema', p:'⚠️ Cliente relatou defeito (início com empatia)', r:'Sinto muito pelo transtorno 😔 Você tem razão em nos avisar. Pode me enviar uma vídeo/foto do problema? Vou verificar isso agora e já te retorno com a melhor solução. Enquanto isso, sua garantia está assegurada.'},
+  {cat:'problema', p:'⚠️ Cliente insatisfeito com prazo', r:'Olá, sinto muito pela demora — eu também ficaria preocupado. Vou consultar o código de rastreio agora e te passo uma atualização em até [tempo]. Agradecemos a paciência e vamos resolver juntos 🤝'}
+];
+const CATS_RESP=[{id:'duvidas',ic:'❓',nome:'Dúvidas comuns'},{id:'pos',ic:'📦',nome:'Pós-venda'},{id:'problema',ic:'⚠️',nome:'Problemas'}];
+let respFilter='todas';
+function renderRespostas(){
+  const tabs=[{id:'todas',ic:'✨',nome:'Todas'}].concat(CATS_RESP);
+  document.getElementById('respTabs').innerHTML=tabs.map(t=>
+    '<span class="tab '+(respFilter===t.id?'active':'')+'" data-act="rfilter2" data-arg="'+t.id+'">'+t.ic+' '+t.nome+
+    ' ('+(t.id==='todas'?RESPOSTAS.length:RESPOSTAS.filter(r=>r.cat===t.id).length)+')</span>').join('');
+  const list=RESPOSTAS.filter(r=>respFilter==='todas'||r.cat===respFilter);
+  document.getElementById('respList').innerHTML=list.map(r=>{
+    const c=CATS_RESP.find(x=>x.id===r.cat);
+    return '<div class="card" style="margin-bottom:0"><span class="pill">'+c.ic+' '+c.nome+'</span>'+
+      '<h3 style="margin-top:9px">'+esc(r.p)+'</h3>'+
+      '<div class="pre" style="max-height:130px">'+esc(r.r)+'</div>'+
+      '<div class="btn-row"><button class="btn sm gold" data-act="copy-resp" data-arg="'+esc(r.r)+'">📋 Copiar resposta</button>'+
+      (r.cat==='problema'?'<button class="btn sm" data-act="add-request">🔒 Pedir aprovação</button>':'')+'</div></div>';
+  }).join('');
+}
+
+/* =========================================================
+   EVENTOS (delegação única)
+   ========================================================= */
+document.addEventListener('click', e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const act=t.dataset.act, arg=t.dataset.arg;
+  switch(act){
+    case 'go': go(arg); break;
+    case 'togglenav': document.body.classList.toggle('nav-open'); break;
+    case 'closenav': document.body.classList.remove('nav-open'); break;
+    case 'create-pass': createPass(); break;
+    case 'do-login': doLogin(); break;
+    case 'forgot-pass': forgotPass(); break;
+    case 'logout': logout(); break;
+    case 'close-modal': closeModal(); break;
+    case 'modal-bg': if(e.target===t) closeModal(); break;
+    case 'edit-metrics': editMetrics(); break;
+    case 'save-metrics': saveMetrics(); break;
+    case 'dec': decide(arg); break;
+    case 'qfilter': queueFilter=arg; renderQueue(); break;
+    case 'gen-report': genReport(arg); break;
+    case 'copy-rep': copyRep(); break;
+    case 'save-rep': saveRep(arg); break;
+    case 'calc-price': calcPrice(); break;
+    case 'save-price': savePrice(); break;
+    case 'del-price': S.prices=S.prices.filter(p=>p.id!==arg); save(); renderPricing(); break;
+    case 'export-price': exportPrice(); break;
+    case 'week-prev': S.weekOffset=(S.weekOffset||0)-1; save(); renderCalendar(); break;
+    case 'week-next': S.weekOffset=(S.weekOffset||0)+1; save(); renderCalendar(); break;
+    case 'week-today': S.weekOffset=0; save(); renderCalendar(); break;
+    case 'day': openDay(arg); break;
+    case 'slot': slotDec(arg); break;
+    case 'vfilter': viralFilter=arg; renderVirais(); break;
+    case 'copy-viral': navigator.clipboard?.writeText(arg).then(()=>toast('📋 Título copiado!'),()=>toast('Copie manualmente.')); break;
+    case 'viral-to-price': go('preco'); document.getElementById('p_custo').value=Math.round(arg*0.45*100)/100;
+      document.getElementById('p_mercado').value=arg; calcPrice(); toast('💡 Estimativa de custo (45% do preço) preenchida — ajuste com o valor real do fornecedor.'); break;
+    case 'check': { const c=S.checklist.find(x=>x.id===arg); if(c){ c.ok=!c.ok; save(); renderChecklist(); } break; }
+    case 'del-check': S.checklist=S.checklist.filter(x=>x.id!==arg); save(); renderChecklist(); break;
+    case 'add-check': addCheck(); break;
+    case 'rfilter': repFilter=arg; renderReports(); break;
+    case 'new-report': newReport(); break;
+    case 'save-newrep': {
+      const tit=document.getElementById('nrTituloRep').value.trim();
+      if(!tit) return toast('⚠️ Dê um título ao relatório.');
+      S.reports.unshift({id:uid(), tipo:document.getElementById('nrTipoRep').value,
+        data:document.getElementById('nrData').value||isoDate(new Date()), titulo:tit,
+        conteudo:document.getElementById('nrConteudo').value.trim()||'—'});
+      save(); closeModal(); renderReports(); toast('📈 Relatório salvo.'); break; }
+    case 'open-rep': openReport(arg); break;
+    case 'cmp-rep': repCompare = (repCompare===arg?null:arg); renderReports(); break;
+    case 'del-rep': if(confirm('Excluir este relatório?')){ S.reports=S.reports.filter(r=>r.id!==arg); save(); renderReports(); } break;
+    case 'save-profile': saveProfile(); break;
+    case 'save-pass': savePass(); break;
+    case 'export-data': download('rick-store-os-backup-'+isoDate(new Date())+'.json', JSON.stringify(S,null,2), 'application/json'); break;
+    case 'import-data': document.getElementById('importFile').click(); break;
+    case 'wipe': wipe(); break;
+    case 'add-request': addRequest(); break;
+    case 'save-request': saveRequest(); break;
+    case 'meeting': openMeeting(arg); break;
+    case 'meeting-copy': copyText(meetingPrompt(REUNIOES.find(x=>x.id===arg))); break;
+    case 'save-meeting': saveMeeting(arg); break;
+    case 'copy-meeting': copyText(document.getElementById('meetTxt').value); break;
+    case 'open-meeting': openSavedMeeting(arg); break;
+    case 'del-meeting': if(confirm('Excluir esta reunião do histórico?')){ S.meetings=S.meetings.filter(m=>m.id!==arg); save(); renderReunioes(); } break;
+    case 'ifilter': ideaFilter=arg; renderIdeias(); break;
+    case 'random-idea': randomIdea(); break;
+    case 'copy-idea': copyText(arg); break;
+    case 'copy-script': copyText(document.getElementById('scriptTxt').textContent); break;
+    case 'idea-to-cal': go('calendario'); toast('📅 Escolha o dia e edite o roteiro.'); break;
+    case 'add-aff': addAff(); break;
+    case 'aff-suggest': affSuggest(arg); break;
+    case 'del-aff': if(confirm('Remover este produto da análise de afiliados?')){ S.affiliates=S.affiliates.filter(a=>a.id!==arg); save(); renderAfiliados(); } break;
+    case 'rfilter2': respFilter=arg; renderRespostas(); break;
+    case 'copy-resp': copyText(arg); break;
+  }
+});
+document.addEventListener('change', e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const act=t.dataset.act;
+  if(t.id==='importFile'){
+    const f=t.files&&t.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>{ try{
+        const data=JSON.parse(String(rd.result).replace(/^\ufeff/,''));
+        if(!data||!data.agents) throw new Error('estrutura inválida');
+        S=data; save(); closeModal(); boot(); toast('📥 Backup importado com sucesso.');
+      }catch(err){ toast('⚠️ Arquivo inválido: '+err.message); } };
+    rd.readAsText(f); t.value=''; return;
+  }
+  if(act==='cfg') setCfg(t.dataset.arg, t);
+  if(act==='toggle-agent') toggleAgent(t.dataset.arg);
+  if(act==='modo'){ const a=agent(t.dataset.arg); a.modo=t.value; a.ativo=t.value!=='off'; save();
+    toast('Permissão atualizada: '+AGENTES[a.id].nome); }
+  if(act==='roteiro'){ const [key,i]=t.dataset.arg.split('|'); S.calendar[key][Number(i)].roteiro=t.value; save(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeModal();
+  if(e.key==='Enter' && e.target.id==='newCheckTarefa') addCheck();
+});
+
+/* =========================================================
+   BOOT
+   ========================================================= */
+function boot(){
+  document.getElementById('todayChip').textContent =
+    new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
+  ensureWeek();
+  go('dashboard');
+}
+load();
+renderLogin();
+
+</script>
+</body>
+</html>

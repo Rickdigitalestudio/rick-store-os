@@ -1,0 +1,9 @@
+Produto;Custo do produto (R$);Frete (R$);Embalagem (R$);Comissão Shopee (%);Taxas adicionais (%);Impostos (%);Margem de lucro (%);Custo total (R$);PREÇO FINAL DE VENDA (R$);Lucro líquido estimado (R$);Preço médio do mercado (R$);Diferença vs mercado (%)
+Fone Bluetooth TWS com ANC;35;8;2;14;2;8;30;=B2+C2+D2;=I2/(1-E2/100-F2/100-G2/100-H2/100);=J2-I2-J2*(E2/100+F2/100+G2/100);79,90;=(J2-L2)/L2*100
+Smartwatch com chamadas;55;10;3;14;2;8;30;=B3+C3+D3;=I3/(1-E3/100-F3/100-G3/100-H3/100);=J3-I3-J3*(E3/100+F3/100+G3/100);119,90;=(J3-L3)/L3*100
+Power Bank 20000 mAh;42;9;2;14;2;8;30;=B4+C4+D4;=I4/(1-E4/100-F4/100-G4/100-H4/100);=J4-I4-J4*(E4/100+F4/100+G4/100);89,90;=(J4-L4)/L4*100
+Hub USB-C 4 em 1;28;7;2;14;2;8;30;=B5+C5+D5;=I5/(1-E5/100-F5/100-G5/100-H5/100);=J5-I5-J5*(E5/100+F5/100+G5/100);69,90;=(J5-L5)/L5*100
+Teclado Mecânico Gamer;70;14;4;14;2;8;30;=B6+C6+D6;=I6/(1-E6/100-F6/100-G6/100-H6/100);=J6-I6-J6*(E6/100+F6/100+G6/100);149,90;=(J6-L6)/L6*100
+SEU PRODUTO AQUI;0;0;0;14;2;8;30;=B7+C7+D7;=I7/(1-E7/100-F7/100-G7/100-H7/100);=J7-I7-J7*(E7/100+F7/100+G7/100);;
+SEU PRODUTO AQUI;0;0;0;14;2;8;30;=B8+C8+D8;=I8/(1-E8/100-F8/100-G8/100-H8/100);=J8-I8-J8*(E8/100+F8/100+G8/100);;
+SEU PRODUTO AQUI;0;0;0;14;2;8;30;=B9+C9+D9;=I9/(1-E9/100-F9/100-G9/100-H9/100);=J9-I9-J9*(E9/100+F9/100+G9/100);;
