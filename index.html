@@ -404,6 +404,11 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
             <div style="align-self:flex-end"><button class="btn gold" data-act="add-aff">➕ Adicionar</button></div>
           </div>
           <div class="note">📋 Dados vêm do painel de afiliados da Shopee (affiliate.shopee.com.br). Copie cliques e vendas de lá e cole aqui para ver a classificação.</div>
+          <div class="btn-row" style="margin-top:10px">
+            <a class="btn blue" target="_blank" rel="noopener" href="https://affiliate.shopee.com.br/dashboard">🔗 Painel de Afiliados Shopee</a>
+            <a class="btn gold" target="_blank" rel="noopener" href="https://ads.tiktok.com/affiliate/home?language=pt-BR">🎯 Programa de Afiliados TikTok Ads (até 30%)</a>
+          </div>
+          <div class="mini muted" style="margin-top:6px">🔒 Os dois abrem em nova aba com login feito por você — esta plataforma nunca pede nem guarda senhas.</div>
         </div>
         <div class="grid g2">
           <div class="card">
@@ -1042,6 +1047,7 @@ REGRAS:
 - Horários recomendados (Brasília): 12h | 18h | 21h
 - Regra Shopee Ads: ROI > 1,5 → Aumentar; ROI 1,0–1,5 → Manter; ROI < 1,0 → Pausar
 - Comissão afiliados: Mais vendas → 13–15%; Cliques sem venda → 8–10%; Sem cliques em 7 dias → 0% ou trocar produto
+- Painéis oficiais para executar: Shopee Ads → seller.shopee.com.br | Afiliados TikTok Ads (até 30% de comissão) → ads.tiktok.com/affiliate/home?language=pt-BR
 - Sempre diga onde comprar: "Link na bio — loja oficial Shopee"
 - Nunca prometa o que o produto não faz
 
@@ -1417,6 +1423,10 @@ const LINKS=[
    desc:'Aprovação de afiliados, comissões e performance. Pode demorar para ser aprovado — é regra da plataforma.'},
   {ic:'📱', nome:'Perfil TikTok', url:'https://www.tiktok.com/@estdio.rick.digit',
    desc:'Perfil da divulgação @estdio.rick.digit — postagens, bio e métricas de vídeos.'},
+  {ic:'🎯', nome:'Programa de Afiliados TikTok Ads', url:'https://ads.tiktok.com/affiliate/home?language=pt-BR',
+   desc:'Divulgue o TikTok Ads e ganhe até 30% de comissão por indicação. Login feito por você, na página oficial do TikTok.'},
+  {ic:'📢', nome:'TikTok Ads Manager (anúncios)', url:'https://ads.tiktok.com/manager/?lang=pt-BR',
+   desc:'Plataforma de anúncios do TikTok: campanhas, orçamento e métricas. Credenciais digitadas só no site do TikTok.'},
   {ic:'📢', nome:'Central de Anúncios (Shopee Ads)', url:'https://seller.shopee.com.br',
    desc:'Dentro do painel do vendedor: Marketing → Shopee Ads. Orçamento diário e palavras-chave.'},
   {ic:'📦', nome:'Rastreio de encomendas (Correios)', url:'https://rastreamento.correios.com.br/app/index.php',
@@ -1544,6 +1554,7 @@ ${conteudo}
 - Produto destaque: ${affTop?affTop.nome+' → comissão atual '+affTop.comissao+'% (vendas: '+affTop.vendas+')':'cadastrar no módulo Afiliados'}
 - Regra: A (conversão ≥3%) → 13–15% | B (poucas vendas) → 10–12% | C (sem movimento) → 6–8% ou retirar
 - Comissão padrão configurada: ${traf.comissao}% | Orçamento diário de ads: ${brl(traf.orcamento)}
+- Painéis oficiais: Shopee → affiliate.shopee.com.br/dashboard | TikTok Ads (até 30%) → ads.tiktok.com/affiliate/home?language=pt-BR
 
 🎯 🎯 METAS E DECISÕES:
 - Meta de vendas/dia: ${brl(dados.metaVendas)} | Meta de visitas/dia: ${num(dados.metaVisitas)}

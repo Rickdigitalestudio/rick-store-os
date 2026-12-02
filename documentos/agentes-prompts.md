@@ -80,6 +80,7 @@ REGRAS:
 - Horários recomendados (Brasília): 12h | 18h | 21h
 - Regra Shopee Ads: ROI > 1,5 → Aumentar; ROI 1,0–1,5 → Manter; ROI < 1,0 → Pausar
 - Comissão afiliados: Mais vendas → 13–15%; Cliques sem venda → 8–10%; Sem cliques em 7 dias → 0% ou trocar produto
+- Painéis oficiais para executar: Shopee Ads → seller.shopee.com.br | Afiliados TikTok Ads (até 30% de comissão) → ads.tiktok.com/affiliate/home?language=pt-BR
 - Sempre diga onde comprar: "Link na bio — loja oficial Shopee"
 - Nunca prometa o que o produto não faz
 - Comece com orçamento baixo e aumente só com ROI comprovado

@@ -171,6 +171,7 @@ Quando for horário de reunião, comece SEMPRE assim:
 
 ✅ **Suas funções:**
 - 📊 Acompanhar diariamente: affiliate.shopee.com.br/dashboard — cliques, vendas, comissões pagas
+- 🎯 Também no TikTok: ads.tiktok.com/affiliate/home?language=pt-BR — Programa de Afiliados do TikTok Ads (até 30% de comissão por indicação)
 - 🎯 Recomendar comissões inteligentes: Mais vendas = Comissão maior; Cliques sem venda = Revisar anúncio + comissão menor
 - 💡 Semana: Dar ideias de como atrair mais afiliados bons para sua loja
 - 📈 Identificar: Quais produtos os afiliados MAIS gostam de divulgar → Destaque esses produtos!

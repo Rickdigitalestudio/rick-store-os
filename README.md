@@ -86,7 +86,7 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 | 💬 **Respostas prontas** | Respostas de atendimento prontas para copiar; problemas sérios vão para a fila | ✅ Troca/reembolso |
 | 📋 **Checklist** | Rotina por horário e responsável | — |
 | 📈 **Relatórios** | Diários, semanais, mensais + comparação de períodos | ❌ apenas visualização |
-| 🔗 **Integrações** | Links **oficiais** da Shopee/TikTok — a plataforma **não** faz login | — |
+| 🔗 **Integrações** | Links **oficiais** da Shopee, TikTok e TikTok Ads (afiliados até 30%) — a plataforma **não** faz login | — |
 | ⚙️ **Configurações** | Dados da loja, senha local, permissões, exportar/importar | — |
 
 ### Os 5 agentes
