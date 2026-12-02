@@ -2,12 +2,21 @@
 
 **Estúdio Rick Digital | Gestão da loja Shopee + divulgação no TikTok**
 
+> 🌐 **Online:** https://rickdigitalestudio.github.io/rick-store-os/
+> 📦 **Código-fonte:** https://github.com/Rickdigitalestudio/rick-store-os
+
 Plataforma local que centraliza os agentes especializados, as ferramentas de operação e os links oficiais da sua loja — com **aprovação humana em toda ação que afeta vendas ou dinheiro**.
+
+> 🔐 **Privacidade ao compartilhar:** cada pessoa que abre o link usa **os próprios dados no próprio navegador** (senha local, métricas, fila de aprovações). Nada de um usuário vê os dados de outro — e nada é enviado para servidores.
 
 ---
 
 ## ▶️ Como abrir
 
+**Opção 1 — online (recomendada para compartilhar):** acesse
+**https://rickdigitalestudio.github.io/rick-store-os/** e crie sua senha local.
+
+**Opção 2 — local, no computador:**
 1. Abra a pasta `rick-store-os`.
 2. Dê **duplo clique em `index.html`** (abre em Chrome, Edge ou Firefox — sem instalar nada, sem servidor).
 3. No primeiro acesso, crie uma **senha local** (protege o painel neste navegador).
@@ -36,6 +45,23 @@ rick-store-os/
 ```
 
 > 📄 **Sobre os CSVs:** usam **ponto e vírgula (`;`)** como separador (padrão do Excel/LibreOffice em português). Ao abrir, se o seu programa perguntar, escolha **"ponto e vírgula"**. Na planilha de precificação, as colunas *Custo total*, *Preço final*, *Lucro líquido* e *Diferença vs mercado* já vêm com fórmula — é só trocar custos e percentuais nas colunas A–H.
+
+---
+
+## 🔄 Como atualizar o site publicado
+
+Após qualquer alteração nos arquivos, dentro da pasta `rick-store-os`:
+
+```bash
+git add -A
+git commit -m "descreva a mudança"
+git push
+```
+
+O GitHub Pages reconstrói o site sozinho em **~1 minuto** e o endereço https://rickdigitalestudio.github.io/rick-store-os/ já mostra a versão nova.
+
+### Domínio próprio (opcional)
+O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço próprio (ex.: `rickstoreos.com.br`), basta **comprar o domínio** (pagamento à parte, ~R$ 30–40/ano) e conectá-lo em **Settings → Pages → Custom domain** do repositório — a conexão com o GitHub continua gratuita.
 
 ---
 
