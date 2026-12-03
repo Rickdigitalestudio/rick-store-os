@@ -84,6 +84,7 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 | 💡 **Ideias de postagem** | 60+ ideias em 6 categorias + sorteio + roteiro padrão + **destaque dos produtos afiliados em alta** | — |
 | 🔥 **Produtos virais** | Referência de produtos em alta + **vínculo com o desempenho dos afiliados** (A/B/C) e ordenação por desempenho | — |
 | 🤝 **Afiliados** | **Aba Shopee:** classificação A/B/C + **importação por cópia** do painel oficial (cliques/vendas/comissão). **Aba TikTok Ads:** nível Membro 23% / Superior 30%, estimativa de ganhos, cliques, cadastros, cupons e receita separada por canal | ✅ Alterar comissão |
+| 📦 **Compartilhar produtos** | Cadastre produto (nome, preço, link Shopee, afiliado, vídeo TikTok, hashtags, descrição) e o app gera o **cartão no formato padrão** pronto para copiar + **coletânea em tabela** com 1 clique. Inclui o **prompt do Agente de Postagem** (prepara enquanto você dorme) e o guia de **agendamento no TikTok + respostas automáticas da Shopee** (ferramentas oficiais) | — |
 | 💬 **Respostas prontas** | Respostas de atendimento prontas para copiar; problemas sérios vão para a fila | ✅ Troca/reembolso |
 | 📋 **Checklist** | Rotina por horário e responsável | — |
 | 📈 **Relatórios** | Diários, semanais, mensais + **relatório unificado** (comissões Shopee + TikTok Ads, ROI geral e resultados dos vídeos publicados) | ❌ apenas visualização |

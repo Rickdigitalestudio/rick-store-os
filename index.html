@@ -263,6 +263,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
     <div class="nav-item" data-act="go" data-arg="ideias"><span class="ic">💡</span> Ideias de postagem</div>
     <div class="nav-item" data-act="go" data-arg="virais"><span class="ic">🔥</span> Produtos virais</div>
     <div class="nav-item" data-act="go" data-arg="afiliados"><span class="ic">🤝</span> Afiliados</div>
+    <div class="nav-item" data-act="go" data-arg="share"><span class="ic">📦</span> Compartilhar produtos</div>
     <div class="nav-item" data-act="go" data-arg="respostas"><span class="ic">💬</span> Respostas prontas</div>
     <div class="nav-item" data-act="go" data-arg="checklist"><span class="ic">📋</span> Checklist diário</div>
     <div class="nav-item" data-act="go" data-arg="relatorios"><span class="ic">📈</span> Central de relatórios</div>
@@ -549,6 +550,69 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
         <div id="affTiktok" hidden></div>
       </section>
 
+      <!-- COMPARTILHAR -->
+      <section class="page" id="page-share">
+        <h2>📦 Compartilhar produtos — Shopee + TikTok</h2>
+        <p class="muted small">Cadastre um produto e o app monta o <b>cartão no formato padrão</b> pronto para copiar e colar na sua plataforma. <b>Nunca pedimos senha</b> — só links e informações visíveis da página do produto.</p>
+
+        <div class="card" style="margin-top:14px">
+          <h3>📥 Cadastrar produto para compartilhar</h3>
+          <div class="row">
+            <div style="flex:2"><label class="f">Nome completo do produto *</label><input type="text" id="shNome" placeholder="Ex.: Fone Bluetooth TWS com ANC"></div>
+            <div><label class="f">Categoria</label><input type="text" id="shCat" placeholder="Ex.: Fones"></div>
+            <div><label class="f">Preço (R$)</label><input type="number" id="shPreco" min="0" step="0.01" placeholder="97.90"></div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div style="flex:2"><label class="f">🔗 Link do produto na Shopee</label><input type="url" id="shLink" placeholder="https://shopee.com.br/..."></div>
+            <div style="flex:2"><label class="f">🏷️ Link de afiliado (opcional)</label><input type="url" id="shAff" placeholder="https://shopee.com.br/... (se tiver)"></div>
+          </div>
+          <div class="row" style="margin-top:8px">
+            <div style="flex:2"><label class="f">📱 Vídeo TikTok relacionado</label><input type="url" id="shVideo" placeholder="https://www.tiktok.com/@estdio.rick.digit/video/... ou deixe vazio"></div>
+            <div style="flex:2"><label class="f">🏷️ Hashtags (separadas por espaço)</label><input type="text" id="shTags" placeholder="#fonebluetooth #achadinhos #tecnologia"></div>
+          </div>
+          <div style="margin-top:8px"><label class="f">📝 Descrição curta (1 frase chamativa e honesta)</label>
+            <input type="text" id="shDesc" placeholder="Cancelamento de ruído de verdade, 40h de bateria e estojo que carrega no bolso."></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn gold" data-act="share-add">📦 Gerar cartão de compartilhamento</button>
+            <span class="mini muted">Origem: página do produto que você abriu · sem senha, só link</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <div class="row" style="justify-content:space-between">
+            <h3>🗂️ Coletânea — lista para colar na sua plataforma</h3>
+            <button class="btn blue" data-act="share-copy-all">📋 Copiar tabela completa</button>
+          </div>
+          <div id="shareTable"></div>
+        </div>
+
+        <div id="shareCards" class="grid g2" style="margin-top:14px"></div>
+
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>🤖 Agente de postagem — prompt pronto</h3>
+            <p class="mini muted">Cole em qualquer ferramenta de IA para ela preparar vídeos, cartões, monitoramento e o relatório do período em que você estiver fora. <b>Ela prepara — você publica e aprova.</b></p>
+            <div class="btn-row">
+              <button class="btn gold" data-act="share-agent-prompt">🤖 Copiar prompt do Agente de Postagem</button>
+            </div>
+            <div class="note" style="margin-top:10px">🔒 Regras do prompt: nunca entra em contatos, nunca mexe em pedidos reais, nunca pede senha — só prepara e anota o que precisa da sua atenção.</div>
+          </div>
+          <div class="card">
+            <h3>📱 Publicar sem estar presente (ferramentas oficiais)</h3>
+            <table class="table">
+              <tr><th>Onde</th><th>Como</th></tr>
+              <tr><td>🗓️ TikTok — agendar vídeo</td><td class="mini">Conta Comercial → tiktok.com → nuvem ⬆️ → upload → legenda → <b>ativar "Agendar publicação"</b> → data/hora → Agendar (até 10 dias de antecedência). Veja os vídeos na aba "Agendados".</td></tr>
+              <tr><td>💬 Shopee — resposta automática</td><td class="mini">App Shopee Vendedor → Eu → Configurações de Chat → Resposta Automática (ou Seller Centre → Gestão de Chat). Ative boas-vindas e fora do horário.</td></tr>
+            </table>
+            <div class="btn-row" style="margin-top:8px">
+              <button class="btn blue" data-act="share-auto-reply">💬 Copiar mensagens automáticas da Shopee</button>
+              <a class="btn" target="_blank" rel="noopener" href="https://seller.shopee.com.br">🔗 Abrir Seller Centre</a>
+            </div>
+            <div class="mini muted" style="margin-top:6px">Configure você mesmo no site oficial — login feito por você, nunca por nós.</div>
+          </div>
+        </div>
+      </section>
+
       <!-- RESPOSTAS -->
       <section class="page" id="page-respostas">
         <h2>💬 Respostas prontas de atendimento</h2>
@@ -771,6 +835,16 @@ function seed(){
       {id:'a3', nome:'Hub USB-C 4 em 1', cliques:8, vendas:0, comissao:8}
     ],
     weekOffset:0,
+    share:[
+      {id:'s1', nome:'Fone Bluetooth TWS com ANC 5.3', cat:'Fones', preco:97.90,
+       link:'https://shopee.com.br/', aff:'', video:'https://www.tiktok.com/@estdio.rick.digit',
+       tags:'#fonebluetooth #achadinhos #tecnologia',
+       desc:'Cancelamento de ruído de verdade, 40h de bateria e estojo que carrega no bolso.'},
+      {id:'s2', nome:'Power Bank 20.000 mAh 22,5W', cat:'Acessórios', preco:79.90,
+       link:'https://shopee.com.br/', aff:'', video:'',
+       tags:'#powerbank #celular #achadinhos',
+       desc:'Carrega o celular duas vezes e ainda sobra luz — cabe na mão e no bolso.'}
+    ],
     plantao:{ligado:false, ultimaVerificacao:null, historico:[
       {t:'sistema', d:'Sistema criado — plantão desligado (modo espera seguro).', when:'—'}
     ]}
@@ -789,6 +863,7 @@ function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=nul
   if(!S.plantao) S.plantao={ligado:false, ultimaVerificacao:null, historico:[{t:'sistema', d:'Sistema migrado — plantão desligado (modo espera seguro).', when:'—'}]};
   if(!S.plantao.historico) S.plantao.historico=[];
   if(!S.agents.find(a=>a.id==='ctrl')) S.agents.push({id:'ctrl', ativo:true, modo:'auto', cfg:{intervalo:'A cada 6 horas', resumo:'Sim, sempre'}});
+  if(!S.share) S.share=seed().share;
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
 function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
@@ -864,7 +939,7 @@ function logout(){ document.getElementById('app').hidden=true;
 /* ---------- navegação ---------- */
 const TITLES = {dashboard:'Painel geral', agentes:'Agentes', aprovacoes:'Aprovações', plantao:'Plantão automático', reunioes:'Reuniões da equipe',
   preco:'Precificação', calendario:'Calendário de postagens', ideias:'Ideias de postagem', virais:'Produtos virais',
-  afiliados:'Afiliados', respostas:'Respostas prontas', checklist:'Checklist diário',
+  afiliados:'Afiliados', share:'Compartilhar produtos', respostas:'Respostas prontas', checklist:'Checklist diário',
   relatorios:'Central de relatórios', integracoes:'Integrações oficiais', config:'Configurações'};
 let PAGE='dashboard';
 function go(page){
@@ -875,7 +950,7 @@ function go(page){
   document.body.classList.remove('nav-open');
   const r={dashboard:renderDashboard, agentes:renderAgents, aprovacoes:renderQueue, plantao:renderPlantao, reunioes:renderReunioes,
     preco:renderPricing, calendario:renderCalendar, ideias:renderIdeias, virais:renderVirais,
-    afiliados:renderAfiliados, respostas:renderRespostas, checklist:renderChecklist, relatorios:renderReports,
+    afiliados:renderAfiliados, share:renderShare, respostas:renderRespostas, checklist:renderChecklist, relatorios:renderReports,
     integracoes:renderLinks, config:renderConfig};
   if(r[page]) r[page]();
   window.scrollTo(0,0);
@@ -2415,6 +2490,144 @@ function addCoupon(){
 }
 
 /* =========================================================
+   📦 COMPARTILHAR PRODUTOS
+   ========================================================= */
+const AGENTE_POSTAGEM_PROMPT=`# 🤖 AGENTE DE POSTAGEM — ESTÚDIO RICK DIGITAL
+
+## SUA MISSÃO
+Você é o guardião da minha loja quando eu estiver descansando. Seu trabalho é: manter tudo organizado, preparar postagens prontas para quando eu voltar, monitorar o que precisa atenção e registrar tudo em um relatório claro. Você NÃO faz login em contas externas nem posta sozinho — VOCÊ PREPARA, EU REVISO E PUBLICO.
+
+## 🕒 SEU HORÁRIO
+Você trabalha continuamente enquanto eu estiver fora. A cada período, gera um resumo do que foi feito e do que está pronto para publicar.
+
+## 📋 SUAS TAREFAS — EXECUTAR UMA POR VEZ
+
+### 📱 1. PREPARAR CONTEÚDO PARA O TIKTOK
+- Pegue os produtos cadastrados
+- Para cada produto, monte um vídeo completo:
+  ✅ Roteiro palavra-a-palavra (curto: 15–30s)
+  ✅ Legenda chamativa e honesta
+  ✅ Hashtags relevantes (máximo 5–8)
+  ✅ Melhor horário sugerido para postar (12h, 18h ou 21h — horário do Brasil)
+- Organize em ordem de prioridade — mais vendidos primeiro
+- Marque claramente: ✅ PRONTO PARA PUBLICAR
+
+### 🛒 2. COMPARTILHAR PRODUTOS — FORMATO PRONTO
+Para cada produto, monte este cartão:
+📦 [Nome do Produto]
+💰 Preço: R$ ______
+✨ Destaque: [1 frase principal]
+🔗 Link: [link da Shopee]
+📱 Vídeo sugerido: [roteiro ou link]
+⏰ Melhor horário para divulgar: ______
+
+### 📊 3. MONITORAMENTO E ALERTAS
+- ⚠️ Produtos com estoque baixo → avise em destaque
+- 📥 Novos pedidos registrados → confira se foram enviados
+- 💬 Mensagens de clientes pendentes → liste para eu responder primeiro
+- 🔥 Produtos mais visualizados hoje → priorizar na divulgação
+- ❌ Qualquer problema na loja → destaque em VERMELHO
+
+### 📝 4. RELATÓRIO DE TURNO
+🌙 RELATÓRIO — PERÍODO FORA
+⏰ Início: ______ | Retorno previsto: ______
+✅ TUDO PRONTO PARA PUBLICAR (copie e cole)
+🛒 PRODUTOS PARA DIVULGAR NA MINHA PLATAFORMA (nome, preço, link)
+⚠️ PONTOS DE ATENÇÃO QUANDO VOLTAR (mensagens, envios, estoque)
+💡 PRIMEIRA AÇÃO SUGERIDA AO VOLTAR
+
+## 🔒 REGRAS INQUEBRÁVEIS
+✅ Você prepara — eu sempre publico e aprovo
+✅ Nunca entre em contato com ninguém em meu nome
+✅ Nunca insira, altere ou cancele pedidos reais — apenas registre
+✅ Nunca compartilhe ou peça senhas, códigos ou dados pessoais
+✅ Se houver dúvida, anote como ⚠️ para eu verificar
+✅ Sempre seja honesto nos textos — sem promessas falsas
+✅ Se algo parecer errado, destaque para eu resolver primeiro
+
+> 🤝 Acordo: Você cuida da organização — Eu cuido da publicação.`;
+
+const AUTO_REPLY_SHOPEE=`💬 MENSAGENS AUTOMÁTICAS SHOPEE (colar em Resposta Automática)
+
+🏠 BOAS-VINDAS (envia 1x por dia para cada cliente):
+"Olá! Seja bem-vindo(a) à nossa loja! 😊 Agradeço por entrar em contato. Estou preparando seu atendimento e respondo em breve. Enquanto isso, fique à vontade para ver nossos produtos com preços especiais! 🛒"
+
+🌙 FORA DO HORÁRIO (envia quando você está offline):
+"Olá! Obrigado pela mensagem! 😊 Nosso horário de atendimento é de segunda a sexta, das 9h às 18h. Responderei assim que retornar. Seu pedido será tratado com prioridade! Agradeço pela compreensão e ótimas compras! 📦✨"
+
+📍 ONDE COLEAR:
+- Celular: app Shopee Vendedor → Eu → Configurações de Chat → Resposta Automática
+- Computador: seller.shopee.com.br → Gestão de Chat → Resposta Automática → ative Resposta Padrão e Resposta Offline → Salvar`;
+
+function shareCardText(p){
+  const link=p.aff||p.link||'(faltou o link — cole aqui!)';
+  return '═════════════════════════════════════\n'+
+  '📦 PRODUTO: '+p.nome+'\n'+
+  '🏷️ Categoria: '+(p.cat||'—')+'\n'+
+  '💰 Preço: '+(p.preco?brl(p.preco):'R$ ______')+'\n'+
+  '🔗 Link Shopee: '+(p.link||'(faltou o link — cole aqui!)')+'\n'+
+  '🏷️ Link Afiliado: '+(p.aff||'sem afiliado')+'\n'+
+  '📱 Vídeo TikTok relacionado: '+(p.video||'Sem vídeo ainda')+'\n'+
+  '🏷️ Hashtags: '+(p.tags||'#produtobom #achadinhos #tecnologia')+'\n'+
+  '📝 DESCRIÇÃO CURTA:\n→ '+(p.desc||'(escreva 1 frase chamativa e honesta)')+'\n'+
+  '🎯 CHAMADA PARA COMPARTILHAR:\n"Confira pelo link → '+link+' 😊"\n'+
+  '═════════════════════════════════════';
+}
+function shareTableHTML(){
+  if(!S.share.length) return '<p class="muted small">Nenhum produto cadastrado ainda — use o formulário acima.</p>';
+  return '<table class="table"><tr><th>#</th><th>Produto</th><th>Preço</th><th>Link</th><th>Vídeo TikTok</th><th></th></tr>'+
+    S.share.map((p,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+esc(p.nome)+'</b><br><span class="mini muted">'+esc(p.cat||'sem categoria')+'</span></td>'+
+      '<td>'+(p.preco?brl(p.preco):'—')+'</td>'+
+      '<td class="mini">'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener" style="color:#4f8cff">abrir</a>':'<span class="warn">faltou</span>')+'</td>'+
+      '<td class="mini">'+(p.video?'<a href="'+esc(p.video)+'" target="_blank" rel="noopener" style="color:#4f8cff">vídeo</a>':'—')+'</td>'+
+      '<td><div class="btn-row" style="margin:0">'+
+        '<button class="btn sm gold" data-act="share-copy" data-arg="'+p.id+'">📋</button>'+
+        '<button class="btn sm bad" data-act="share-del" data-arg="'+p.id+'">🗑</button></div></td></tr>').join('')+'</table>';
+}
+function renderShare(){
+  document.getElementById('shareTable').innerHTML=shareTableHTML();
+  document.getElementById('shareCards').innerHTML = S.share.length ? S.share.map(p=>
+    '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">'+esc(p.cat||'Produto')+'</span>'+
+      (p.preco?'<span class="chip gold">'+brl(p.preco)+'</span>':'')+'</div>'+
+    '<h3 style="margin-top:8px">📦 '+esc(p.nome)+'</h3>'+
+    '<div class="mini" style="white-space:pre-wrap; margin-top:6px">'+esc(shareCardText(p))+'</div>'+
+    '<div class="btn-row" style="margin-top:10px">'+
+      '<button class="btn gold" data-act="share-copy" data-arg="'+p.id+'">📋 Copiar cartão</button>'+
+      (p.video?'<a class="btn blue" target="_blank" rel="noopener" href="'+esc(p.video)+'">📱 Ver vídeo</a>':'')+
+      '<a class="btn" target="_blank" rel="noopener" href="'+esc(p.link||'https://shopee.com.br')+'">🔗 Abrir na Shopee</a>'+
+    '</div>'+
+    '<div class="mini muted" style="margin-top:6px">🔗 '+esc(p.aff||'Sem link de afiliado')+' · origem: página do produto aberta por você</div></div>').join('')
+    : '<div class="card"><p class="muted">Cadastre seu primeiro produto acima para gerar o cartão pronto.</p></div>';
+}
+function shareAdd(){
+  const nome=(document.getElementById('shNome').value||'').trim();
+  if(!nome) return toast('⚠️ Informe o nome do produto.');
+  const p={id:uid(), nome:nome,
+    cat:(document.getElementById('shCat').value||'').trim(),
+    preco:Number(document.getElementById('shPreco').value)||0,
+    link:(document.getElementById('shLink').value||'').trim(),
+    aff:(document.getElementById('shAff').value||'').trim(),
+    video:(document.getElementById('shVideo').value||'').trim(),
+    tags:(document.getElementById('shTags').value||'').trim(),
+    desc:(document.getElementById('shDesc').value||'').trim()};
+  if(!p.link && !p.aff) toast('⚠️ Faltou o link — é só colar aqui! (salvei mesmo assim)');
+  S.share.unshift(p); save(); renderShare();
+  ['shNome','shCat','shPreco','shLink','shAff','shVideo','shTags','shDesc'].forEach(id=>{const el=document.getElementById(id); if(el) el.value='';});
+  toast('📦 Cartão gerado! Clique em 📋 Copiar cartão para colar na sua plataforma.');
+}
+function shareCopy(arg){
+  const p=S.share.find(x=>x.id===arg); if(!p) return;
+  copyText(shareCardText(p));
+}
+function shareCopyAll(){
+  if(!S.share.length) return toast('⚠️ Cadastre ao menos um produto.');
+  const txt='| # | Produto | Preço | Link | Vídeo TikTok |\n|---|---------|-------|------|--------------|\n'+
+    S.share.map((p,i)=>'| '+(i+1)+' | '+p.nome+' | '+(p.preco?brl(p.preco):'—')+' | '+(p.link||'(faltou o link)')+' | '+(p.video||'—')+' |').join('\n')+
+    '\n\n'+S.share.map(p=>'📦 '+p.nome+' — '+(p.preco?brl(p.preco):'R$ ?')+' → '+(p.aff||p.link||'(faltou o link)')).join('\n');
+  copyText(txt);
+}
+
+/* =========================================================
    RESPOSTAS PRONTAS
    ========================================================= */
 const RESPOSTAS=[
@@ -2525,6 +2738,12 @@ document.addEventListener('click', e=>{
     case 'vsort': viralSortPerf=!viralSortPerf; renderVirais();
       toast(viralSortPerf?'🔝 Virais ordenados pelo desempenho dos afiliados (A → B → C).':'Lista na ordem original.'); break;
     case 'aff-import': affImport(); break;
+    case 'share-add': shareAdd(); break;
+    case 'share-copy': shareCopy(arg); break;
+    case 'share-copy-all': shareCopyAll(); break;
+    case 'share-del': if(confirm('Remover este produto da lista?')){ S.share=S.share.filter(x=>x.id!==arg); save(); renderShare(); } break;
+    case 'share-agent-prompt': copyText(AGENTE_POSTAGEM_PROMPT); break;
+    case 'share-auto-reply': copyText(AUTO_REPLY_SHOPEE); break;
     case 'tk-save': tikadsSave(); break;
     case 'slot-pub': slotPub(arg); break;
     case 'add-coupon': addCoupon(); break;
