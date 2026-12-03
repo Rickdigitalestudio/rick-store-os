@@ -74,20 +74,31 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 
 | Módulo | O que faz | Precisa de aprovação? |
 | --- | --- | --- |
-| 🏠 **Painel geral** | Vendas, faturamento, avaliação, TikTok, afiliados, alertas | — |
+| 🏠 **Painel geral** | Vendas, faturamento, avaliação, TikTok, afiliados + **painel consolidado dos 3 canais** (Shopee · TikTok · TikTok Ads) com origem e período de cada número + **alerta da rotina semanal** (segunda a sexta) | — |
 | 🤖 **Agentes** | 5 agentes com painel de controle, regras e horários | ✅ Sim, antes de publicar/gastar |
 | ✅ **Aprovações** | Fila única: ✅ APROVAR · ⚠️ REVISAR · ❌ REJEITAR | é ela mesma |
 | 🕐 **Reuniões** | Plantão 24h: manhã 08h, meio-dia 14h, encerramento 20h, semanal sexta 21h — gera o prompt pronto com as suas configurações e guarda o histórico | — |
 | 💲 **Precificação** | Calcula preço final a partir dos custos + compara com o mercado | — |
-| 📅 **Calendário** | Semana de vídeos com roteiros prontos para aprovar | ✅ Aprovar para gravar |
-| 💡 **Ideias de postagem** | 60+ ideias em 6 categorias + sorteio + roteiro padrão | — |
-| 🔥 **Produtos virais** | Referência de produtos em alta (valores a confirmar) | — |
-| 🤝 **Afiliados** | Classificação A/B/C por conversão com motivo transparente; sugerir ajuste de comissão vai direto para a fila | ✅ Alterar comissão |
+| 📅 **Calendário** | Semana de vídeos: roteiro → aprovação → **publicado** → views, cliques, vendas e comissão por vídeo (cadeia completa) | ✅ Aprovar para gravar |
+| 💡 **Ideias de postagem** | 60+ ideias em 6 categorias + sorteio + roteiro padrão + **destaque dos produtos afiliados em alta** | — |
+| 🔥 **Produtos virais** | Referência de produtos em alta + **vínculo com o desempenho dos afiliados** (A/B/C) e ordenação por desempenho | — |
+| 🤝 **Afiliados** | **Aba Shopee:** classificação A/B/C + **importação por cópia** do painel oficial (cliques/vendas/comissão). **Aba TikTok Ads:** nível Membro 23% / Superior 30%, estimativa de ganhos, cliques, cadastros, cupons e receita separada por canal | ✅ Alterar comissão |
 | 💬 **Respostas prontas** | Respostas de atendimento prontas para copiar; problemas sérios vão para a fila | ✅ Troca/reembolso |
 | 📋 **Checklist** | Rotina por horário e responsável | — |
-| 📈 **Relatórios** | Diários, semanais, mensais + comparação de períodos | ❌ apenas visualização |
-| 🔗 **Integrações** | Links **oficiais** da Shopee, TikTok e TikTok Ads (afiliados até 30%) — a plataforma **não** faz login | — |
+| 📈 **Relatórios** | Diários, semanais, mensais + **relatório unificado** (comissões Shopee + TikTok Ads, ROI geral e resultados dos vídeos publicados) | ❌ apenas visualização |
+| 🔗 **Integrações** | Links **oficiais** da Shopee, TikTok e TikTok Ads (comissões até 30%) — a plataforma **não** faz login | — |
 | ⚙️ **Configurações** | Dados da loja, senha local, permissões, exportar/importar | — |
+
+### 🔁 Como funciona a "sincronização" (sem credenciais)
+
+Este é um painel **local** — ele não tem acesso às APIs da Shopee nem do TikTok (isso exigiria credenciais e um servidor, o que violaria o princípio de nunca pedir senha). Em vez disso, os dados entram por **cópia estruturada**:
+
+1. Você abre o painel **oficial** pelo botão 🔗 (login feito por você, no site deles);
+2. Copia os números (cliques, vendas, comissões, views);
+3. Cola no RICK STORE OS — na **importação da aba Shopee** ou nos campos do **TikTok Ads**;
+4. O app recalcula classificação A/B/C, receitas, ROI e o relatório unificado na hora.
+
+Todo número exibe **origem e período de referência**, e nenhuma senha ou token trafega pelo app.
 
 ### Os 5 agentes
 

@@ -255,6 +255,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
           <button class="btn blue" data-act="edit-metrics">✏️ Editar números</button>
         </div>
         <div class="grid g4" id="kpiBox"></div>
+        <div class="card" style="margin-top:16px">
+          <h3>🌐 Painel consolidado — Shopee + TikTok + TikTok Ads</h3>
+          <div id="consolidadoBox"></div>
+        </div>
         <div class="grid g2" style="margin-top:16px">
           <div class="card">
             <h3>🔔 Alertas que precisam de atenção</h3>
@@ -364,6 +368,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
           <button class="btn blue" data-act="copy-script">📋 Copiar roteiro padrão</button>
           <button class="btn" data-act="go" data-arg="calendario">📅 Ver calendário da semana</button>
         </div>
+        <div id="ideaDestaque" class="note" style="margin-top:12px" hidden></div>
         <div class="tabbar" id="ideaTabs" style="margin-top:14px"></div>
         <div class="grid g2" id="ideaList"></div>
         <div class="card">
@@ -391,8 +396,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
       <!-- AFILIADOS -->
       <section class="page" id="page-afiliados">
         <h2>🤝 Gestor de afiliados e parcerias</h2>
-        <p class="muted small">Sistema inteligente de comissões <b>A/B/C</b>: o app classifica cada produto pelo desempenho e <b>toda alteração de comissão passa pela sua aprovação</b>.</p>
-        <div class="card" style="margin-top:14px">
+        <p class="muted small">Sistema inteligente de comissões <b>A/B/C</b> para produtos Shopee + aba dedicada ao <b>Programa de Afiliados TikTok Ads</b> (até 30%). <b>Toda alteração de comissão passa pela sua aprovação</b>.</p>
+        <div class="tabbar" id="affTabs" style="margin-top:14px"></div>
+        <div class="card" id="affShopee1" style="margin-top:14px">
           <h3>📊 Classificação dos produtos <span class="mini" style="font-weight:400">regra transparente — veja o motivo em cada linha</span></h3>
           <div id="affTable"></div>
           <hr class="sep">
@@ -406,11 +412,19 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
           <div class="note">📋 Dados vêm do painel de afiliados da Shopee (affiliate.shopee.com.br). Copie cliques e vendas de lá e cole aqui para ver a classificação.</div>
           <div class="btn-row" style="margin-top:10px">
             <a class="btn blue" target="_blank" rel="noopener" href="https://affiliate.shopee.com.br/dashboard">🔗 Painel de Afiliados Shopee</a>
-            <a class="btn gold" target="_blank" rel="noopener" href="https://ads.tiktok.com/affiliate/home?language=pt-BR">🎯 Programa de Afiliados TikTok Ads (até 30%)</a>
+            <a class="btn gold" target="_blank" rel="noopener" href="https://ads.tiktok.com/affiliate/commission?language=pt-BR">🎯 Programa de Afiliados TikTok Ads (até 30%)</a>
           </div>
           <div class="mini muted" style="margin-top:6px">🔒 Os dois abrem em nova aba com login feito por você — esta plataforma nunca pede nem guarda senhas.</div>
+          <hr class="sep">
+          <h3>📥 Importar dados copiados do painel da Shopee</h3>
+          <p class="mini muted">Cole abaixo as linhas copiadas de <b>affiliate.shopee.com.br/dashboard</b> (uma por linha: <code>produto ; cliques ; vendas ; comissão%</code> — também aceita tabulação ou vírgula). Os produtos são atualizados ou criados e a classificação A/B/C é recalculada na hora.</p>
+          <textarea id="affPaste" style="min-height:90px" placeholder="Fone Bluetooth TWS com ANC ; 140 ; 12 ; 12&#10;Power Bank 20000 mAh ; 95 ; 2 ; 10"></textarea>
+          <div class="btn-row" style="margin-top:8px">
+            <button class="btn gold" data-act="aff-import">📥 Importar e recalcular</button>
+            <span class="mini muted">Origem: painel oficial da Shopee · período: últimos 7/14 dias (informe ao colar)</span>
+          </div>
         </div>
-        <div class="grid g2">
+        <div class="grid g2" id="affShopee2">
           <div class="card">
             <h3>🚀 7 estratégias para atrair mais afiliados</h3>
             <ul class="list-plain faz">
@@ -436,6 +450,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
             <div class="btn-row"><button class="btn blue" data-act="go" data-arg="relatorios">📈 Abrir central de relatórios</button></div>
           </div>
         </div>
+        <div id="affTiktok" hidden></div>
       </section>
 
       <!-- RESPOSTAS -->
@@ -485,6 +500,10 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
         <p class="muted small">Todos os relatórios diários, semanais e mensais em um só lugar — compare períodos e veja a evolução.</p>
         <div class="btn-row">
           <button class="btn gold" data-act="new-report">➕ Novo relatório</button>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>💵 Relatório unificado — afiliados Shopee + TikTok Ads + vídeos publicados</h3>
+          <div id="combinedBox"></div>
         </div>
         <div class="tabbar" id="repTabs" style="margin-top:14px"></div>
         <div id="repList"></div>
@@ -590,7 +609,13 @@ function seed(){
       vendasHoje:4, vendasSemana:21, faturamentoSemana:1289.70, lucroSemana:342.10, ticketMedio:61.40,
       avaliacao:4.8, avaliacaoQtd:37, visitasSemana:875, conversao:2.4,
       viewsTiktok:8420, cliquesTiktok:312, seguidores:640,
-      gastoAdsSemana:70, roiAds:1.4, afiliadosAtivos:6, vendasAfiliados:9
+      gastoAdsSemana:70, roiAds:1.4, afiliadosAtivos:6, vendasAfiliados:9,
+      comissaoShopeeSemana:86.40
+    },
+    tikads:{
+      nivel:'membro', periodo:'semana atual',
+      indicados:0, investMedio:0, cliquesLink:0, cadastros:0, comissaoPeriodo:0,
+      cupons:[{id:'c1', codigo:'TIKTOK10', desc:'Cupom de anúncio para novos anunciantes', validade:'consultar no painel oficial'}]
     },
     agents:[
       {id:'mkt', ativo:true, modo:'aprovacao', cfg:{ freq:'Diária', cats:['Tecnologia','Informática','Acessórios'],
@@ -652,6 +677,10 @@ function isoDate(d){ const x=new Date(d); return x.getFullYear()+'-'+String(x.ge
 function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=null; } if(!S || !S.agents) S = seed();
   if(!S.meetings) S.meetings=[];
   if(!S.affiliates) S.affiliates=[{id:'a1',nome:'Produto 1',cliques:0,vendas:0,comissao:12}];
+  if(!S.tikads) S.tikads={nivel:'membro',periodo:'semana atual',indicados:0,investMedio:0,cliquesLink:0,cadastros:0,comissaoPeriodo:0,cupons:[]};
+  if(!S.metrics) S.metrics=seed().metrics;
+  if(S.metrics.comissaoShopeeSemana==null) S.metrics.comissaoShopeeSemana=0;
+  if(!S.tikads.cupons) S.tikads.cupons=[];
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
 function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
@@ -842,9 +871,27 @@ function renderDashboard(){
   if(m.roiAds<1) alerts.push(['red','💰 Anúncio gastando sem retorno','ROI em '+num(m.roiAds,2)+'. Regra do Agente 2: ROI abaixo de 1,0 → pausar anúncio.']);
   if(m.roiAds>=1 && m.roiAds<1.5) alerts.push(['yellow','🔁 Anúncio no limite','ROI entre 1,0 e 1,5 → manter, sem aumentar orçamento ainda.']);
   if(pend) alerts.push(['','✅ '+pend+' ação(ões) aguardando sua aprovação','Nada é publicado sem você. Aba "Aprovações".']);
+  const dia=new Date().getDay();
+  const rotina={1:'Segunda: verificar cliques e vendas da semana anterior (Shopee + TikTok Ads)',
+    2:'Terça: ajustar comissões de 2–3 produtos apenas — não mude tudo de uma vez',
+    3:'Quarta: identificar qual produto está subindo e dar destaque',
+    4:'Quinta: criar 1 material extra (foto/vídeo) para o produto mais divulgado',
+    5:'Sexta: relatório de ROI — quanto entrou vs comissões pagas (Shopee + TikTok Ads)'};
+  if(rotina[dia]) alerts.push(['','🗓️ Rotina de hoje: '+rotina[dia],'Gestão semanal de afiliados — módulo 🤝 Afiliados.']);
   if(!alerts.length) alerts.push(['green','✅ Sem alertas críticos','Métricas dentro dos parâmetros configurados. Continue a rotina diária.']);
   document.getElementById('alertBox').innerHTML = alerts.map(a=>
     '<div class="alert '+a[0]+'"><span>'+({red:'🔴',yellow:'🟡',green:'🟢'}[a[0]]||'🔵')+'</span><div><b>'+a[1]+'</b>'+a[2]+'</div></div>').join('');
+
+  const t=S.tikads, taxa=t.nivel==='superior'?0.30:0.23;
+  const receita=(m.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0);
+  document.getElementById('consolidadoBox').innerHTML=
+    '<table class="table"><tr><th>Canal</th><th>Indicador-chave</th><th>Valor</th><th>Origem · período</th></tr>'+
+    '<tr><td>🛒 Shopee (vendas da loja)</td><td>Vendas na semana</td><td>'+num(m.vendasSemana)+' pedidos · '+brl(m.faturamentoSemana)+'</td><td class="mini">'+esc(m.ref.slice(0,60))+'</td></tr>'+
+    '<tr><td>🤝 Afiliados de produtos — Shopee</td><td>Comissão no período</td><td>'+brl(m.comissaoShopeeSemana||0)+' ('+num(m.vendasAfiliados)+' vendas)</td><td class="mini">painel oficial affiliate.shopee.com.br · você colou</td></tr>'+
+    '<tr><td>📱 TikTok @estdio.rick.digit</td><td>Views · cliques na bio</td><td>'+num(m.viewsTiktok)+' · '+num(m.cliquesTiktok)+'</td><td class="mini">métricas do perfil · '+esc(m.ref.slice(0,40))+'</td></tr>'+
+    '<tr><td>💰 TikTok Ads — anunciantes indicados</td><td>Comissão no período ('+(taxa*100).toFixed(0)+'% '+(t.nivel==='superior'?'Superior':'Membro')+')</td><td>'+brl(t.comissaoPeriodo||0)+' · '+num(t.cadastros)+' cadastro(s) · '+num(t.cliquesLink)+' clique(s)</td><td class="mini">painel oficial ads.tiktok.com · '+esc(t.periodo||'período não informado')+'</td></tr>'+
+    '<tr><td><b>💵 Total combinado (comissões)</b></td><td>Soma dos 2 canais de afiliado</td><td><b class="gold">'+brl(receita)+'</b></td><td class="mini">Shopee + TikTok Ads no período informado</td></tr></table>'+
+    '<div class="mini muted">🔒 Todos os números acima são inseridos por você a partir dos painéis oficiais — nenhuma senha ou credencial passa por aqui. Detalhe em 🤝 Afiliados e 📈 Relatórios.</div>';
 
   document.getElementById('perfBox').innerHTML =
     '<table class="table"><tr><th>Indicador</th><th>Valor</th><th>Regra do agente</th></tr>'+
@@ -1257,10 +1304,11 @@ function renderCalendar(){
   const dias=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
   document.getElementById('calGrid').innerHTML = Array.from({length:7},(_,i)=>{
     const d=new Date(ini.getTime()+i*86400000), key=isoDate(d), slots=S.calendar[key]||[];
-    const ok=slots.filter(s=>s.status==='aprovado').length;
+    const ok=slots.filter(s=>s.status==='aprovado'||s.status==='publicado').length;
     return '<div class="cal-day '+(key===hoje?'today':'')+'" data-act="day" data-arg="'+key+'">'+
       '<div class="dname">'+dias[i]+'</div><div class="dnum">'+d.getDate()+'</div>'+
-      slots.map(s=>'<div class="cal-slot '+(s.status==='aprovado'?'ok':'')+'"><b>'+esc(s.hora)+'</b> · '+esc(s.tema.split(' — ')[0])+
+      slots.map(s=>'<div class="cal-slot '+(s.status!=='pendente'?'ok':'')+'"><b>'+esc(s.hora)+'</b> · '+esc(s.tema.split(' — ')[0])+
+        (s.status==='publicado'?' 📱':'')+
         '<br><span class="muted">'+esc(s.tema.split(' — ')[1]||'')+'</span></div>').join('')+
       '<div class="tiny '+(ok===slots.length&&slots.length?'ok':'muted')+'">'+ok+'/'+slots.length+' aprovados</div>'+
     '</div>';
@@ -1271,23 +1319,46 @@ function openDay(key){
   const d=new Date(key+'T12:00:00');
   modal('📅 '+d.toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long'}),
     slots.map((s,i)=>{
-      const st={pendente:'pend',aprovado:'aprov'}[s.status];
+      const st={pendente:'pend',aprovado:'aprov',publicado:'aprov'}[s.status]||'pend';
+      const rot={pendente:'Pendente',aprovado:'Aprovado',publicado:'📱 Publicado'}[s.status]||s.status;
+      const pub=s.status==='publicado';
+      const chain = pub ?
+        '<div class="note" style="margin-top:8px">🔗 <b>Resultado do vídeo:</b> produto <b>'+esc(s.tema.split(' — ')[0])+'</b> → post '+esc(s.hora)+
+        ' → <b>'+num(s.views||0)+'</b> views → <b>'+num(s.cliques||0)+'</b> cliques na bio → <b>'+num(s.vendas||0)+'</b> vendas → <b class="gold">'+brl(s.comissao||0)+'</b> de comissão'+
+        '<br><span class="mini">Origem: métricas inseridas por você do TikTok · período: '+esc(s.publicadoEm||key)+'</span></div>'+
+        '<div class="row" style="margin-top:8px">'+
+          '<div><label class="f">Views</label><input type="number" id="pmv'+i+'" min="0" value="'+(s.views||0)+'" data-act="pubmet" data-arg="'+key+'|'+i+'|views"></div>'+
+          '<div><label class="f">Cliques na bio</label><input type="number" id="pmc'+i+'" min="0" value="'+(s.cliques||0)+'" data-act="pubmet" data-arg="'+key+'|'+i+'|cliques"></div>'+
+          '<div><label class="f">Vendas geradas</label><input type="number" id="pms'+i+'" min="0" value="'+(s.vendas||0)+'" data-act="pubmet" data-arg="'+key+'|'+i+'|vendas"></div>'+
+          '<div><label class="f">Comissão (R$)</label><input type="number" id="pmt'+i+'" min="0" step="0.01" value="'+(s.comissao||0)+'" data-act="pubmet" data-arg="'+key+'|'+i+'|comissao"></div>'+
+        '</div>' : '';
       return '<div class="card" style="margin-bottom:10px; background:#0b0e1c">'+
         '<div class="row" style="justify-content:space-between"><b>'+esc(s.hora)+' — '+esc(s.tema)+'</b>'+
-        '<span class="pill '+st+'">'+(s.status==='aprovado'?'Aprovado':'Pendente')+'</span></div>'+
+        '<span class="pill '+st+'">'+rot+'</span></div>'+
         '<label class="f">Roteiro</label><textarea data-act="roteiro" data-arg="'+key+'|'+i+'" style="min-height:84px">'+esc(s.roteiro)+'</textarea>'+
         '<div class="btn-row">'+
           (s.status==='aprovado'
-            ?'<button class="btn warn" data-act="slot" data-arg="'+key+'|'+i+'|pendente">↩️ Desaprovar</button>'
+            ?'<button class="btn warn" data-act="slot" data-arg="'+key+'|'+i+'|pendente">↩️ Desaprovar</button>'+
+             '<button class="btn gold" data-act="slot-pub" data-arg="'+key+'|'+i+'">📱 Marcar como PUBLICADO</button>'
+            : s.status==='publicado'
+            ?'<button class="btn warn" data-act="slot" data-arg="'+key+'|'+i+'|aprovado">↩️ Voltar para aprovado</button>'
             :'<button class="btn gold" data-act="slot" data-arg="'+key+'|'+i+'|aprovado">✅ APROVAR PARA GRAVAR</button>')+
           '<a class="btn blue" target="_blank" rel="noopener" href="https://www.tiktok.com/@estdio.rick.digit">🔗 IR PARA PLATAFORMA</a>'+
-        '</div></div>';
+        '</div>'+chain+'</div>';
     }).join('') || '<p class="muted">Sem vídeos para este dia.</p>',
     '<button class="btn" data-act="close-modal">Fechar</button>');
 }
 function slotDec(arg){
   const [key,i,st]=arg.split('|'); S.calendar[key][Number(i)].status=st; save();
-  toast(st==='aprovado'?'✅ Roteiro aprovado para gravação.':'↩️ Roteiro voltou para pendente.');
+  toast(st==='aprovado'?'✅ Roteiro aprovado para gravação.':(st==='publicado'?'📱 Vídeo marcado como publicado.':'↩️ Roteiro voltou para pendente.'));
+  openDay(key); renderCalendar();
+}
+function slotPub(arg){
+  const [key,i]=arg.split('|'); const s=S.calendar[key][Number(i)];
+  s.status='publicado';
+  s.publicadoEm=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  s.views=s.views||0; s.cliques=s.cliques||0; s.vendas=s.vendas||0; s.comissao=s.comissao||0;
+  save(); toast('📱 Vídeo publicado! Agora informe views, cliques e vendas para ver o resultado.');
   openDay(key); renderCalendar();
 }
 
@@ -1320,22 +1391,44 @@ const VIRAIS=[
    porque:'Decoração de setup viraliza no TikTok; demonstração antes/depois rende vídeo.',
    titulo:'Luminária LED Gamer RGB Controle App Painel Parede Setup Decorativo'}
 ];
-let viralFilter='Todas';
+let viralFilter='Todas', viralSortPerf=false;
+function affMatch(v){
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w=>w.length>3);
+  const vw=norm(v.nome);
+  return S.affiliates.find(a=>{
+    const aw=norm(a.nome);
+    const hit=vw.filter(w=>aw.includes(w)).length;
+    return hit>=2 || a.nome.toLowerCase().includes(vw[0]) || v.nome.toLowerCase().includes(aw[0]||'');
+  });
+}
 function renderVirais(){
   const cats=['Todas','Tecnologia','Informática','Acessórios'];
   document.getElementById('viralTabs').innerHTML=cats.map(c=>
-    '<span class="tab '+(viralFilter===c?'active':'')+'" data-act="vfilter" data-arg="'+c+'">'+c+'</span>').join('');
-  const list=VIRAIS.filter(v=>viralFilter==='Todas'||v.cat===viralFilter);
-  document.getElementById('viralList').innerHTML=list.map(v=>
-    '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">'+esc(v.cat)+'</span>'+
+    '<span class="tab '+(viralFilter===c?'active':'')+'" data-act="vfilter" data-arg="'+c+'">'+c+'</span>').join('')+
+    '<span class="tab '+(viralSortPerf?'active':'')+'" data-act="vsort">🔝 '+(viralSortPerf?'Ordenado por desempenho':'Ordenar por desempenho')+'</span>';
+  let list=VIRAIS.filter(v=>viralFilter==='Todas'||v.cat===viralFilter);
+  if(viralSortPerf){
+    const ord={A:0,B:1,C:2};
+    list=list.slice().sort((x,y)=>{
+      const ax=affMatch(x), ay=affMatch(y);
+      const kx=ax?ord[classificarAff(ax).cat]:3, ky=ay?ord[classificarAff(ay).cat]:3;
+      return kx-ky;
+    });
+  }
+  document.getElementById('viralList').innerHTML=list.map(v=>{
+    const a=affMatch(v);
+    const c=a?classificarAff(a):null;
+    return '<div class="card"><div class="row" style="justify-content:space-between"><span class="pill">'+esc(v.cat)+'</span>'+
     '<span class="chip gold">Preço médio '+brl(v.preco)+'</span></div>'+
+    (c?'<div class="mini" style="margin-top:8px">🤝 <b>Vinculado ao afiliado</b> — <span class="pill '+c.cor+'">Categoria '+c.cat+'</span> '+
+      '<span class="mini">'+num(a.cliques)+' cliques · '+num(a.vendas)+' vendas · '+esc(c.motivo)+'</span> → priorize este produto no conteúdo do TikTok.</div>':'')+
     '<h3 style="margin-top:10px">'+esc(v.nome)+'</h3>'+
     '<p class="mini">💰 Margem estimada: <b class="ok">'+v.margem+'</b></p>'+
     '<p class="mini"><b>Por que está vendendo:</b> '+esc(v.porque)+'</p>'+
     '<label class="f">Título pronto para usar</label><div class="pre" style="max-height:70px; font-size:12.5px">'+esc(v.titulo)+'</div>'+
     '<div class="btn-row"><button class="btn sm" data-act="copy-viral" data-arg="'+esc(v.titulo)+'">📋 Copiar título</button>'+
     '<button class="btn sm gold" data-act="viral-to-price" data-arg="'+v.preco+'">💲 Precificar</button></div>'+
-    '<div class="tiny muted" style="margin-top:8px">⚠️ Valores ilustrativos — confirme no Shopee antes de comprar estoque.</div></div>').join('');
+    '<div class="tiny muted" style="margin-top:8px">⚠️ Valores ilustrativos — confirme no Shopee antes de comprar estoque.</div></div>';}).join('');
 }
 /* =========================================================
    CHECKLIST DIÁRIO
@@ -1369,7 +1462,30 @@ function addCheck(){
    CENTRAL DE RELATÓRIOS
    ========================================================= */
 let repFilter='todos', repCompare=null;
+function renderCombined(){
+  const m=S.metrics, t=S.tikads, taxa=t.nivel==='superior'?0.30:0.23;
+  const receita=(m.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0);
+  const gasto=m.gastoAdsSemana||0;
+  const roi=gasto? receita/gasto : null;
+  // soma dos vídeos publicados no calendário
+  let vids=0, views=0, cliques=0, vendas=0, comVid=0;
+  Object.keys(S.calendar||{}).forEach(k=>(S.calendar[k]||[]).forEach(s=>{
+    if(s.status==='publicado'){ vids++; views+=s.views||0; cliques+=s.cliques||0; vendas+=s.vendas||0; comVid+=s.comissao||0; }
+  }));
+  document.getElementById('combinedBox').innerHTML=
+    '<table class="table"><tr><th>Fonte</th><th>Receita no período</th><th>Investimento</th><th>Resultado</th></tr>'+
+    '<tr><td>🤝 Afiliados de produtos — Shopee<br><span class="mini">origem: painel oficial da Shopee · inserido por você</span></td>'+
+      '<td>'+brl(m.comissaoShopeeSemana||0)+'</td><td class="mini">—</td><td class="mini">'+num(m.vendasAfiliados)+' vendas via afiliados</td></tr>'+
+    '<tr><td>💰 Indicação de anunciantes — TikTok Ads ('+(taxa*100).toFixed(0)+'% '+(t.nivel==='superior'?'Superior':'Membro')+')<br><span class="mini">origem: painel oficial ads.tiktok.com · '+esc(t.periodo||'período não informado')+'</span></td>'+
+      '<td>'+brl(t.comissaoPeriodo||0)+'</td><td class="mini">'+num(t.indicados)+' indicado(s)</td><td class="mini">'+num(t.cadastros)+' cadastro(s) · '+num(t.cliquesLink)+' clique(s)</td></tr>'+
+    '<tr><td><b>💵 Total combinado</b></td><td><b class="gold">'+brl(receita)+'</b></td>'+
+      '<td>'+brl(gasto)+' (Shopee Ads)</td>'+
+      '<td><b>ROI geral: '+(roi!=null?num(roi,2):'—')+'</b> <span class="mini">'+(roi!=null?(roi>=1.5?'→ aumentar':(roi>=1?'→ manter':'→ revisar')):'sem gasto informado')+'</span></td></tr></table>'+
+    '<div class="note" style="margin-top:10px">📱 <b>Vídeos publicados (calendário TikTok):</b> '+vids+' vídeo(s) · '+num(views)+' views · '+num(cliques)+' cliques na bio → '+num(vendas)+' vendas → <b class="gold">'+brl(comVid)+'</b> de comissão registrada'+
+      '<br><span class="mini">Cada vídeo mostra a cadeia completa no 📅 Calendário (clique no dia). Fórmula do ROI geral: receita combinada ÷ gasto com Shopee Ads.</span></div>';
+}
 function renderReports(){
+  renderCombined();
   const tabs=[['todos','Todos'],['diario','Diários'],['semanal','Semanais'],['mensal','Mensais']];
   document.getElementById('repTabs').innerHTML=tabs.map(t=>
     '<span class="tab '+(repFilter===t[0]?'active':'')+'" data-act="rfilter" data-arg="'+t[0]+'">'+t[1]+
@@ -1423,8 +1539,8 @@ const LINKS=[
    desc:'Aprovação de afiliados, comissões e performance. Pode demorar para ser aprovado — é regra da plataforma.'},
   {ic:'📱', nome:'Perfil TikTok', url:'https://www.tiktok.com/@estdio.rick.digit',
    desc:'Perfil da divulgação @estdio.rick.digit — postagens, bio e métricas de vídeos.'},
-  {ic:'🎯', nome:'Programa de Afiliados TikTok Ads', url:'https://ads.tiktok.com/affiliate/home?language=pt-BR',
-   desc:'Divulgue o TikTok Ads e ganhe até 30% de comissão por indicação. Login feito por você, na página oficial do TikTok.'},
+  {ic:'🎯', nome:'Programa de Afiliados TikTok for Business', url:'https://ads.tiktok.com/affiliate/commission?language=pt-BR',
+   desc:'Níveis e comissões: até 23% Membro e até 30% Superior por anunciante indicado. Login feito por você, na página oficial do TikTok.'},
   {ic:'📢', nome:'TikTok Ads Manager (anúncios)', url:'https://ads.tiktok.com/manager/?lang=pt-BR',
    desc:'Plataforma de anúncios do TikTok: campanhas, orçamento e métricas. Credenciais digitadas só no site do TikTok.'},
   {ic:'📢', nome:'Central de Anúncios (Shopee Ads)', url:'https://seller.shopee.com.br',
@@ -1495,7 +1611,8 @@ function editMetrics(){
     '<div class="row">'+f('m9','Conversão (%)',m.conversao,'0.1')+f('m10','Visualizações no TikTok',m.viewsTiktok)+'</div>'+
     '<div class="row">'+f('m11','Cliques na bio do TikTok',m.cliquesTiktok)+f('m12','Seguidores',m.seguidores)+'</div>'+
     '<div class="row">'+f('m13','Gasto em Shopee Ads (semana, R$)',m.gastoAdsSemana,'0.01')+f('m14','ROI do anúncio',m.roiAds,'0.1')+'</div>'+
-    '<div class="row">'+f('m15','Afiliados ativos',m.afiliadosAtivos)+f('m16','Vendas via afiliados',m.vendasAfiliados)+'</div>',
+    '<div class="row">'+f('m15','Afiliados ativos',m.afiliadosAtivos)+f('m16','Vendas via afiliados',m.vendasAfiliados)+'</div>'+
+    '<div class="row">'+f('m17','Comissão de afiliados Shopee na semana (R$)',m.comissaoShopeeSemana||0,'0.01')+'</div>',
     '<button class="btn gold" data-act="save-metrics">💾 Salvar números</button>');
 }
 function saveMetrics(){
@@ -1504,7 +1621,7 @@ function saveMetrics(){
     vendasHoje:g('m1'), vendasSemana:g('m2'), faturamentoSemana:g('m3'), lucroSemana:g('m4'),
     ticketMedio:g('m5'), avaliacao:g('m6'), avaliacaoQtd:g('m7'), visitasSemana:g('m8'), conversao:g('m9'),
     viewsTiktok:g('m10'), cliquesTiktok:g('m11'), seguidores:g('m12'), gastoAdsSemana:g('m13'),
-    roiAds:g('m14'), afiliadosAtivos:g('m15'), vendasAfiliados:g('m16') };
+    roiAds:g('m14'), afiliadosAtivos:g('m15'), vendasAfiliados:g('m16'), comissaoShopeeSemana:g('m17') };
   save(); closeModal(); renderDashboard(); toast('📊 Números atualizados.');
 }
 
@@ -1692,6 +1809,17 @@ const IDEIAS=[
 ];
 let ideaFilter='todas';
 function renderIdeias(){
+  const destaque=document.getElementById('ideaDestaque');
+  const top=S.affiliates.map(a=>({a:a,c:classificarAff(a)})).filter(x=>x.c.cat!=='C')
+    .sort((x,y)=>(x.c.cat==='A'?0:1)-(y.c.cat==='A'?0:1)).slice(0,3);
+  if(destaque){
+    if(top.length){
+      destaque.hidden=false;
+      destaque.innerHTML='🔥 <b>Produtos em destaque (dados dos afiliados)</b> — gere ideias primeiro sobre: '+
+        top.map(x=>'<b>'+esc(x.a.nome)+'</b> <span class="pill '+x.c.cor+'">'+x.c.cat+'</span>').join(' · ')+
+        ' <span class="mini">(origem: painel de afiliados que você importou · classificação A/B/C)</span>';
+    } else destaque.hidden=true;
+  }
   const tabs=[{id:'todas',ic:'✨',nome:'Todas'}].concat(CATEGORIAS_IDEA);
   document.getElementById('ideaTabs').innerHTML=tabs.map(t=>
     '<span class="tab '+(ideaFilter===t.id?'active':'')+'" data-act="ifilter" data-arg="'+t.id+'">'+t.ic+' '+t.nome+
@@ -1731,7 +1859,17 @@ function classificarAff(a){
   return {cat:'B', faixa:'10%–12%', acao:'Revisar título, foto e preço → manter comissão temporariamente',
     curta:'Revisar anúncio primeiro', motivo:'Muitos cliques, poucas vendas (conversão '+num(conv,1)+'%)', cor:'pend', conv:conv};
 }
+let affTab='shopee';
 function renderAfiliados(){
+  const tabs=[{id:'shopee',ic:'🛒',nome:'Produtos Shopee'},
+              {id:'tiktok',ic:'💰',nome:'TikTok Ads — anunciantes'}];
+  document.getElementById('affTabs').innerHTML=tabs.map(t=>
+    '<span class="tab '+(affTab===t.id?'active':'')+'" data-act="aff-tab" data-arg="'+t.id+'">'+t.ic+' '+t.nome+'</span>').join('');
+  const shopeeOn = affTab==='shopee';
+  document.getElementById('affShopee1').hidden=!shopeeOn;
+  document.getElementById('affShopee2').hidden=!shopeeOn;
+  document.getElementById('affTiktok').hidden=shopeeOn;
+  if(!shopeeOn){ renderTikads(); return; }
   const box=document.getElementById('affTable');
   box.innerHTML='<div style="overflow-x:auto"><table class="table" style="min-width:920px">'+
     '<tr><th>Produto</th><th>Cliques 7d</th><th>Vendas 14d</th><th>Conversão</th>'+
@@ -1769,6 +1907,106 @@ function addAff(){
   save(); renderAfiliados();
   document.getElementById('affNome').value='';
   toast('✅ Produto adicionado à classificação.');
+}
+
+/* ---------- Importação estruturada (copiar/colar da Shopee) ---------- */
+function affImport(){
+  const txt=(document.getElementById('affPaste')||{}).value||'';
+  const linhas=txt.split('\n').map(l=>l.trim()).filter(Boolean);
+  if(!linhas.length) return toast('⚠️ Cole as linhas copiadas do painel da Shopee.');
+  let add=0, upd=0, erro=0;
+  linhas.forEach(l=>{
+    const p=l.split(/[;\t|]+|,(?=\s)/).map(x=>x.trim()).filter(Boolean);
+    if(p.length<2 || isNaN(Number(p[1]))){ erro++; return; }
+    const nome=p[0], cliques=Number(p[1])||0, vendas=Number(p[2])||0, com=Number(String(p[3]).replace('%',''))||0;
+    const ex=S.affiliates.find(a=>a.nome.toLowerCase()===nome.toLowerCase());
+    if(ex){ ex.cliques=cliques; ex.vendas=vendas; if(com) ex.comissao=com; upd++; }
+    else { S.affiliates.push({id:uid(), nome:nome, cliques:cliques, vendas:vendas, comissao:com||12}); add++; }
+  });
+  save(); renderAfiliados();
+  document.getElementById('affPaste').value='';
+  toast('📥 Importação concluída: '+upd+' atualizado(s), '+add+' novo(s)'+(erro?', '+erro+' linha(s) ignorada(s)':'')+'. Classificação A/B/C recalculada.');
+}
+
+/* ---------- TikTok Ads — Programa de Afiliados (indicados/anunciantes) ---------- */
+function renderTikads(){
+  const t=S.tikads;
+  const taxa = t.nivel==='superior' ? 0.30 : 0.23;
+  const taxaTxt = t.nivel==='superior' ? '30% (Superior)' : '23% (Membro)';
+  const estimativa = (Number(t.indicados)||0)*(Number(t.investMedio)||0)*taxa;
+  const box=document.getElementById('affTiktok');
+  box.innerHTML=
+  '<div class="card" style="margin-top:14px">'+
+    '<h3>💰 Programa de Afiliados TikTok for Business <span class="mini" style="font-weight:400">níveis: até 23% Membro · até 30% Superior</span></h3>'+
+    '<div class="row">'+
+      '<div><label class="f">Seu nível</label><div class="check-line" style="padding:6px 0">'+
+        '<label class="check-line" style="padding:0"><input type="radio" name="tkNivel" value="membro" '+(t.nivel!=='superior'?'checked':'')+' data-act="tk-nivel"> Membro — até 23%</label> '+
+        '<label class="check-line" style="padding:0"><input type="radio" name="tkNivel" value="superior" '+(t.nivel==='superior'?'checked':'')+' data-act="tk-nivel"> Superior — até 30%</label>'+
+      '</div></div>'+
+      '<div><label class="f">Anunciantes indicados (ativos)</label><input type="number" id="tkInd" min="0" value="'+(t.indicados||0)+'"></div>'+
+      '<div><label class="f">Investimento médio mensal por anunciante (R$)</label><input type="number" id="tkInv" min="0" step="0.01" value="'+(t.investMedio||0)+'"></div>'+
+      '<div><label class="f">Período de referência</label><input type="text" id="tkPer" value="'+esc(t.periodo||'')+'" placeholder="ex.: 01/12 a 07/12"></div>'+
+    '</div>'+
+    '<div class="row" style="margin-top:8px">'+
+      '<div><label class="f">Cliques nos links de indicação</label><input type="number" id="tkCli" min="0" value="'+(t.cliquesLink||0)+'"></div>'+
+      '<div><label class="f">Novos cadastros no período</label><input type="number" id="tkCad" min="0" value="'+(t.cadastros||0)+'"></div>'+
+      '<div><label class="f">Comissão acumulada no período (R$)</label><input type="number" id="tkCom" min="0" step="0.01" value="'+(t.comissaoPeriodo||0)+'"></div>'+
+      '<div style="align-self:flex-end"><button class="btn gold" data-act="tk-save">💾 Salvar dados</button></div>'+
+    '</div>'+
+    '<div class="note" style="margin-top:10px">📈 <b>Estimativa de ganhos (mês)</b> = indicados × investimento médio × taxa do nível<br>'+
+      '= '+num(t.indicados)+' × '+brl(Number(t.investMedio)||0)+' × '+(taxa*100).toFixed(0)+'% = <b class="gold">'+brl(estimativa)+'</b><br>'+
+      '<span class="mini">Taxa atual: '+taxaTxt+' · estimativa hipotética — ganho real depende da atividade dos anunciantes indicados.</span></div>'+
+    '<div class="btn-row">'+
+      '<a class="btn blue" target="_blank" rel="noopener" href="https://ads.tiktok.com/affiliate/commission?language=pt-BR">🔗 Painel oficial de comissões TikTok Ads</a>'+
+      '<a class="btn" target="_blank" rel="noopener" href="https://ads.tiktok.com/affiliate/home?language=pt-BR">🏠 Início do programa</a>'+
+    '</div>'+
+    '<div class="mini muted" style="margin-top:6px">🔒 Login feito por você no site do TikTok — este painel guarda apenas os números que você digita, nunca credenciais.</div>'+
+  '</div>'+
+  '<div class="grid g2">'+
+    '<div class="card">'+
+      '<h3>🎫 Cupons e materiais de divulgação</h3>'+
+      '<div id="couponList">'+(t.cupons.length? t.cupons.map(c=>
+        '<div class="row" style="justify-content:space-between; border-bottom:1px solid #161b33; padding:7px 0">'+
+          '<div><b class="gold">'+esc(c.codigo)+'</b><br><span class="mini">'+esc(c.desc)+(c.validade?' · '+esc(c.validade):'')+'</span></div>'+
+          '<div class="btn-row" style="margin:0"><button class="btn sm" data-act="copy-coupon" data-arg="'+esc(c.codigo)+'">📋</button>'+
+          '<button class="btn sm bad" data-act="del-coupon" data-arg="'+c.id+'">🗑</button></div></div>').join('')
+        : '<p class="muted small">Nenhum cupom registrado — copie os disponíveis no painel oficial e cole aqui.</p>')+'</div>'+
+      '<div class="row" style="margin-top:8px">'+
+        '<div><label class="f">Código</label><input type="text" id="tkCod" placeholder="ex.: TIKTOK10"></div>'+
+        '<div style="flex:2"><label class="f">Descrição</label><input type="text" id="tkDesc" placeholder="O que o cupom oferece"></div>'+
+        '<div style="align-self:flex-end"><button class="btn gold" data-act="add-coupon">➕ Adicionar</button></div>'+
+      '</div>'+
+    '</div>'+
+    '<div class="card">'+
+      '<h3>💵 Receita por canal <span class="mini" style="font-weight:400">separada, sem misturar</span></h3>'+
+      '<table class="table">'+
+        '<tr><th>Canal</th><th>Valor no período</th><th>Origem</th></tr>'+
+        '<tr><td>🛒 Afiliados de produtos — Shopee</td><td>'+brl(S.metrics.comissaoShopeeSemana||0)+'</td><td class="mini">você colou do painel Shopee · '+esc(S.metrics.ref.slice(0,40))+'</td></tr>'+
+        '<tr><td>💰 Indicação de anunciantes — TikTok Ads</td><td>'+brl(t.comissaoPeriodo||0)+'</td><td class="mini">você colou do painel TikTok Ads · '+esc(t.periodo||'período não informado')+'</td></tr>'+
+        '<tr><td><b>Total combinado</b></td><td><b class="gold">'+brl((S.metrics.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0))+'</b></td><td class="mini">soma dos dois canais no período</td></tr>'+
+      '</table>'+
+      '<div class="mini muted">📈 ROI combinado = receita ÷ gasto com Shopee Ads no período = '+
+        brl((S.metrics.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0))+' ÷ '+brl(S.metrics.gastoAdsSemana||0)+
+        ' = <b>'+(S.metrics.gastoAdsSemana?num(((S.metrics.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0))/S.metrics.gastoAdsSemana,2):'—')+'</b> (ver detalhe em Relatórios)</div>'+
+      '<div class="btn-row"><button class="btn blue" data-act="go" data-arg="relatorios">📈 Ver relatório unificado</button></div>'+
+    '</div>'+
+  '</div>';
+}
+function tikadsSave(){
+  const g=id=>Number((document.getElementById(id)||{}).value)||0;
+  S.tikads.indicados=g('tkInd'); S.tikads.investMedio=g('tkInv');
+  S.tikads.cliquesLink=g('tkCli'); S.tikads.cadastros=g('tkCad');
+  S.tikads.comissaoPeriodo=g('tkCom');
+  S.tikads.periodo=(document.getElementById('tkPer').value||'').trim()||'período não informado';
+  save(); renderTikads(); toast('💰 Dados do TikTok Ads salvos (origem: painel oficial · período: '+S.tikads.periodo+').');
+}
+function addCoupon(){
+  const cod=(document.getElementById('tkCod').value||'').trim();
+  if(!cod) return toast('⚠️ Informe o código do cupom.');
+  S.tikads.cupons.push({id:uid(), codigo:cod,
+    desc:(document.getElementById('tkDesc').value||'').trim()||'Cupom do programa',
+    validade:'consultar no painel oficial'});
+  save(); renderTikads(); toast('🎫 Cupom registrado.');
 }
 
 /* =========================================================
@@ -1878,6 +2116,15 @@ document.addEventListener('click', e=>{
     case 'del-aff': if(confirm('Remover este produto da análise de afiliados?')){ S.affiliates=S.affiliates.filter(a=>a.id!==arg); save(); renderAfiliados(); } break;
     case 'rfilter2': respFilter=arg; renderRespostas(); break;
     case 'copy-resp': copyText(arg); break;
+    case 'aff-tab': affTab=arg; renderAfiliados(); break;
+    case 'vsort': viralSortPerf=!viralSortPerf; renderVirais();
+      toast(viralSortPerf?'🔝 Virais ordenados pelo desempenho dos afiliados (A → B → C).':'Lista na ordem original.'); break;
+    case 'aff-import': affImport(); break;
+    case 'tk-save': tikadsSave(); break;
+    case 'slot-pub': slotPub(arg); break;
+    case 'add-coupon': addCoupon(); break;
+    case 'del-coupon': S.tikads.cupons=S.tikads.cupons.filter(c=>c.id!==arg); save(); renderTikads(); break;
+    case 'copy-coupon': copyText(arg); break;
   }
 });
 document.addEventListener('change', e=>{
@@ -1898,6 +2145,11 @@ document.addEventListener('change', e=>{
   if(act==='modo'){ const a=agent(t.dataset.arg); a.modo=t.value; a.ativo=t.value!=='off'; save();
     toast('Permissão atualizada: '+AGENTES[a.id].nome); }
   if(act==='roteiro'){ const [key,i]=t.dataset.arg.split('|'); S.calendar[key][Number(i)].roteiro=t.value; save(); }
+  if(act==='tk-nivel'){ S.tikads.nivel = t.value==='superior'?'superior':'membro'; save(); renderTikads();
+    toast('Nível atualizado: '+(S.tikads.nivel==='superior'?'Superior — até 30%':'Membro — até 23%')); }
+  if(act==='pubmet'){ const [key,i,f]=t.dataset.arg.split('|');
+    S.calendar[key][Number(i)][f]=Number(t.value)||0; save();
+    openDay(key); renderCalendar(); }
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape') closeModal();
