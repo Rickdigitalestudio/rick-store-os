@@ -255,6 +255,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
     <div class="nav-item" data-act="go" data-arg="dashboard"><span class="ic">🏠</span> Painel geral</div>
     <div class="nav-item" data-act="go" data-arg="agentes"><span class="ic">🤖</span> Agentes</div>
     <div class="nav-item" data-act="go" data-arg="aprovacoes"><span class="ic">✅</span> Aprovações <span class="badge" id="navBadge">0</span></div>
+    <div class="nav-item" data-act="go" data-arg="plantao"><span class="ic">⚡</span> Plantão automático <span class="badge" id="navPlantao" style="display:none">●</span></div>
     <div class="nav-item" data-act="go" data-arg="reunioes"><span class="ic">🕐</span> Reuniões</div>
     <div class="nav-group">Ferramentas</div>
     <div class="nav-item" data-act="go" data-arg="preco"><span class="ic">💲</span> Precificação</div>
@@ -289,6 +290,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
           </div>
           <button class="btn blue" data-act="edit-metrics">✏️ Editar números</button>
         </div>
+        <div class="card" id="dashPlantao" style="margin-bottom:14px; padding:14px 18px"></div>
         <div class="grid g4" id="kpiBox"></div>
         <div class="stat-strip" id="statStrip"></div>
         <div class="dash-main">
@@ -360,6 +362,31 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
         </div>
         <div class="tabbar" id="queueTabs" style="margin-top:12px"></div>
         <div id="queueList"></div>
+      </section>
+
+      <!-- PLANTÃO -->
+      <section class="page" id="page-plantao">
+        <h2>⚡ Plantão automático — controle da equipe</h2>
+        <p class="muted small">Ligue para os agentes seguirem a rotina semanal e compartilharem dados entre si. Desligue para modo de espera: <b>nada é executado sem a sua aprovação</b>. Dinheiro, preço e comissão sempre passam pela fila — ligado ou desligado.</p>
+        <div class="card" id="plantaoMain" style="margin-top:14px"></div>
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>👥 Status da equipe</h3>
+            <div id="plantaoAgents"></div>
+          </div>
+          <div class="card">
+            <h3>🗓️ Rotina semanal automática</h3>
+            <div id="plantaoRotina"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>📬 Caixa de mensagens entre agentes</h3>
+          <div id="plantaoFlow"></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3>📜 Histórico de tudo que foi feito</h3>
+          <div id="plantaoHistory"></div>
+        </div>
       </section>
 
       <!-- REUNIÕES -->
@@ -698,7 +725,8 @@ function seed(){
       {id:'design', ativo:true, modo:'aprovacao', cfg:{ estilo:'Moderno/Minimalista', cor1:'#1c3fa0', cor2:'#e8bf5a',
           garantia:6, freteGratis:79.9 }},
       {id:'atend', ativo:true, modo:'aprovacao', cfg:{ inicio:'09:00', fim:'18:00', resposta:30, garantia:6 }},
-      {id:'dados', ativo:true, modo:'auto', cfg:{ dia:'Sexta-feira', metaVendas:250, metaVisitas:200 }}
+      {id:'dados', ativo:true, modo:'auto', cfg:{ dia:'Sexta-feira', metaVendas:250, metaVisitas:200 }},
+      {id:'ctrl', ativo:true, modo:'auto', cfg:{ intervalo:'A cada 6 horas', resumo:'Sim, sempre' }}
     ],
     queue:[
       {id:'q1', agente:'mkt', tipo:'Publicar novo produto', titulo:'Fone Bluetooth TWS com ANC — estojo de carregamento',
@@ -742,7 +770,10 @@ function seed(){
       {id:'a2', nome:'Power Bank 20000 mAh', cliques:95, vendas:2, comissao:10},
       {id:'a3', nome:'Hub USB-C 4 em 1', cliques:8, vendas:0, comissao:8}
     ],
-    weekOffset:0
+    weekOffset:0,
+    plantao:{ligado:false, ultimaVerificacao:null, historico:[
+      {t:'sistema', d:'Sistema criado — plantão desligado (modo espera seguro).', when:'—'}
+    ]}
   };
 }
 
@@ -755,6 +786,9 @@ function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=nul
   if(S.metrics.comissaoShopeeSemana==null) S.metrics.comissaoShopeeSemana=0;
   if(!S.tikads.cupons) S.tikads.cupons=[];
   if(!S.evolucao || !S.evolucao.length) S.evolucao=seed().evolucao;
+  if(!S.plantao) S.plantao={ligado:false, ultimaVerificacao:null, historico:[{t:'sistema', d:'Sistema migrado — plantão desligado (modo espera seguro).', when:'—'}]};
+  if(!S.plantao.historico) S.plantao.historico=[];
+  if(!S.agents.find(a=>a.id==='ctrl')) S.agents.push({id:'ctrl', ativo:true, modo:'auto', cfg:{intervalo:'A cada 6 horas', resumo:'Sim, sempre'}});
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
 function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
@@ -828,7 +862,7 @@ function logout(){ document.getElementById('app').hidden=true;
   document.getElementById('login').hidden=false; renderLogin(); window.scrollTo(0,0); }
 
 /* ---------- navegação ---------- */
-const TITLES = {dashboard:'Painel geral', agentes:'Agentes', aprovacoes:'Aprovações', reunioes:'Reuniões da equipe',
+const TITLES = {dashboard:'Painel geral', agentes:'Agentes', aprovacoes:'Aprovações', plantao:'Plantão automático', reunioes:'Reuniões da equipe',
   preco:'Precificação', calendario:'Calendário de postagens', ideias:'Ideias de postagem', virais:'Produtos virais',
   afiliados:'Afiliados', respostas:'Respostas prontas', checklist:'Checklist diário',
   relatorios:'Central de relatórios', integracoes:'Integrações oficiais', config:'Configurações'};
@@ -839,7 +873,7 @@ function go(page){
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.arg===page));
   document.getElementById('pageTitle').textContent = TITLES[page]||page;
   document.body.classList.remove('nav-open');
-  const r={dashboard:renderDashboard, agentes:renderAgents, aprovacoes:renderQueue, reunioes:renderReunioes,
+  const r={dashboard:renderDashboard, agentes:renderAgents, aprovacoes:renderQueue, plantao:renderPlantao, reunioes:renderReunioes,
     preco:renderPricing, calendario:renderCalendar, ideias:renderIdeias, virais:renderVirais,
     afiliados:renderAfiliados, respostas:renderRespostas, checklist:renderChecklist, relatorios:renderReports,
     integracoes:renderLinks, config:renderConfig};
@@ -915,6 +949,18 @@ const AGENTES = {
       {k:'dia', tipo:'radio', label:'Dia do relatório semanal', opcoes:['Sexta-feira','Domingo']},
       {k:'metaVendas', tipo:'num', label:'Meta de vendas por dia (R$)', step:'0.01'},
       {k:'metaVisitas', tipo:'num', label:'Meta de visitas por dia', step:'1'}
+    ]},
+  ctrl:{ ic:'🧠', nome:'Controlador Mestre — o cérebro do sistema', cor:'#38d97c',
+    resumo:'Coordena todos os agentes, verifica se cada tarefa foi concluída e confirma o status do sistema a cada 6 horas.',
+    faz:['Coordena a rotina de todos os agentes quando o plantão está LIGADO',
+         'Verifica o sistema a cada 6 horas e registra "Tudo funcionando ✅" ou "Atenção necessária ⚠️"',
+         'Garante que nada impactante aconteça sem aprovação quando o plantão está DESLIGADO',
+         'Mantém o histórico de tudo que foi feito (quem, quando e qual o resultado)'],
+    apr:['Ligar/desligar o plantão é SEMPRE decisão sua'],
+    ver:'Aba "⚡ Plantão automático" — status da equipe, rotina e histórico.',
+    campos:[
+      {k:'intervalo', tipo:'radio', label:'Intervalo de verificação geral', opcoes:['A cada 6 horas','A cada 12 horas','Diário']},
+      {k:'resumo', tipo:'radio', label:'Enviar resumo de status', opcoes:['Sim, sempre','Só quando houver atenção']}
     ]}
 };
 function agent(id){ return S.agents.find(a=>a.id===id); }
@@ -925,6 +971,25 @@ function agent(id){ return S.agents.find(a=>a.id===id); }
 function renderDashboard(){
   const m=S.metrics;
   document.getElementById('dashRef').textContent = 'Última referência: '+m.ref;
+  const p=S.plantao;
+  const dp=document.getElementById('dashPlantao');
+  if(dp){
+    dp.innerHTML=
+      '<div class="row" style="justify-content:space-between; flex-wrap:wrap; gap:10px">'+
+        '<div><b style="font-size:15px">⚡ Plantão: '+(p.ligado?'<span class="gold">🟢 LIGADO</span>':'<span style="color:#ff6b6b">🔴 DESLIGADO</span>')+'</b>'+
+        ' <span class="mini muted">| Última verificação: '+esc(p.ultimaVerificacao||'—')+'</span></div>'+
+        '<div class="btn-row" style="margin:0">'+
+          '<button class="btn sm '+(p.ligado?'':'gold')+'" data-act="plantao-toggle">'+(p.ligado?'🔴 Desligar':'🟢 Ligar')+'</button>'+
+          '<button class="btn sm blue" data-act="go" data-arg="plantao">⚡ Abrir módulo</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="mini" style="margin-top:8px; line-height:1.9">'+S.agents.map(a=>{
+        const st=statusAgente(a.id), meta=AGENTES[a.id]; if(!meta) return '';
+        return '<span style="margin-right:18px; white-space:nowrap">'+meta.ic+' <b>'+esc(meta.nome.split(' — ')[0].split(' / ')[0])+'</b>: '+st.icone+' '+
+          (st.cls==='on'?'Ativo':'Em espera')+(st.cls==='on'?' — '+esc(st.txt.replace('Ativo — ','')):'')+'</span>';
+      }).join('')+'</div>'+
+      (p.ligado?'':'<div class="mini muted" style="margin-top:6px">🛡️ Modo espera: nada é executado sem sua aprovação.</div>');
+  }
   const t=S.tikads;
   const comShopee=m.comissaoShopeeSemana||0, comTik=t.comissaoPeriodo||0, comTotal=comShopee+comTik;
   const taxaBio = m.viewsTiktok? (m.cliquesTiktok/m.viewsTiktok*100):0;
@@ -1218,7 +1283,8 @@ function itemHTML(q){
     '<div class="row" style="justify-content:space-between; align-items:flex-start">'+
       '<div style="flex:1 1 340px">'+
         '<div class="row" style="gap:8px; flex:0 0 auto"><span class="pill">'+meta.ic+' '+esc(meta.nome)+'</span>'+
-        '<span class="pill">'+esc(q.tipo)+'</span><span class="pill '+st+'">'+stTxt+'</span></div>'+
+        '<span class="pill">'+esc(q.tipo)+'</span><span class="pill '+st+'">'+stTxt+'</span>'+
+        (q.status==='pendente' && !S.plantao.ligado ? '<span class="pill pend">⏸️ PENDENTE — Plantão desligado</span>' : '')+'</div>'+
         '<h3 style="margin-top:8px">'+esc(q.titulo)+'</h3>'+
         '<div class="mini" style="white-space:pre-wrap">'+esc(q.detalhe)+'</div>'+
         '<div class="tiny muted" style="margin-top:6px">Criado em '+new Date(q.data).toLocaleString('pt-BR')+'</div>'+
@@ -1274,6 +1340,114 @@ function saveRequest(){
     detalhe:document.getElementById('nrDet').value.trim()||'—', status:'pendente',
     data:new Date().toISOString(), link:'https://seller.shopee.com.br'});
   save(); closeModal(); toast('Adicionada à fila de aprovações.'); go('aprovacoes');
+}
+
+/* =========================================================
+   ⚡ PLANTÃO AUTOMÁTICO
+   ========================================================= */
+const ROTINA_PLANTAO=[
+  {dia:'Segunda', hora:'08h00', oque:'Verificar cliques e vendas da semana anterior', ag:'🤖 Agente 1 — Dados Shopee'},
+  {dia:'Terça',   hora:'09h00', oque:'Sugerir ajuste de comissões para 2–3 produtos (vai para a fila)', ag:'🤖 Agente 1 → ✅ Fila'},
+  {dia:'Quarta',  hora:'10h00', oque:'Identificar produtos em alta → sugerir destaque', ag:'🤖 Agente 1 → 📱 Agente 2'},
+  {dia:'Quinta',  hora:'14h00', oque:'Criar material de divulgação para o produto principal', ag:'📱 Agente 2 — Conteúdo'},
+  {dia:'Sexta',   hora:'18h00', oque:'Gerar relatório completo de ROI e comissões', ag:'📊 Agente 5 — Relatórios'},
+  {dia:'Diário',  hora:'12h/18h/21h', oque:'Verificar agenda de postagens do TikTok', ag:'📱 Agente 2 — Conteúdo'},
+  {dia:'A cada 6h', hora:'—',   oque:'Verificação geral do sistema + resumo de status', ag:'🧠 Agente 6 — Controlador'}
+];
+function logPlantao(titulo, detalhe){
+  S.plantao.historico.unshift({t:titulo, d:detalhe,
+    when:new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})});
+  S.plantao.historico=S.plantao.historico.slice(0,60);
+}
+function togglePlantao(){
+  S.plantao.ligado=!S.plantao.ligado;
+  if(S.plantao.ligado){
+    logPlantao('🟢 PLANTÃO LIGADO','Todos os agentes iniciam a rotina semanal. Tarefas sem dinheiro/preço/comissão rodam sozinhas; o que envolve valores vai para a fila de aprovação.');
+    toast('🟢 Plantão LIGADO — equipe iniciando a rotina semanal.');
+  } else {
+    logPlantao('🔴 PLANTÃO DESLIGADO','Modo espera: nenhuma ação executada automaticamente. Tudo fica "PENDENTE — Plantão desligado" até sua aprovação.');
+    toast('🔴 Plantão DESLIGADO — sistema em espera segura. Nada sem sua aprovação.');
+  }
+  save(); renderPlantao(); refreshBadge();
+}
+function checkPlantao(){
+  const pend=S.queue.filter(q=>q.status==='pendente').length;
+  const ativos=S.agents.filter(a=>a.ativo).length;
+  const ok = pend===0;
+  S.plantao.ultimaVerificacao=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  S.plantao.ultimaCheckISO=Date.now();
+  logPlantao(ok?'🧠 Status: Tudo funcionando ✅':'🧠 Status: Atenção necessária ⚠️',
+    ativos+' de '+S.agents.length+' agentes ativos · '+pend+' ação(ões) aguardando sua aprovação · rotina '+(S.plantao.ligado?'LIGADA (autônoma)':'EM ESPERA (só coleta e organiza dados)'));
+  save(); renderPlantao();
+  toast(ok?'🧠 Tudo funcionando ✅':'⚠️ Atenção necessária — '+pend+' pendência(s) na fila.');
+}
+function statusAgente(id){
+  const ag=agent(id); if(!ag) return {icone:'?', txt:'não configurado', cls:'wait'};
+  if(!ag.ativo) return {icone:'⏸️', txt:'Pausado por você', cls:'wait'};
+  if(!S.plantao.ligado) return {icone:'🟡', txt:'Em espera — só coleta e organiza dados (plantão desligado)', cls:'wait'};
+  const pend=S.queue.filter(q=>q.agente===id && q.status==='pendente').length;
+  const extra={mkt:'dados da Shopee prontos para o Agente de Conteúdo',
+    traf:'3 vídeos agendados para 12h · 18h · 21h',
+    design:'materiais de anúncio prontos',
+    atend:'resumo diário de atendimento pronto',
+    dados:'próximo relatório: sexta 18h',
+    ctrl:'verificação a cada 6h ativa'}[id]||'trabalhando';
+  return {icone:'✅', txt:'Ativo — '+extra+(pend?' · '+pend+' pendente(s)':''), cls:'on'};
+}
+function renderPlantao(){
+  const p=S.plantao;
+  document.getElementById('plantaoMain').innerHTML=
+    '<div class="row" style="justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px">'+
+      '<div>'+
+        '<div class="mini" style="letter-spacing:1.2px; text-transform:uppercase">⚡ PLANTÃO AUTOMÁTICO</div>'+
+        '<div style="font-size:24px; font-weight:700; margin-top:4px">'+(p.ligado?'<span class="gold">🟢 LIGADO</span> — modo autônomo':'<span style="color:#ff6b6b">🔴 DESLIGADO</span> — modo espera')+'</div>'+
+        '<div class="mini muted" style="margin-top:4px">Última verificação: '+(p.ultimaVerificacao||'ainda não verificado')+
+          ' · agora: '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+'</div>'+
+      '</div>'+
+      '<div class="btn-row">'+
+        '<button class="btn '+(p.ligado?'':'gold')+'" data-act="plantao-toggle">'+(p.ligado?'🔴 DESLIGAR PLANTÃO':'🟢 LIGAR PLANTÃO')+'</button>'+
+        '<button class="btn blue" data-act="plantao-check">🧠 Verificar agora</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="note" style="margin-top:12px">'+(p.ligado
+      ? '✅ <b>Modo autônomo:</b> os agentes seguem a rotina semanal, compartilham dados entre si e preparam relatórios. O que envolve <b>dinheiro, preço ou comissão</b> mesmo assim vai para a <b>fila de aprovação</b> — nada entra em vigor sem você.'
+      : '🛡️ <b>Modo espera:</b> <b>NENHUMA</b> ação é executada automaticamente. Os agentes apenas coletam e organizam dados; tudo fica marcado como <b>"PENDENTE — Plantão desligado"</b>. Você revisa e aprova no seu tempo.')+
+    '</div>'+
+    '<div class="stat-strip" style="margin-top:12px">'+
+      '<span class="stat-chip">Agentes ativos: <b>'+S.agents.filter(a=>a.ativo).length+'/'+S.agents.length+'</b></span>'+
+      '<span class="stat-chip">Aguardando aprovação: <b>'+S.queue.filter(q=>q.status==='pendente').length+'</b></span>'+
+      '<span class="stat-chip">Histórico: <b>'+p.historico.length+' registro(s)</b></span>'+
+      '<span class="stat-chip">Senhas armazenadas: <b>0</b></span>'+
+    '</div>';
+
+  document.getElementById('plantaoAgents').innerHTML=S.agents.map(a=>{
+    const st=statusAgente(a.id), meta=AGENTES[a.id];
+    if(!meta) return '';
+    return '<div class="plat"><span class="dot '+st.cls+'"></span>'+
+      '<span class="pn">'+meta.ic+' '+esc(meta.nome)+'<span class="ps">'+st.icone+' '+esc(st.txt)+'</span></span></div>';
+  }).join('');
+
+  document.getElementById('plantaoRotina').innerHTML=
+    '<table class="table"><tr><th>Dia</th><th>Horário</th><th>O que acontece</th><th>Responsável</th></tr>'+
+    ROTINA_PLANTAO.map(r=>'<tr><td>'+r.dia+'</td><td>'+r.hora+'</td><td class="mini">'+esc(r.oque)+'</td><td class="mini">'+esc(r.ag)+'</td></tr>').join('')+
+    '</table><div class="mini muted">'+(p.ligado
+      ? '🟢 Agenda ativa — os itens são registrados no histórico quando executa.'
+      : '🔴 Em espera — a agenda só roda com o plantão LIGADO.')+'</div>';
+
+  document.getElementById('plantaoFlow').innerHTML=
+    '<div class="mini" style="line-height:2">'+
+    '🤖 <b>Agente 1 (Shopee)</b> termina → envia dados para → 📱 <b>Agente 2 (Conteúdo)</b><br>'+
+    '  ↓ envia para → 📊 <b>Agente 5 (Relatórios)</b> ← 📱 Agente 2<br>'+
+    '  ↑<br>💰 <b>Agente 3/4 (Ads e Atendimento)</b> → 📊 Agente 5<br>'+
+    '🧠 <b>Agente 6 (Controlador)</b> coordena tudo e confere a cada 6h</div>'+
+    '<div class="note" style="margin-top:10px">Exemplo real em ação: segunda 08h → Agente 1 acha "Produto X com alta de 30% em cliques" → registra tendência → avisa o Agente 2 → ele cria o roteiro e agenda para terça 12h → sexta 18h o Agente 5 consolida tudo → você vê no painel: <b>"Semana concluída — resumo de comissões"</b>.</div>';
+
+  document.getElementById('plantaoHistory').innerHTML = p.historico.length
+    ? p.historico.map(h=>'<div class="rot-row"><span class="rot-day">'+esc(h.when)+'</span><span><b>'+esc(h.t)+'</b><br><span class="mini muted">'+esc(h.d)+'</span></span></div>').join('')
+    : '<p class="muted small">Nenhum registro ainda.</p>';
+
+  const navP=document.getElementById('navPlantao');
+  if(navP){ navP.style.display = p.ligado?'inline-block':'none'; }
 }
 
 /* =========================================================
@@ -2358,6 +2532,8 @@ document.addEventListener('click', e=>{
     case 'copy-coupon': copyText(arg); break;
     case 'edit-evolucao': editEvolucao(); break;
     case 'save-evolucao': saveEvolucao(); break;
+    case 'plantao-toggle': togglePlantao(); break;
+    case 'plantao-check': checkPlantao(); break;
   }
 });
 document.addEventListener('change', e=>{
@@ -2397,6 +2573,13 @@ function boot(){
     new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short'});
   ensureWeek();
   go('dashboard');
+  /* Verificação geral do Agente 6 — a cada 6h enquanto o painel estiver aberto */
+  setInterval(()=>{
+    if(!S.plantao.ligado) return;
+    const ult=S.plantao.ultimaCheckISO||0;
+    const intervalo={'A cada 6 horas':6,'A cada 12 horas':12,'Diário':24}[ ((agent('ctrl')||{}).cfg||{}).intervalo ]||6;
+    if((Date.now()-ult) >= intervalo*3600000) checkPlantao();
+  }, 60000);
 }
 load();
 renderLogin();

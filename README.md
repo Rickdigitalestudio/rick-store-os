@@ -35,7 +35,7 @@ rick-store-os/
 ├── index.html                    ← aplicação completa (interface + lógica)
 ├── README.md                     ← este arquivo
 └── documentos/
-    ├── agentes-prompts.md        ← prompts prontos dos 5 agentes (copiar/colar na IA)
+    ├── agentes-prompts.md        ← prompts prontos dos 6 agentes (copiar/colar na IA)
     ├── equipe-24h-prompt.md      ← prompt da "Equipe 24h" completo (reuniões, ideias, afiliados)
     ├── catalogo-100-produtos.md  ← 102 produtos com título pronto, preço, margem e ideia de post
     ├── banco-de-posts.md         ← 24 posts prontos (gancho + texto + hashtags) para qualquer produto
@@ -75,8 +75,9 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 | Módulo | O que faz | Precisa de aprovação? |
 | --- | --- | --- |
 | 🏠 **Painel geral** | Vendas, faturamento, avaliação, TikTok, afiliados + **painel consolidado dos 3 canais** (Shopee · TikTok · TikTok Ads) com origem e período de cada número + **alerta da rotina semanal** (segunda a sexta) | — |
-| 🤖 **Agentes** | 5 agentes com painel de controle, regras e horários | ✅ Sim, antes de publicar/gastar |
-| ✅ **Aprovações** | Fila única: ✅ APROVAR · ⚠️ REVISAR · ❌ REJEITAR | é ela mesma |
+| 🤖 **Agentes** | 6 agentes (inclui o **Agente 6 — Controlador Mestre**) com painel de controle, regras e horários | ✅ Sim, antes de publicar/gastar |
+| ✅ **Aprovações** | Fila única: ✅ APROVAR · ⚠️ REVISAR · ❌ REJEITAR — com tag **"PENDENTE — Plantão desligado"** quando o plantão está em espera | é ela mesma |
+| ⚡ **Plantão automático** | Botão **LIGAR / DESLIGAR** no topo: ligado = agentes seguem a rotina semanal e compartilham dados; desligado = modo espera, nada executa sem aprovação. Inclui **status da equipe (6 agentes)**, rotina semanal automática, caixa de mensagens entre agentes, **verificação a cada 6h pelo Agente 6 (Controlador Mestre)** e **histórico de tudo que foi feito** | 💰 dinheiro/preço/comissão sempre passa pela fila |
 | 🕐 **Reuniões** | Plantão 24h: manhã 08h, meio-dia 14h, encerramento 20h, semanal sexta 21h — gera o prompt pronto com as suas configurações e guarda o histórico | — |
 | 💲 **Precificação** | Calcula preço final a partir dos custos + compara com o mercado | — |
 | 📅 **Calendário** | Semana de vídeos: roteiro → aprovação → **publicado** → views, cliques, vendas e comissão por vídeo (cadeia completa) | ✅ Aprovar para gravar |
@@ -100,7 +101,7 @@ Este é um painel **local** — ele não tem acesso às APIs da Shopee nem do Ti
 
 Todo número exibe **origem e período de referência**, e nenhuma senha ou token trafega pelo app.
 
-### Os 5 agentes
+### Os 6 agentes
 
 | Agente | Função | Sempre pede aprovação para |
 | --- | --- | --- |
@@ -109,6 +110,7 @@ Todo número exibe **origem e período de referência**, e nenhuma senha ou toke
 | 🎨 Design | Descrições honestas, guia de fotos, selos | Publicar qualquer anúncio novo |
 | 💬 Atendimento | Respostas prontas, rastreio, pós-venda | Troca · reembolso · reembolso parcial |
 | 📈 Relatórios | Diário/semanal, alertas, campeões e fracos | Apenas visualização |
+| 🧠 Controlador Mestre | Coordena os outros 5 e confere o sistema a cada 6h (módulo ⚡ Plantão) | Ligar/desligar o plantão é sempre decisão do usuário |
 
 > **Como os agentes funcionam de verdade:** o botão *📝 Gerar relatório* monta o **prompt completo** com as suas configurações — você copia e cola na ferramenta de IA que usa. O RICK STORE OS **não chama IA sozinho e não tem acesso às suas contas**: ele organiza, calcula, aprova e registra.
 

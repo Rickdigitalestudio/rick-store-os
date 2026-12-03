@@ -23,7 +23,7 @@
 🏪 Criei um sistema para gerenciar minha loja Shopee + divulgação no TikTok — e está de graça.
 
 O RICK STORE OS reúne:
-🤖 5 agentes de vendas, conteúdo, afiliados, atendimento e precificação
+🤖 6 agentes de vendas, conteúdo, afiliados, atendimento, precificação e controle
 ✅ Fila de aprovação — NADA é publicado ou gasto sem o seu OK
 💡 60+ ideias de postagem e roteiros prontos
 📅 Calendário semanal de vídeos
@@ -54,7 +54,7 @@ Sem senha de Shopee. Sem pegadinha. Você aprova tudo.
 ### Opção 3 — Story / carrossel (slide a slide)
 ```
 Slide 1: "Sua loja Shopee precisa disso 👀"
-Slide 2: "5 agentes trabalhando para você — vendas, conteúdo, afiliados"
+Slide 2: "6 agentes trabalhando para você — vendas, conteúdo, afiliados"
 Slide 3: "Nada sai sem sua aprovação ✅"
 Slide 4: "60+ ideias de postagem prontas 💡"
 Slide 5: "100% grátis → link na bio"
@@ -73,7 +73,7 @@ DESENVOLVIMENTO (3–25s):
 "Eu cansei de abrir 10 abas pra gerenciar minha loja.
 Entendi: vendas, afiliados, vídeos, precificação, tudo espalhado.
 Aí montei um painel único — chama RICK STORE OS.
-Aqui eu vejo meus números, tenho 5 agentes que sugerem ações,
+Aqui eu vejo meus números, tenho 6 agentes que sugerem ações,
 e o melhor: NADA acontece sem eu aprovar. Nem preço, nem gasto com anúncio."
 
 PROVA (25–35s):
