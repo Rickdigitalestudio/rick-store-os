@@ -45,6 +45,7 @@ rick-store-os/
     ├── planilha-precificacao.csv ← precificação com fórmulas (abre no Excel/LibreOffice)
     ├── checklist-diario.csv      ← rotina diária da loja
     ├── calendario-postagens.csv  ← 21 roteiros da semana (TikTok)
+    ├── modelo-api-credenciais.txt ← modelo do arquivo de chaves de API (preencher no seu PC, nunca no app)
     ├── modelos-5-produtos.md     ← títulos + descrições honestas dos 5 primeiros produtos
     └── guia-shopee-passo-a-passo.md ← como configurar tudo dentro da Shopee
 ```
@@ -89,6 +90,7 @@ O endereço acima é **gratuito e permanente**. Se um dia quiser um endereço pr
 | 📋 **Checklist** | Rotina por horário e responsável | — |
 | 📈 **Relatórios** | Diários, semanais, mensais + **relatório unificado** (comissões Shopee + TikTok Ads, ROI geral e resultados dos vídeos publicados) | ❌ apenas visualização |
 | 🔗 **Integrações** | Links **oficiais** da Shopee, TikTok e TikTok Ads (comissões até 30%) — a plataforma **não** faz login | — |
+| 🔐 **Gestão de APIs** | Onde pegar cada credencial (Shopee Vendedor · Shopee Afiliado · TikTok), prazos de aprovação, **status por API** (não solicitado → solicitado → aprovado), **checklist de solicitação** com progresso, o que cada API faz/não faz, rotina de segurança e **gerador do arquivo "API_CREDENCIAIS.txt"** para preencher no seu computador — **as chaves nunca passam pelo navegador** | — |
 | ⚙️ **Configurações** | Dados da loja, senha local, permissões, exportar/importar | — |
 
 ### 🔁 Como funciona a "sincronização" (sem credenciais)

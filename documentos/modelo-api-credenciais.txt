@@ -1,0 +1,38 @@
+API_CREDENCIAIS — NÃO COMPARTILHAR
+Modelo gerado pelo RICK STORE OS (documentos/)
+⚠️ Preencha ESTE ARQUIVO apenas no seu computador. Nunca envie por mensagem, e-mail ou chat.
+⚠️ Se alguém viu uma chave: REVOGUE na plataforma oficial e crie outra.
+
+════════════════════════════════════════════
+🛒 SHOPEE — VENDEDOR (open.shopee.com.br)
+════════════════════════════════════════════
+Partner ID           | [PREENCHER NO SEU COMPUTADOR]
+Partner Key          | [PREENCHER NO SEU COMPUTADOR]
+Shop ID              | [PREENCHER NO SEU COMPUTADOR]
+Access Token         | [Renova a cada ~4 horas]
+Última atualização   | ___/___/______
+
+════════════════════════════════════════════
+🤝 SHOPEE — AFILIADO (affiliate.shopee.com.br)
+════════════════════════════════════════════
+API Key              | [PREENCHER NO SEU COMPUTADOR]
+Afiliado ID          | [PREENCHER NO SEU COMPUTADOR]
+Status               | [ ] Ativo  [ ] Pendente  [ ] Negado
+Última atualização   | ___/___/______
+
+════════════════════════════════════════════
+📱 TIKTOK — NEGÓCIOS (business.tiktok.com)
+════════════════════════════════════════════
+App Key / Client ID  | [PREENCHER NO SEU COMPUTADOR]
+App Secret           | [PREENCHER NO SEU COMPUTADOR]
+Access Token         | [Renova conforme prazo da API]
+Última verificação   | ___/___/______
+
+──────────────────────────────────────────
+ROTINA DE SEGURANÇA:
+✅ Salvar apenas no seu computador, de preferência com senha no arquivo
+✅ Criar chaves novas periodicamente e desativar as antigas
+🚫 Nunca colar em mensagens, grupos, chats de IA ou sites que você não abriu
+🚨 Suspeita de vazamento → revogue IMEDIATAMENTE na plataforma oficial
+──────────────────────────────────────────
+O RICK STORE OS NUNCA pede nem guarda essas chaves — ele só organiza o seu acompanhamento.

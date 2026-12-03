@@ -269,6 +269,7 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
     <div class="nav-item" data-act="go" data-arg="relatorios"><span class="ic">📈</span> Central de relatórios</div>
     <div class="nav-group">Sistema</div>
     <div class="nav-item" data-act="go" data-arg="integracoes"><span class="ic">🔗</span> Integrações oficiais</div>
+    <div class="nav-item" data-act="go" data-arg="apis"><span class="ic">🔐</span> Gestão de APIs</div>
     <div class="nav-item" data-act="go" data-arg="config"><span class="ic">⚙️</span> Configurações</div>
   </aside>
 
@@ -695,6 +696,86 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
         </div>
       </section>
 
+      <!-- GESTÃO DE APIS -->
+      <section class="page" id="page-apis">
+        <h2>🔐 Gestão de APIs — Shopee + TikTok</h2>
+        <p class="muted small">Painel de controle para <b>solicitar, acompanhar e proteger</b> suas chaves de API. As credenciais <b>nunca são digitadas aqui</b> — este app é uma página web pública e guardá-las aqui seria expor sua loja. O app gera o <b>arquivo de controle</b> para você preencher <b>no seu computador</b>.</p>
+
+        <div class="alert red" style="margin-top:12px">
+          <span>🔐</span>
+          <div><b>REGRA DE OURO: nunca coloque chaves reais aqui no chat nem neste painel.</b>
+          Guarde-as em arquivo seguro no seu computador (o botão 📥 do final desta página gera o modelo). Se alguém viu uma chave → <b>revogue imediatamente</b> na plataforma oficial e crie outra.</div>
+        </div>
+
+        <div class="grid g3" style="margin-top:14px" id="apiCards"></div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>📋 Passo a passo para solicitar (marque conforme avança)</h3>
+          <div id="apiChecklist"></div>
+        </div>
+
+        <div class="grid g2" style="margin-top:14px">
+          <div class="card">
+            <h3>✅ O que cada integração faz</h3>
+            <div id="apiPerfis"></div>
+          </div>
+          <div class="card">
+            <h3>❌ O que elas NÃO fazem sozinhas</h3>
+            <ul class="list-plain apr">
+              <li><b>Não substituem você</b> — sempre há validação humana necessária</li>
+              <li><b>Não geram vendas sozinhas</b> — conectam sistemas; a estratégia é sua</li>
+              <li><b>Não devem ser expostas</b> em conversas, sites públicos ou repositórios de código</li>
+              <li><b>Não são senha da loja</b> — uma chave de API é revogável e não dá acesso ao seu login</li>
+            </ul>
+            <h3 style="margin-top:12px">📊 Na prática</h3>
+            <table class="table">
+              <tr><td>Gerar links em massa</td><td class="mini">API Shopee cria → você cola no seu sistema</td></tr>
+              <tr><td>Ver o que vende mais</td><td class="mini">API traz dados → você decide o que impulsionar</td></tr>
+              <tr><td>Ver o que dá retorno</td><td class="mini">TikTok traz estatísticas → você ajusta os próximos vídeos</td></tr>
+              <tr><td>Sincronizar estoque/preço</td><td class="mini">API conecta → você confere se está certo</td></tr>
+            </table>
+            <div class="mini muted" style="margin-top:6px">💡 APIs economizam seu tempo (segundos em vez de 50 copiar/colares) — mas <b>você sempre controla, verifica e aprova</b>.</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>🔒 Rotina de segurança das chaves</h3>
+          <div class="grid g2">
+            <div>
+              <h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted)">✅ GUARDE ASSIM</h4>
+              <ul class="list-plain faz">
+                <li>Salve em arquivo de texto/planilha <b>apenas no seu computador</b></li>
+                <li>Nomeie: <b>"API_CREDENCIAIS — NÃO COMPARTILHAR"</b></li>
+                <li>Proteja o arquivo com senha, se possível</li>
+                <li>Crie chaves novas periodicamente e desative as antigas</li>
+                <li>Anota a <b>data de cada renovação</b> (vendedor Shopee renova ~4h)</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mini" style="letter-spacing:.7px; text-transform:uppercase; color:var(--muted)">🚫 NUNCA FAÇA ISSO</h4>
+              <ul class="list-plain apr">
+                <li>Cole chaves em mensagens, grupos ou chats de IA</li>
+                <li>Compartilhe com quem pedir por mensagem/e-mail</li>
+                <li>Coloque em sites/formulários que você não abriu manualmente</li>
+                <li>Suspeitou que alguém viu? → <b>revogue e crie outra já</b></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3>📥 Arquivo de credenciais (gerar modelo)</h3>
+          <p class="mini muted">Gera um <code>.txt</code> com as três tabelas (Shopee Vendedor · Shopee Afiliado · TikTok) já com os campos e a data de hoje. O arquivo baixa <b>direto para o seu computador</b> — o conteúdo <b>nunca passa pelo navegador nem é salvo neste painel</b>. Depois é só abrir o arquivo e preencher com as chaves.</p>
+          <div class="btn-row">
+            <button class="btn gold" data-act="api-download">📥 Baixar modelo "API_CREDENCIAIS.txt"</button>
+            <a class="btn blue" target="_blank" rel="noopener" href="https://open.shopee.com.br">🛒 Solicitar API Vendedor Shopee</a>
+            <a class="btn blue" target="_blank" rel="noopener" href="https://affiliate.shopee.com.br/dashboard">🤝 Solicitar API Afiliado Shopee</a>
+            <a class="btn blue" target="_blank" rel="noopener" href="https://business.tiktok.com">📱 Solicitar API TikTok</a>
+          </div>
+          <div class="mini muted" style="margin-top:6px">Os três abrem em nova aba — login feito por você, nos sites oficiais. Prazos: Shopee Vendedor 1–7 dias úteis · Afiliado horas a 3 dias · TikTok 3–10 dias úteis.</div>
+        </div>
+      </section>
+
       <!-- CONFIGURAÇÕES -->
       <section class="page" id="page-config">
         <h2>⚙️ Configurações</h2>
@@ -845,6 +926,12 @@ function seed(){
        tags:'#powerbank #celular #achadinhos',
        desc:'Carrega o celular duas vezes e ainda sobra luz — cabe na mão e no bolso.'}
     ],
+    apis:{
+      vendedor:{status:'pendente', ultima:''},
+      afiliado:{status:'pendente', ultima:''},
+      tiktok:{status:'pendente', ultima:''},
+      checks:{}
+    },
     plantao:{ligado:false, ultimaVerificacao:null, historico:[
       {t:'sistema', d:'Sistema criado — plantão desligado (modo espera seguro).', when:'—'}
     ]}
@@ -864,6 +951,8 @@ function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=nul
   if(!S.plantao.historico) S.plantao.historico=[];
   if(!S.agents.find(a=>a.id==='ctrl')) S.agents.push({id:'ctrl', ativo:true, modo:'auto', cfg:{intervalo:'A cada 6 horas', resumo:'Sim, sempre'}});
   if(!S.share) S.share=seed().share;
+  if(!S.apis) S.apis=seed().apis;
+  if(!S.apis.checks) S.apis.checks={};
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
 function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
@@ -940,7 +1029,7 @@ function logout(){ document.getElementById('app').hidden=true;
 const TITLES = {dashboard:'Painel geral', agentes:'Agentes', aprovacoes:'Aprovações', plantao:'Plantão automático', reunioes:'Reuniões da equipe',
   preco:'Precificação', calendario:'Calendário de postagens', ideias:'Ideias de postagem', virais:'Produtos virais',
   afiliados:'Afiliados', share:'Compartilhar produtos', respostas:'Respostas prontas', checklist:'Checklist diário',
-  relatorios:'Central de relatórios', integracoes:'Integrações oficiais', config:'Configurações'};
+  relatorios:'Central de relatórios', integracoes:'Integrações oficiais', apis:'Gestão de APIs', config:'Configurações'};
 let PAGE='dashboard';
 function go(page){
   PAGE=page;
@@ -951,7 +1040,7 @@ function go(page){
   const r={dashboard:renderDashboard, agentes:renderAgents, aprovacoes:renderQueue, plantao:renderPlantao, reunioes:renderReunioes,
     preco:renderPricing, calendario:renderCalendar, ideias:renderIdeias, virais:renderVirais,
     afiliados:renderAfiliados, share:renderShare, respostas:renderRespostas, checklist:renderChecklist, relatorios:renderReports,
-    integracoes:renderLinks, config:renderConfig};
+    integracoes:renderLinks, apis:renderApis, config:renderConfig};
   if(r[page]) r[page]();
   window.scrollTo(0,0);
 }
@@ -2038,6 +2127,135 @@ function renderLinks(){
 }
 
 /* =========================================================
+   🔐 GESTÃO DE APIS
+   ========================================================= */
+const APIS=[
+  {id:'vendedor', ic:'🛒', nome:'Shopee — API de Vendedor', url:'https://open.shopee.com.br',
+   onde:'open.shopee.com.br → Registro como parceiro', obtém:'Partner ID, Partner Key, Shop ID',
+   prazo:'1 a 7 dias úteis', permite:'Sincronizar produtos, pedidos, estoque e status de envio',
+   checks:[
+     'Acessar open.shopee.com.br → criar conta de Desenvolvedor/Parceiro',
+     'Preencher dados da loja e finalidade de uso',
+     'Aguardar análise e aprovação da Shopee',
+     'Após aprovação: anotar Partner ID e Partner Key no arquivo seguro',
+     'Testar 1 chamada básica antes de usar em produção']},
+  {id:'afiliado', ic:'🤝', nome:'Shopee — API de Afiliados', url:'https://affiliate.shopee.com.br/dashboard',
+   onde:'affiliate.shopee.com.br → Conta → Configurações → Abrir API', obtém:'API Key, ID de Afiliado',
+   prazo:'algumas horas a 3 dias', permite:'Gerar links automáticos e rastrear comissões, cliques e vendas por produto',
+   checks:[
+     'Acessar affiliate.shopee.com.br → Conta → Configurações da Conta → Abrir API',
+     'Aguardar aprovação (pode levar alguns dias)',
+     'Anotar API Key e Afiliado ID no arquivo seguro',
+     'Testar: gerar 1 link de produto e verificar se funciona',
+     'Configurar comissões desejadas no painel',
+     'Começar a usar nos seus sistemas de divulgação']},
+  {id:'tiktok', ic:'📱', nome:'TikTok — API de Negócios/Conteúdo', url:'https://business.tiktok.com',
+   onde:'tiktok.com/business → Ferramentas para Desenvolvedores → Criar Aplicativo', obtém:'App Key/Client ID, App Secret, Access Token',
+   prazo:'3 a 10 dias úteis', permite:'Ler dados do perfil, agendar postagens e ver estatísticas de vídeos',
+   checks:[
+     'Acessar tiktok.com/business → Ferramentas para Desenvolvedores',
+     'Criar aplicativo → escolher tipo de acesso (Conteúdo/Perfil)',
+     'Preencher informações de uso e aguardar aprovação',
+     'Após aprovação: gerar App Key e App Secret no arquivo seguro',
+     'Gerar Access Token e anotar a data (renova conforme prazo da API)']}
+];
+const API_STATUS={
+  nao:['Não solicitado','pend'], solicitado:['Solicitado — aguardando','pend'],
+  aprovado:['Aprovado ✅','aprov'], negado:['Negado — refazer','rej']
+};
+function apiStatusSet(arg){
+  const [id,st]=arg.split('|');
+  S.apis[id].status=st; S.apis[id].ultima=new Date().toLocaleDateString('pt-BR');
+  save(); renderApis();
+  toast('🔐 Status atualizado: '+API_STATUS[st][0]+(st==='aprovado'?' — anote as chaves no seu arquivo seguro!':''));
+}
+function apiCheck(arg){
+  const [id,i]=arg.split('|');
+  S.apis.checks[id]=S.apis.checks[id]||{};
+  S.apis.checks[id][i]=!S.apis.checks[id][i];
+  save(); renderApis();
+}
+function renderApis(){
+  document.getElementById('apiCards').innerHTML=APIS.map(a=>{
+    const st=S.apis[a.id], s=API_STATUS[st.status]||API_STATUS.nao;
+    return '<div class="card"><h3>'+a.ic+' '+esc(a.nome)+'</h3>'+
+      '<div class="row" style="gap:8px; flex-wrap:wrap; margin-top:6px">'+
+        '<span class="pill '+s[1]+'">'+s[0]+'</span>'+
+        (st.ultima?'<span class="mini muted">última mudança: '+esc(st.ultima)+'</span>':'')+
+      '</div>'+
+      '<table class="table" style="margin-top:8px">'+
+        '<tr><td><b>Onde pegar</b></td><td class="mini">'+esc(a.onde)+'</td></tr>'+
+        '<tr><td><b>Obtém</b></td><td class="mini">'+esc(a.obtém)+'</td></tr>'+
+        '<tr><td><b>Prazo</b></td><td class="mini">'+esc(a.prazo)+'</td></tr>'+
+        '<tr><td><b>Permite</b></td><td class="mini">'+esc(a.permite)+'</td></tr>'+
+      '</table>'+
+      '<div class="btn-row" style="margin-top:8px">'+
+        '<a class="btn blue" target="_blank" rel="noopener" href="'+esc(a.url)+'">🔗 Solicitar agora</a>'+
+      '</div>'+
+      '<label class="f" style="margin-top:8px">Status</label>'+
+      '<select data-act="api-status" data-arg="'+a.id+'">'+Object.keys(API_STATUS).map(k=>
+        '<option value="'+k+'" '+(st.status===k?'selected':'')+'>'+API_STATUS[k][0]+'</option>').join('')+'</select>'+
+      '<div class="mini muted" style="margin-top:6px">🔒 NUNCA digite as chaves aqui — guarde no seu arquivo local.</div>'+
+    '</div>';
+  }).join('');
+
+  document.getElementById('apiChecklist').innerHTML=APIS.map(a=>{
+    const ck=S.apis.checks[a.id]||{};
+    const done=a.checks.filter((c,i)=>ck[i]).length;
+    return '<div style="margin-top:10px"><b>'+a.ic+' '+esc(a.nome)+'</b> <span class="chip '+(done===a.checks.length?'on':'')+'">'+done+'/'+a.checks.length+'</span>'+
+      a.checks.map((c,i)=>'<label class="check-line" style="display:flex; gap:8px; padding:5px 0; cursor:pointer">'+
+        '<input type="checkbox" '+(ck[i]?'checked':'')+' data-act="api-check" data-arg="'+a.id+'|'+i+'"> '+esc(c)+'</label>').join('')+'</div>';
+  }).join('');
+
+  document.getElementById('apiPerfis').innerHTML=APIS.map(a=>
+    '<div style="margin-bottom:10px"><b>'+a.ic+' '+esc(a.nome.replace(' — ',' — '))+'</b>'+
+    '<ul class="list-plain faz" style="margin-top:4px">'+
+      a.permite.split(/, (?![^(]*\))/).slice(0,4).map(x=>'<li>✅ '+esc(x)+'</li>').join('')+
+    '</ul></div>').join('');
+}
+function apiDownload(){
+  const hoje=new Date().toLocaleDateString('br-BR');
+  const linha=(n,v)=>n.padEnd(22,' ')+'| '+v;
+  const txt=
+'API_CREDENCIAIS — NÃO COMPARTILHAR\n'+
+'Gerado pelo RICK STORE OS em '+hoje+'\n'+
+'⚠️ Preencha ESTE ARQUIVO apenas no seu computador. Nunca envie por mensagem, e-mail ou chat.\n'+
+'⚠️ Se alguém viu uma chave: REVOGUE na plataforma oficial e crie outra.\n\n'+
+'════════════════════════════════════════════\n'+
+'🛒 SHOPEE — VENDEDOR (open.shopee.com.br)\n'+
+'════════════════════════════════════════════\n'+
+linha('Partner ID','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Partner Key','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Shop ID','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Access Token','[Renova a cada ~4 horas]')+'\n'+
+linha('Última atualização','___/___/______')+'\n\n'+
+'════════════════════════════════════════════\n'+
+'🤝 SHOPEE — AFILIADO (affiliate.shopee.com.br)\n'+
+'════════════════════════════════════════════\n'+
+linha('API Key','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Afiliado ID','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Status','[ ] Ativo  [ ] Pendente  [ ] Negado')+'\n'+
+linha('Última atualização','___/___/______')+'\n\n'+
+'════════════════════════════════════════════\n'+
+'📱 TIKTOK — NEGÓCIOS (business.tiktok.com)\n'+
+'════════════════════════════════════════════\n'+
+linha('App Key / Client ID','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('App Secret','[PREENCHER NO SEU COMPUTADOR]')+'\n'+
+linha('Access Token','[Renova conforme prazo da API]')+'\n'+
+linha('Última verificação','___/___/______')+'\n\n'+
+'──────────────────────────────────────────\n'+
+'ROTINA DE SEGURANÇA:\n'+
+'✅ Salvar apenas no seu computador, de preferência com senha no arquivo\n'+
+'✅ Criar chaves novas periodicamente e desativar as antigas\n'+
+'🚫 Nunca colar em mensagens, grupos, chats de IA ou sites que você não abriu\n'+
+'🚨 Suspeita de vazamento → revogue IMEDIATAMENTE na plataforma oficial\n'+
+'──────────────────────────────────────────\n'+
+'O RICK STORE OS NUNCA pede nem guarda essas chaves — ele só organiza o seu acompanhamento.';
+  download('API_CREDENCIAIS — NAO COMPARTILHAR.txt', txt, 'text/plain;charset=utf-8');
+  toast('📥 Modelo baixado! Preencha no seu computador e guarde com segurança.');
+}
+
+/* =========================================================
    CONFIGURAÇÕES
    ========================================================= */
 function renderConfig(){
@@ -2744,6 +2962,7 @@ document.addEventListener('click', e=>{
     case 'share-del': if(confirm('Remover este produto da lista?')){ S.share=S.share.filter(x=>x.id!==arg); save(); renderShare(); } break;
     case 'share-agent-prompt': copyText(AGENTE_POSTAGEM_PROMPT); break;
     case 'share-auto-reply': copyText(AUTO_REPLY_SHOPEE); break;
+    case 'api-download': apiDownload(); break;
     case 'tk-save': tikadsSave(); break;
     case 'slot-pub': slotPub(arg); break;
     case 'add-coupon': addCoupon(); break;
@@ -2778,6 +2997,8 @@ document.addEventListener('change', e=>{
   if(act==='pubmet'){ const [key,i,f]=t.dataset.arg.split('|');
     S.calendar[key][Number(i)][f]=Number(t.value)||0; save();
     openDay(key); renderCalendar(); }
+  if(act==='api-status') apiStatusSet(t.dataset.arg+'|'+t.value);
+  if(act==='api-check') apiCheck(t.dataset.arg);
 });
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape') closeModal();
