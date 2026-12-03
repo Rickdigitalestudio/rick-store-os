@@ -91,6 +91,38 @@ body.nav-open .scrim{display:block}
 .kpi .lab{font-size:11.5px; text-transform:uppercase; letter-spacing:.7px; color:var(--muted)}
 .kpi .val{font-size:26px; font-weight:700; margin-top:5px}
 .kpi .sub{font-size:12px; color:var(--muted); margin-top:3px}
+/* ---- Dashboard estilo mockup ---- */
+.kpi.hero{position:relative; overflow:hidden; padding:16px 18px; border-radius:14px; cursor:default}
+.kpi.hero::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--gold); opacity:.85}
+.kpi.hero .val{font-size:30px; margin-top:7px}
+.kpi.hero .ic{font-size:19px; float:right; opacity:.8}
+.kpi.hero.b::before{background:#4f8cff}
+.kpi.hero.g::before{background:#38d97c}
+.kpi.hero.p::before{background:#a78bfa}
+.stat-strip{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+.stat-chip{background:#0e132a; border:1px solid var(--line); border-radius:30px; padding:7px 15px; font-size:12.5px; color:#c9d4f2}
+.stat-chip b{color:var(--gold); font-weight:700}
+.dash-main{display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-top:16px; align-items:start}
+.grid .card + .card{margin-top:0}
+.chart-wrap{width:100%; overflow:hidden; margin-top:8px}
+.chart-wrap svg{width:100%; height:auto; display:block}
+.plat{display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid #161b33; font-size:13.5px}
+.plat:last-child{border-bottom:none}
+.dot{width:9px; height:9px; border-radius:50%; flex:none}
+.dot.on{background:#38d97c; box-shadow:0 0 8px rgba(56,217,124,.7)}
+.dot.wait{background:var(--gold); box-shadow:0 0 8px rgba(212,175,55,.6)}
+.plat .pn{flex:1}
+.plat .ps{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+.top-item{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #161b33; font-size:13px}
+.top-item:last-child{border-bottom:none}
+.top-item .tn{flex:1}
+.top-item .tp{color:var(--gold); font-weight:700; white-space:nowrap}
+.mini-post{display:flex; gap:10px; align-items:center; padding:9px 0; border-bottom:1px solid #161b33; font-size:13px}
+.mini-post:last-child{border-bottom:none}
+.rot-row{display:flex; gap:10px; padding:9px 4px; border-bottom:1px solid #161b33; font-size:12.8px; align-items:flex-start; line-height:1.4}
+.rot-row:last-child{border-bottom:none}
+.rot-row.today{background:rgba(212,175,55,.09); border-radius:8px; border:none}
+.rot-day{min-width:46px; font-weight:700; color:var(--gold); font-size:11.5px; text-transform:uppercase; padding-top:1px}
 .chip{display:inline-block; font-size:11.5px; padding:2.5px 9px; border-radius:20px; border:1px solid var(--line);
   background:#12162b; color:var(--muted)}
 .chip.on{border-color:#1f6b46; background:#0e2a1f; color:var(--ok)}
@@ -176,6 +208,9 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
 .link-card .lbody{flex:1; min-width:0}
 .link-card .lbody b{display:block; font-size:14.5px}
 .link-card .lbody span{font-size:12.3px; color:var(--muted); word-break:break-all}
+@media (max-width:900px){
+  .dash-main{grid-template-columns:1fr}
+}
 @media (max-width:980px){
   .sidebar{position:fixed; left:0; top:0; transform:translateX(-100%); transition:.22s; box-shadow:0 0 60px rgba(0,0,0,.6)}
   body.nav-open .sidebar{transform:none}
@@ -255,21 +290,55 @@ input[type=checkbox],input[type=radio]{accent-color:var(--gold); width:16px; hei
           <button class="btn blue" data-act="edit-metrics">✏️ Editar números</button>
         </div>
         <div class="grid g4" id="kpiBox"></div>
+        <div class="stat-strip" id="statStrip"></div>
+        <div class="dash-main">
+          <div class="dash-left">
+            <div class="card">
+              <div class="row" style="justify-content:space-between">
+                <h3>📈 Evolução semanal — vendas e comissões</h3>
+                <button class="btn sm" data-act="edit-evolucao">✏️ Editar série</button>
+              </div>
+              <div class="chart-wrap" id="chartBox"></div>
+              <div class="mini muted">🟡 Vendas (unidades) · 🔵 Comissão (R$) — duas escalas independentes. Origem: dados inseridos por você · período Segunda → Domingo.</div>
+            </div>
+            <div class="card">
+              <h3>🌐 Métricas unificadas — Shopee + TikTok + TikTok Ads</h3>
+              <div id="consolidadoBox"></div>
+            </div>
+            <div class="grid g2">
+              <div class="card">
+                <h3>🔔 Alertas que precisam de atenção</h3>
+                <div id="alertBox"></div>
+              </div>
+              <div class="card">
+                <h3>🗓️ Rotina semanal de gestão</h3>
+                <div id="rotinaBox"></div>
+              </div>
+            </div>
+          </div>
+          <div class="dash-right">
+            <div class="card">
+              <h3>🔗 Status das plataformas</h3>
+              <div id="platBox"></div>
+              <div class="mini muted" style="margin-top:8px">🟢 dados informados · 🟡 aguardando seus números. Acesso sempre manual nos sites oficiais — sem senhas aqui.</div>
+            </div>
+            <div class="card">
+              <h3>🔥 Produtos em alta da Shopee</h3>
+              <div id="topProdBox"></div>
+              <div class="btn-row"><button class="btn sm blue" data-act="go" data-arg="virais">Ver todos os virais</button></div>
+            </div>
+            <div class="card">
+              <h3>📱 Próximos posts — TikTok</h3>
+              <div id="proxBox"></div>
+              <div class="btn-row"><button class="btn sm blue" data-act="go" data-arg="calendario">Abrir calendário</button></div>
+            </div>
+            <div class="card">
+              <h3>🤝 Desempenho dos afiliados e anúncios</h3>
+              <div id="perfBox"></div>
+            </div>
+          </div>
+        </div>
         <div class="card" style="margin-top:16px">
-          <h3>🌐 Painel consolidado — Shopee + TikTok + TikTok Ads</h3>
-          <div id="consolidadoBox"></div>
-        </div>
-        <div class="grid g2" style="margin-top:16px">
-          <div class="card">
-            <h3>🔔 Alertas que precisam de atenção</h3>
-            <div id="alertBox"></div>
-          </div>
-          <div class="card">
-            <h3>🤝 Desempenho dos afiliados e anúncios</h3>
-            <div id="perfBox"></div>
-          </div>
-        </div>
-        <div class="card">
           <h3>📌 Próximas ações pendentes de aprovação</h3>
           <div id="dashQueue"></div>
         </div>
@@ -617,6 +686,10 @@ function seed(){
       indicados:0, investMedio:0, cliquesLink:0, cadastros:0, comissaoPeriodo:0,
       cupons:[{id:'c1', codigo:'TIKTOK10', desc:'Cupom de anúncio para novos anunciantes', validade:'consultar no painel oficial'}]
     },
+    evolucao:[
+      {d:'Seg', v:4, c:18.5},{d:'Ter', v:6, c:26.0},{d:'Qua', v:3, c:12.9},
+      {d:'Qui', v:7, c:34.2},{d:'Sex', v:9, c:42.7},{d:'Sáb', v:5, c:21.4},{d:'Dom', v:4, c:16.8}
+    ],
     agents:[
       {id:'mkt', ativo:true, modo:'aprovacao', cfg:{ freq:'Diária', cats:['Tecnologia','Informática','Acessórios'],
           margem:30, regra:'Igual concorrência' }},
@@ -681,6 +754,7 @@ function load(){ try{ S = JSON.parse(localStorage.getItem(LS)); }catch(e){ S=nul
   if(!S.metrics) S.metrics=seed().metrics;
   if(S.metrics.comissaoShopeeSemana==null) S.metrics.comissaoShopeeSemana=0;
   if(!S.tikads.cupons) S.tikads.cupons=[];
+  if(!S.evolucao || !S.evolucao.length) S.evolucao=seed().evolucao;
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(S)); }catch(e){ toast('⚠️ Não foi possível salvar (armazenamento cheio?)'); } }
 function uid(){ return 'x'+Math.random().toString(36).slice(2,9); }
@@ -851,18 +925,29 @@ function agent(id){ return S.agents.find(a=>a.id===id); }
 function renderDashboard(){
   const m=S.metrics;
   document.getElementById('dashRef').textContent = 'Última referência: '+m.ref;
+  const t=S.tikads;
+  const comShopee=m.comissaoShopeeSemana||0, comTik=t.comissaoPeriodo||0, comTotal=comShopee+comTik;
+  const taxaBio = m.viewsTiktok? (m.cliquesTiktok/m.viewsTiktok*100):0;
+  const horarios=(agent('traf').cfg.horarios||['12h','18h','21h']).filter(h=>h!=='Personalizado: 08h');
   const kpis=[
-    ['Vendas hoje', num(m.vendasHoje), 'semana: '+num(m.vendasSemana)+' pedidos'],
-    ['Faturamento (semana)', brl(m.faturamentoSemana), 'lucro estimado: '+brl(m.lucroSemana)],
-    ['Ticket médio', brl(m.ticketMedio), 'meta diária: '+brl(agent('dados').cfg.metaVendas)],
-    ['Avaliação da loja', num(m.avaliacao,1)+' ⭐', num(m.avaliacaoQtd)+' avaliações'],
-    ['Visualizações TikTok', num(m.viewsTiktok), 'semana: '+num(m.cliquesTiktok)+' cliques na bio'],
-    ['Visitas à loja (semana)', num(m.visitasSemana), 'conversão: '+num(m.conversao,1)+'%'],
-    ['Shopee Ads (semana)', brl(m.gastoAdsSemana), 'ROI: '+num(m.roiAds,2)+' — '+roiVeredito(m.roiAds)],
-    ['Afiliados', num(m.afiliadosAtivos)+' ativos', num(m.vendasAfiliados)+' vendas originadas']
+    ['gold','🛒','Vendas na semana', num(m.vendasSemana), 'hoje: '+num(m.vendasHoje)+' · ticket médio '+brl(m.ticketMedio)],
+    ['b','💵','Comissões (2 canais)', brl(comTotal), 'Shopee '+brl(comShopee)+' · TikTok Ads '+brl(comTik)],
+    ['p','📱','Alcance no TikTok', num(m.viewsTiktok), num(m.cliquesTiktok)+' cliques na bio ('+num(taxaBio,1)+'%)'],
+    ['g','⏰','Horário ideal', horarios.join(' · ')||'12h · 18h · 21h', 'melhor engajamento no Brasil (recomendado)']
   ];
   document.getElementById('kpiBox').innerHTML = kpis.map(k=>
-    '<div class="kpi"><div class="lab">'+k[0]+'</div><div class="val">'+k[1]+'</div><div class="sub">'+k[2]+'</div></div>').join('');
+    '<div class="kpi hero '+k[0]+'"><span class="ic">'+k[1]+'</span><div class="lab">'+k[2]+'</div>'+
+    '<div class="val">'+k[3]+'</div><div class="sub">'+k[4]+'</div></div>').join('');
+
+  document.getElementById('statStrip').innerHTML=[
+    ['Avaliação', num(m.avaliacao,1)+' ⭐'],
+    ['Faturamento', brl(m.faturamentoSemana)],
+    ['Lucro estimado', brl(m.lucroSemana)],
+    ['Conversão', num(m.conversao,1)+'%'],
+    ['Visitas', num(m.visitasSemana)],
+    ['ROI Shopee Ads', num(m.roiAds,2)+' ('+roiVeredito(m.roiAds)+')'],
+    ['Afiliados ativos', num(m.afiliadosAtivos)]
+  ].map(s=>'<span class="stat-chip">'+s[0]+': <b>'+s[1]+'</b></span>').join('');
 
   const pend = S.queue.filter(q=>q.status==='pendente').length;
   const alerts=[];
@@ -882,7 +967,7 @@ function renderDashboard(){
   document.getElementById('alertBox').innerHTML = alerts.map(a=>
     '<div class="alert '+a[0]+'"><span>'+({red:'🔴',yellow:'🟡',green:'🟢'}[a[0]]||'🔵')+'</span><div><b>'+a[1]+'</b>'+a[2]+'</div></div>').join('');
 
-  const t=S.tikads, taxa=t.nivel==='superior'?0.30:0.23;
+  const taxa = t.nivel==='superior'?0.30:0.23;
   const receita=(m.comissaoShopeeSemana||0)+(t.comissaoPeriodo||0);
   document.getElementById('consolidadoBox').innerHTML=
     '<table class="table"><tr><th>Canal</th><th>Indicador-chave</th><th>Valor</th><th>Origem · período</th></tr>'+
@@ -903,7 +988,153 @@ function renderDashboard(){
   const q = S.queue.filter(x=>x.status==='pendente').slice(0,4);
   document.getElementById('dashQueue').innerHTML = q.length ? q.map(itemHTML).join('') :
     '<p class="muted small">Nada pendente. Tudo aprovado por você. 🎉</p>';
+  renderEvolucao(); renderPlataformas(); renderTopProdutos(); renderProximos(); renderRotina();
   refreshBadge();
+}
+
+/* ---------- Gráfico de evolução semanal (SVG puro) ---------- */
+function smoothPath(pts){
+  if(pts.length<2) return '';
+  let d='M'+pts[0][0]+','+pts[0][1];
+  for(let i=1;i<pts.length;i++){
+    const [x0,y0]=pts[i-1], [x1,y1]=pts[i];
+    const mx=(x0+x1)/2;
+    d+=' C'+mx+','+y0+' '+mx+','+y1+' '+x1+','+y1;
+  }
+  return d;
+}
+function renderEvolucao(){
+  const data=S.evolucao||[];
+  const box=document.getElementById('chartBox'); if(!box) return;
+  if(!data.length){ box.innerHTML='<p class="muted small">Sem dados de série.</p>'; return; }
+  const W=640,H=230,PL=42,PR=16,PT=18,PB=34;
+  const iw=W-PL-PR, ih=H-PT-PB;
+  const maxV=Math.max(1,...data.map(d=>d.v)), maxC=Math.max(1,...data.map(d=>d.c));
+  const x=i=>PL+(data.length>1? i*(iw/(data.length-1)) : iw/2);
+  const yv=v=>PT+ih-(v/maxV)*ih;
+  const yc=c=>PT+ih-(c/maxC)*ih;
+  const ptsV=data.map((d,i)=>[x(i),yv(d.v)]);
+  const ptsC=data.map((d,i)=>[x(i),yc(d.c)]);
+  const pathV=smoothPath(ptsV), pathC=smoothPath(ptsC);
+  const areaV=pathV+' L'+x(data.length-1)+','+(PT+ih)+' L'+PL+','+(PT+ih)+' Z';
+  const grid=[0,.25,.5,.75,1].map(f=>{
+    const y=PT+ih-f*ih;
+    return '<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="#1a2140" stroke-width="1"/>'+
+      '<text x="'+(PL-7)+'" y="'+(y+4)+'" fill="#7e8fc4" font-size="10" text-anchor="end">'+Math.round(f*maxV)+'</text>';
+  }).join('');
+  const rightLabels=[0,.5,1].map(f=>{
+    const y=PT+ih-f*ih;
+    return '<text x="'+(W-PR+4)+'" y="'+(y+4)+'" fill="#4f8cff" font-size="9.5" text-anchor="start">'+Math.round(f*maxC)+'</text>';
+  }).join('');
+  const xlabels=data.map((d,i)=>'<text x="'+x(i)+'" y="'+(H-10)+'" fill="#7e8fc4" font-size="10.5" text-anchor="middle">'+esc(d.d)+'</text>').join('');
+  const dotsV=data.map((d,i)=>'<circle cx="'+x(i)+'" cy="'+yv(d.v)+'" r="3.5" fill="#d4af37" stroke="#0a0f26" stroke-width="1.5"><title>'+esc(d.d)+': '+d.v+' vendas</title></circle>').join('');
+  const dotsC=data.map((d,i)=>'<circle cx="'+x(i)+'" cy="'+yc(d.c)+'" r="3.5" fill="#4f8cff" stroke="#0a0f26" stroke-width="1.5"><title>'+esc(d.d)+': R$ '+num(d.c,2)+'</title></circle>').join('');
+  box.innerHTML=
+  '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de evolução semanal">'+
+    '<defs>'+
+      '<linearGradient id="gV" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0%" stop-color="#d4af37" stop-opacity=".38"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>'+
+      '</linearGradient>'+
+      '<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0%" stop-color="#4f8cff" stop-opacity=".30"/><stop offset="100%" stop-color="#4f8cff" stop-opacity="0"/>'+
+      '</linearGradient>'+
+    '</defs>'+
+    grid+rightLabels+
+    '<path d="'+areaV+'" fill="url(#gV)"/>'+
+    '<path d="'+smoothPath(ptsC)+' L'+x(data.length-1)+','+(PT+ih)+' L'+PL+','+(PT+ih)+' Z" fill="url(#gC)"/>'+
+    '<path d="'+pathV+'" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round"/>'+
+    '<path d="'+pathC+'" fill="none" stroke="#4f8cff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0"/>'+
+    dotsV+dotsC+xlabels+
+    '<text x="'+PL+'" y="12" fill="#d4af37" font-size="10.5">🟡 vendas (un.)</text>'+
+    '<text x="'+(PL+110)+'" y="12" fill="#4f8cff" font-size="10.5">🔵 comissão (R$)</text>'+
+  '</svg>';
+}
+function editEvolucao(){
+  const data=S.evolucao||[];
+  const row=(d,i)=>'<div class="row" style="align-items:flex-end; gap:10px">'+
+    '<div style="flex:0 0 70px"><label class="f">Dia</label><input type="text" id="evd'+i+'" value="'+esc(d.d)+'"></div>'+
+    '<div><label class="f">Vendas</label><input type="number" id="evv'+i+'" min="0" value="'+(d.v||0)+'"></div>'+
+    '<div><label class="f">Comissão (R$)</label><input type="number" id="evc'+i+'" min="0" step="0.01" value="'+(d.c||0)+'"></div></div>';
+  modal('📈 Editar série semanal',
+    '<p class="mini">Digite os números da semana (origem: painel Shopee + TikTok Ads, período Seg→Dom). O gráfico atualiza na hora.</p>'+
+    data.map(row).join(''),
+    '<button class="btn gold" data-act="save-evolucao">💾 Salvar série</button>');
+}
+function saveEvolucao(){
+  const g=id=>Number((document.getElementById(id)||{}).value)||0;
+  const t=id=>((document.getElementById(id)||{}).value||'').trim();
+  S.evolucao=(S.evolucao||[]).map((d,i)=>({d:t('evd'+i)||d.d, v:g('evv'+i), c:g('evc'+i)}));
+  save(); closeModal(); renderEvolucao(); toast('📈 Série semanal atualizada.');
+}
+
+/* ---------- Status das plataformas ---------- */
+function renderPlataformas(){
+  const m=S.metrics, t=S.tikads;
+  const plats=[
+    {ic:'🛒', nome:'Shopee — Vendedor + Afiliados', url:'https://affiliate.shopee.com.br/dashboard',
+     on: m.vendasSemana>0 || (t&&t.periodo!==''), nota:'vendas/comissões: '+m.ref.slice(0,44)},
+    {ic:'📱', nome:'TikTok — @estdio.rick.digit', url:'https://www.tiktok.com/@estdio.rick.digit',
+     on: m.viewsTiktok>0, nota:'métricas inseridas por você'},
+    {ic:'💰', nome:'TikTok Ads — Afiliados (23%/30%)', url:'https://ads.tiktok.com/affiliate/commission?language=pt-BR',
+     on: (t.comissaoPeriodo||0)>0 || (t.cadastros||0)>0, nota:'período: '+(t.periodo||'não informado')+' · nível '+(t.nivel==='superior'?'Superior':'Membro')},
+    {ic:'📦', nome:'Correios — rastreio de encomendas', url:'https://rastreamento.correios.com.br/app/index.php',
+     on:true, nota:'consulta manual de códigos'}
+  ];
+  document.getElementById('platBox').innerHTML=plats.map(p=>
+    '<div class="plat"><span class="dot '+(p.on?'on':'wait')+'"></span>'+
+    '<span class="pn">'+p.ic+' '+esc(p.nome)+'<span class="ps">'+esc(p.nota)+'</span></span>'+
+    '<a class="btn sm blue" target="_blank" rel="noopener" href="'+p.url+'" title="Abrir site oficial">abrir</a></div>').join('');
+}
+
+/* ---------- Produtos em alta (virais × afiliados) ---------- */
+function renderTopProdutos(){
+  const top=VIRAIS.slice(0,4);
+  document.getElementById('topProdBox').innerHTML=top.map(v=>{
+    const a=affMatch(v), c=a?classificarAff(a):null;
+    return '<div class="top-item">'+
+      '<span class="pill">'+esc(v.cat.slice(0,4))+'</span>'+
+      '<span class="tn">'+esc(v.nome)+(c?' <span class="pill '+c.cor+'">'+c.cat+'</span>':'')+'</span>'+
+      '<span class="tp">'+brl(v.preco)+'</span></div>';
+  }).join('')||'<p class="muted small">Sem produtos.</p>';
+}
+
+/* ---------- Próximos posts ---------- */
+function renderProximos(){
+  ensureWeek();
+  const hoje=isoDate(new Date());
+  let slots=[];
+  for(let i=0;i<7 && slots.length<4;i++){
+    const key=isoDate(new Date(startOfWeek(S.weekOffset||0).getTime()+i*86400000));
+    (S.calendar[key]||[]).forEach(s=>{ if(key>=hoje && slots.length<4) slots.push({key:key, s:s}); });
+  }
+  const rot={pendente:['Pend','pend'],aprovado:['Aprovado','aprov'],publicado:['📱 Publicado','aprov']};
+  document.getElementById('proxBox').innerHTML=slots.length? slots.map(o=>{
+    const r=rot[o.s.status]||rot.pendente;
+    return '<div class="mini-post"><span class="pill '+r[1]+'">'+r[0]+'</span>'+
+      '<span style="flex:1"><b>'+esc(o.s.hora)+'</b> · '+esc(o.s.tema.split(' — ')[0])+
+      '<br><span class="mini muted">'+esc(o.s.tema.split(' — ')[1]||'')+'</span></span>'+
+      '<button class="btn sm" data-act="day" data-arg="'+o.key+'">abrir</button></div>';
+  }).join('') : '<p class="muted small">Sem posts planejados nesta semana.</p>';
+}
+
+/* ---------- Rotina semanal de gestão ---------- */
+function renderRotina(){
+  const hoje=new Date().getDay();
+  const map={1:0,2:1,3:2,4:3,5:4};
+  const rows=[
+    ['Seg','Verificar cliques e vendas da semana anterior (Shopee + TikTok Ads)'],
+    ['Ter','Ajustar comissões de 2–3 produtos — nunca tudo de uma vez'],
+    ['Qua','Identificar produto em alta e dar destaque na vitrine'],
+    ['Qui','Criar 1 material extra (foto/vídeo) para o produto mais divulgado'],
+    ['Sex','Relatório de ROI: quanto entrou vs comissões (2 canais)'],
+    ['Sáb/Dom','Monitoramento leve — só observar tendências']
+  ];
+  document.getElementById('rotinaBox').innerHTML=rows.map((r,i)=>{
+    const isToday = (hoje>=1&&hoje<=5) ? (map[hoje]===i) : (i===5);
+    return '<div class="rot-row '+(isToday?'today':'')+'"><span class="rot-day">'+r[0]+'</span>'+
+      '<span>'+(isToday?'<b>Hoje — </b>':'')+esc(r[1])+'</span></div>';
+  }).join('')+
+  '<div class="btn-row"><button class="btn sm gold" data-act="go" data-arg="afiliados">🤝 Módulo de afiliados</button></div>';
 }
 function roiVeredito(r){ return r>=1.5?'aumentar':(r>=1?'manter':'pausar'); }
 function roiRegra(r){ return r>=1.5?'ROI > 1,5 → Aumentar':(r>=1?'ROI 1,0–1,5 → Manter':'ROI < 1,0 → Pausar'); }
@@ -2125,6 +2356,8 @@ document.addEventListener('click', e=>{
     case 'add-coupon': addCoupon(); break;
     case 'del-coupon': S.tikads.cupons=S.tikads.cupons.filter(c=>c.id!==arg); save(); renderTikads(); break;
     case 'copy-coupon': copyText(arg); break;
+    case 'edit-evolucao': editEvolucao(); break;
+    case 'save-evolucao': saveEvolucao(); break;
   }
 });
 document.addEventListener('change', e=>{
